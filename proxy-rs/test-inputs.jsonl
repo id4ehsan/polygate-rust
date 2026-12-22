@@ -1,0 +1,35 @@
+{"fn": "parseProxyUrl", "args": ["http://user:pass@host:8080"]}
+{"fn": "parseProxyUrl", "args": ["https://host"]}
+{"fn": "parseProxyUrl", "args": ["HTTP://EXAMPLE.COM:8080/"]}
+{"fn": "parseProxyUrl", "args": ["http://host:80"]}
+{"fn": "parseProxyUrl", "args": ["https://host:443"]}
+{"fn": "parseProxyUrl", "args": ["http://host:8080/path"]}
+{"fn": "parseProxyUrl", "args": ["http://host:8080?x=1"]}
+{"fn": "parseProxyUrl", "args": ["http://host:8080#frag"]}
+{"fn": "parseProxyUrl", "args": ["socks5://host:1080"]}
+{"fn": "parseProxyUrl", "args": ["ftp://host"]}
+{"fn": "parseProxyUrl", "args": ["http://"]}
+{"fn": "parseProxyUrl", "args": ["http://user@host"]}
+{"fn": "parseProxyUrl", "args": ["http://host:8080/"]}
+{"fn": "parseProxyUrl", "args": ["  http://host:8080  "]}
+{"fn": "parseProxyUrl", "args": ["http://[::1]:8080"]}
+{"fn": "parseProxyUrl", "args": ["http://host:8080//"]}
+{"fn": "parseProxyUrl", "args": ["http://user:pa%20ss@host:8080"]}
+{"fn": "parseProxyUrl", "args": ["http://host:99999"]}
+{"fn": "parseProxyUrl", "args": ["http://ho st:8080/"]}
+{"fn": "parseProxyUrl", "args": ["http://host:0"]}
+{"fn": "parseProxyUrl", "args": ["https://host:8443"]}
+{"fn": "displayHost", "args": ["http://user:pass@host:8080"]}
+{"fn": "displayHost", "args": ["https://host"]}
+{"fn": "displayHost", "args": ["not a url"]}
+{"fn": "displayHost", "args": [""]}
+{"fn": "displayHost", "args": ["http://host:80"]}
+{"fn": "displayHost", "args": ["http://[::1]:8080"]}
+{"fn": "setProxyUrl", "args": ["socks5://h:1"]}
+{"fn": "setProxyUrl", "args": ["http://h:1/path"]}
+{"fn": "setProxyUrl", "args": ["http://h:1?x=2"]}
+{"fn": "netFetch", "args": ["http://127.0.0.1:9/", null]}
+{"fn": "netFetch", "args": ["https://127.0.0.1:9/", null]}
+{"fn": "testProxy", "args": ["http://host:8080", {}]}
+{"fn": "testProxy", "args": ["http://host:8080", {"timeoutMs": 1000}]}
+{"fn": "testProxy", "args": ["http://host:8080"]}

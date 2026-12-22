@@ -1,0 +1,67 @@
+{
+  "unit": "original/vendor/bridge/panel.js",
+  "files": 1,
+  "fingerprint": "918ed58aaece69ec",
+  "file_sha256": {
+    "original/vendor/bridge/panel.js": "5222c9dabe6d215170f5aecc66f2e982eeea426e95c004249ddb0bf22c466aa4"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "Etc/UTC"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 188,
+  "cases_hash": "b4c734bb29caaa8b",
+  "coverage": {
+    "lines": 294,
+    "reached": 294,
+    "files": [
+      {
+        "file": "original/vendor/bridge/panel.js",
+        "lines": 294,
+        "reached": 294,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 188,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "original/vendor/bridge/panel.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/panel-rs",
+      "--messages",
+      "--inputs",
+      "rust/panel-rs/inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

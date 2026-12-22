@@ -1,0 +1,150 @@
+{"fn": "loadConfig", "args": []}
+{"fn": "loadShippedModels", "args": []}
+{"fn": "isFallbackModelsPinned", "args": []}
+{"fn": "effectiveDefault", "args": []}
+{"fn": "probeAuthHeader", "args": []}
+{"fn": "maxBodyBytes", "args": []}
+{"fn": "loadAgentTools", "args": []}
+{"fn": "sanitize", "args": [{"host": "127.0.0.1", "proxyKey": "secret-key-123", "defaultZenKey": "sk-1234567890abcdef", "port": 8787}]}
+{"fn": "sanitize", "args": [{}]}
+{"fn": "sanitize", "args": [{"proxyKey": "", "defaultZenKey": "short"}]}
+{"fn": "maskKey", "args": [""]}
+{"fn": "maskKey", "args": ["short"]}
+{"fn": "maskKey", "args": ["123456789012"]}
+{"fn": "maskKey", "args": ["1234567890123"]}
+{"fn": "maskKey", "args": ["sk-abcdefghijklmnopqrstuvwxyz"]}
+{"fn": "resolveModel", "args": [""]}
+{"fn": "resolveModel", "args": ["auto"]}
+{"fn": "resolveModel", "args": ["big-pickle"]}
+{"fn": "resolveModel", "args": ["space-bunny-free"]}
+{"fn": "resolveModel", "args": ["provider/big-pickle"]}
+{"fn": "resolveModel", "args": ["unknown-model"]}
+{"fn": "resolveModel", "args": ["gpt-5"]}
+{"fn": "resolveModel", "args": ["muse-spark-1.3-contributor-free"]}
+{"fn": "modelFormat", "args": ["gpt-5"]}
+{"fn": "modelFormat", "args": ["gpt-5-mini"]}
+{"fn": "modelFormat", "args": ["gpt-6-x"]}
+{"fn": "modelFormat", "args": ["grok-4"]}
+{"fn": "modelFormat", "args": ["muse-spark-1.3"]}
+{"fn": "modelFormat", "args": ["big-pickle"]}
+{"fn": "modelFormat", "args": ["GPT-5"]}
+{"fn": "modelFormat", "args": [""]}
+{"fn": "modelFormat", "args": [null]}
+{"fn": "rateLimitFor", "args": [{"headers": {}, "socket": {"remoteAddress": "1.2.3.4"}}]}
+{"fn": "authForUpstream", "args": [{"headers": {"authorization": "Bearer abc123"}}]}
+{"fn": "authForUpstream", "args": [{"headers": {"authorization": "Bearer public"}}]}
+{"fn": "authForUpstream", "args": [{"headers": {}}]}
+{"fn": "clientIp", "args": [{"headers": {}, "socket": {"remoteAddress": "203.0.113.9"}}]}
+{"fn": "clientIp", "args": [{"headers": {"x-forwarded-for": "1.1.1.1, 2.2.2.2"}, "socket": {"remoteAddress": "127.0.0.1"}}]}
+{"fn": "ipOmit", "args": ["127.0.0.1"]}
+{"fn": "ipOmit", "args": ["127.5.0.1"]}
+{"fn": "ipOmit", "args": ["::1"]}
+{"fn": "ipOmit", "args": ["::ffff:192.168.1.5"]}
+{"fn": "ipOmit", "args": ["10.0.0.8"]}
+{"fn": "ipOmit", "args": ["172.16.0.1"]}
+{"fn": "ipOmit", "args": ["172.32.0.1"]}
+{"fn": "ipOmit", "args": ["8.8.8.8"]}
+{"fn": "ipOmit", "args": ["fe80::1"]}
+{"fn": "ipOmit", "args": ["fd00::1"]}
+{"fn": "ipOmit", "args": ["localhost"]}
+{"fn": "ipOmit", "args": [""]}
+{"fn": "parseRetryAfter", "args": [0]}
+{"fn": "parseRetryAfter", "args": [5]}
+{"fn": "parseRetryAfter", "args": ["30"]}
+{"fn": "parseRetryAfter", "args": ["-3"]}
+{"fn": "parseRetryAfter", "args": ["x"]}
+{"fn": "parseRetryAfter", "args": [null]}
+{"fn": "parseRetryAfter", "args": [{"$undefined": true}]}
+{"fn": "parseRetryAfter", "args": [true]}
+{"fn": "parseRetryAfter", "args": [[]]}
+{"fn": "parseRetryAfter", "args": ["Wed, 01 Jan 2031 00:00:00 GMT"]}
+{"fn": "retryableUpstream", "args": [429, {}]}
+{"fn": "transientUpstream", "args": [429, {}]}
+{"fn": "retryableUpstream", "args": [500, {}]}
+{"fn": "transientUpstream", "args": [500, {}]}
+{"fn": "retryableUpstream", "args": [410, {}]}
+{"fn": "transientUpstream", "args": [410, {}]}
+{"fn": "retryableUpstream", "args": [403, {"error": {"type": "FreeTierError", "message": "no"}}]}
+{"fn": "transientUpstream", "args": [403, {"error": {"type": "FreeTierError", "message": "no"}}]}
+{"fn": "retryableUpstream", "args": [400, {"error": {"type": "invalid_request_error", "message": "model is unavailable"}}]}
+{"fn": "transientUpstream", "args": [400, {"error": {"type": "invalid_request_error", "message": "model is unavailable"}}]}
+{"fn": "retryableUpstream", "args": [400, {"error": {"message": "bad json"}}]}
+{"fn": "transientUpstream", "args": [400, {"error": {"message": "bad json"}}]}
+{"fn": "retryableUpstream", "args": [200, {}]}
+{"fn": "transientUpstream", "args": [200, {}]}
+{"fn": "retryableUpstream", "args": [404, {"type": "model_not_found"}]}
+{"fn": "transientUpstream", "args": [404, {"type": "model_not_found"}]}
+{"fn": "toBool", "args": [{"$undefined": true}, true]}
+{"fn": "toBool", "args": [null, false]}
+{"fn": "toBool", "args": [false, true]}
+{"fn": "toBool", "args": [0, true]}
+{"fn": "toBool", "args": ["0", true]}
+{"fn": "toBool", "args": ["false", true]}
+{"fn": "toBool", "args": ["yes", false]}
+{"fn": "toBool", "args": [1, false]}
+{"fn": "toBool", "args": ["", true]}
+{"fn": "anthropicToChatBody", "args": [{"model": "fixture", "system": "Be terse.", "messages": [{"role": "user", "content": "hi"}], "max_tokens": 100, "temperature": 0.5, "tools": [{"name": "Read", "description": "read", "input_schema": {"type": "object", "properties": {"file_path": {"type": "string"}}}}], "tool_choice": {"type": "tool", "name": "Read"}}, "fixture"]}
+{"fn": "anthropicToChatBody", "args": [{"messages": [{"role": "user", "content": [{"type": "text", "text": "look"}, {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "AA=="}}]}, {"role": "assistant", "content": [{"type": "text", "text": "calling"}, {"type": "tool_use", "id": "toolu_1", "name": "Read", "input": {"file_path": "a"}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "content": "file body"}]}], "tool_choice": {"type": "none", "disable_parallel_tool_use": true}, "stop_sequences": ["END", "STOP"]}, "fixture"]}
+{"fn": "anthropicToChatBody", "args": [{"messages": [{"role": "user", "content": "hi"}], "max_tokens": 0}, "fixture"]}
+{"fn": "anthropicToChatBody", "args": [{"messages": [{"role": "user", "content": "hi"}], "tool_choice": {"type": "tool"}}, "fixture"]}
+{"fn": "anthropicToChatMessages", "args": [[{"type": "text", "text": "sys1"}, {"type": "text", "text": "sys2"}], [{"role": "user", "content": "hi"}, {"role": "assistant", "content": [{"type": "tool_use", "id": "t1", "name": "shell", "input": {"command": "pwd"}}]}]]}
+{"fn": "anthropicToChatMessages", "args": ["", [{"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "content": [{"type": "image", "source": {"type": "url", "url": "https://x.invalid/a.png"}}]}]}]]}
+{"fn": "anthropicToolsToChat", "args": [[{"name": "Read", "input_schema": {"type": "object"}}, {"description": "noname"}]]}
+{"fn": "anthropicToolsToChat", "args": [[]]}
+{"fn": "chatToAnthropic", "args": [{"id": "chatcmpl-1", "created": 1700000000, "choices": [{"message": {"content": "partial", "reasoning_content": "thought", "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "read", "arguments": "{\"filePath\":\"a\"}"}}, {"id": "call_2", "type": "function", "function": {"name": "shell", "arguments": "{\"command\":\"pwd\",\"workdir\":\"/p\"}"}}]}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}, "fixture", "fixture"]}
+{"fn": "chatToAnthropic", "args": [{"id": "chatcmpl-1", "created": 1700000000, "choices": [{"message": {"content": "partial", "reasoning_content": "thought", "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "read", "arguments": "{\"filePath\":\"a\"}"}}, {"id": "call_2", "type": "function", "function": {"name": "shell", "arguments": "{\"command\":\"pwd\",\"workdir\":\"/p\"}"}}]}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}, "fixture", "other-model"]}
+{"fn": "chatToAnthropic", "args": [{"id": "chatcmpl-2", "choices": [{"message": {"content": "hello"}, "finish_reason": "stop"}], "usage": {}}, "fixture", "fixture", null]}
+{"fn": "chatToAnthropic", "args": [{"id": "chatcmpl-1", "created": 1700000000, "choices": [{"message": {"content": "partial", "reasoning_content": "thought", "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "read", "arguments": "{\"filePath\":\"a\"}"}}, {"id": "call_2", "type": "function", "function": {"name": "shell", "arguments": "{\"command\":\"pwd\",\"workdir\":\"/p\"}"}}]}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}, "fixture", "fixture", "Read"]}
+{"fn": "anthropicError", "args": [429, {"error": {"type": "rate_limit_error", "message": "slow"}}]}
+{"fn": "anthropicError", "args": [403, {"error": {"type": "FreeTierError", "message": "gate"}}]}
+{"fn": "anthropicError", "args": [401, {}]}
+{"fn": "anthropicError", "args": [500, {"message": "boom"}]}
+{"fn": "anthropicError", "args": [400, {"error": {"type": "weird", "message": "?"}}]}
+{"fn": "remapAgentTool", "args": ["read", "{\"filePath\":\"a\"}"]}
+{"fn": "remapAgentTool", "args": ["shell", "{\"command\":\"pwd\",\"workdir\":\"/p\"}"]}
+{"fn": "remapAgentTool", "args": ["edit", "{\"filePath\":\"a\",\"oldString\":\"x\",\"newString\":\"y\",\"replaceAll\":true}"]}
+{"fn": "remapAgentTool", "args": ["unknown", "{}"]}
+{"fn": "remapAgentTool", "args": ["grep", "not json"]}
+{"fn": "remapAgentTool", "args": ["bash", {"command": "ls", "workdir": "/p"}]}
+{"fn": "chatMessagesToInput", "args": [[{"role": "system", "content": "sys"}, {"role": "user", "content": [{"type": "text", "text": "look"}, {"type": "image_url", "image_url": {"url": "data:image/png;base64,AA=="}}]}, {"role": "assistant", "content": "", "tool_calls": [{"id": "call_1", "function": {"name": "read", "arguments": "{\"filePath\":\"a\"}"}}]}, {"role": "tool", "tool_call_id": "call_1", "content": "body"}]]}
+{"fn": "chatMessagesToInput", "args": ["hello"]}
+{"fn": "chatMessagesToInput", "args": [[]]}
+{"fn": "chatToolsToResponses", "args": [[{"type": "function", "function": {"name": "read", "description": "r", "parameters": {"type": "object"}, "strict": true}}, {"type": "other"}]]}
+{"fn": "chatToolsToResponses", "args": [[]]}
+{"fn": "responsesToChat", "args": [{"id": "resp_1", "status": "completed", "output": [{"type": "reasoning", "summary": [{"text": "thinking"}]}, {"type": "message", "content": [{"type": "output_text", "text": "answer"}]}, {"type": "function_call", "call_id": "call_1", "name": "read", "arguments": "{\"filePath\":\"a\"}"}], "usage": {"input_tokens": 7, "output_tokens": 3, "total_tokens": 10}}, "fixture", "fixture"]}
+{"fn": "responsesToChat", "args": [{"id": "resp_2", "status": "incomplete", "output_text": "partial", "output": [], "usage": {}}, "fixture", "other"]}
+{"fn": "chatToResponses", "args": [{"id": "chatcmpl-1", "created": 1700000000, "choices": [{"message": {"content": "partial", "reasoning_content": "thought", "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "read", "arguments": "{\"filePath\":\"a\"}"}}, {"id": "call_2", "type": "function", "function": {"name": "shell", "arguments": "{\"command\":\"pwd\",\"workdir\":\"/p\"}"}}]}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}, "fixture", "fixture"]}
+{"fn": "chatToResponses", "args": [{"id": "resp_9", "created": 1700000001, "choices": [{"message": {"content": "hi"}, "finish_reason": "length"}], "usage": {"prompt_tokens": 1, "completion_tokens": 2}}, "fixture", "fixture"]}
+{"fn": "responsesRequest", "args": [{"messages": [{"role": "user", "content": "hi"}], "temperature": 0.2, "tools": [{"type": "function", "function": {"name": "read", "parameters": {"type": "object"}}}], "tool_choice": {"type": "function", "function": {"name": "read"}}, "max_completion_tokens": 500}, "fixture", true]}
+{"fn": "responsesRequest", "args": [{"messages": "hi", "max_tokens": "42"}, "fixture", false]}
+{"fn": "usageToChat", "args": [{"input_tokens": 3, "output_tokens": 4}]}
+{"fn": "usageToChat", "args": [{"$undefined": true}]}
+{"fn": "usageToChat", "args": [{}]}
+{"fn": "responsesInputToMessages", "args": ["hello"]}
+{"fn": "responsesInputToMessages", "args": [[{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Inspect"}, {"type": "input_image", "image_url": "data:image/png;base64,AA==", "detail": "low"}]}, {"type": "function_call", "call_id": "call_1", "name": "read", "arguments": "{\"filePath\":\"a\"}"}, {"type": "reasoning"}, {"type": "function_call_output", "call_id": "call_1", "output": "contents"}]]}
+{"fn": "responsesInputToChatBody", "args": [{"model": "fixture", "instructions": "Be terse.", "input": [{"role": "user", "content": [{"type": "input_file", "file_data": "data:text/plain;base64,QQ==", "filename": "a.txt"}]}], "text": {"format": {"type": "json_schema", "name": "answer", "schema": {"type": "object"}, "strict": true}}, "max_output_tokens": 32000, "tools": [{"type": "function", "name": "read", "description": "r", "parameters": {"type": "object"}}], "tool_choice": {"type": "function", "name": "read"}, "stream": true}]}
+{"fn": "responsesInputToChatBody", "args": [{"input": [{"role": "user", "content": [{"type": "input_image", "file_id": "file-1"}]}]}]}
+{"fn": "responsesInputToChatBody", "args": [{"input": [{"role": "user", "content": [{"type": "input_file", "file_url": "https://fixture.invalid/a"}]}]}]}
+{"fn": "responsesInputToChatBody", "args": [{"input": [{"role": "user", "content": [{"type": "unknown"}]}]}]}
+{"fn": "responsesInputToChatBody", "args": [{"input": [{"role": "user", "content": [{"type": "input_image"}]}]}]}
+{"fn": "responsesInputToChatBody", "args": [{"input": [{"role": "user", "content": [{"type": "input_file"}]}]}]}
+{"fn": "responsesInputToChatBody", "args": [{"model": "fixture", "input": "hi", "text": {"format": {"type": "json_object"}}}]}
+{"fn": "responsesInputToChatBody", "args": [{"model": "fixture", "input": "hi", "text": {"format": {"type": "yaml"}}}]}
+{"fn": "responsesInputToChatBody", "args": [{"model": "fixture", "input": "hi", "max_output_tokens": -1}]}
+{"fn": "responsesEventToDeltas", "args": ["response.output_text.delta", {"delta": "hel"}, {"tools": []}]}
+{"fn": "responsesEventToDeltas", "args": ["response.reasoning_summary_text.delta", {"delta": "think"}, {"tools": []}]}
+{"fn": "responsesEventToDeltas", "args": ["response.output_item.added", {"item": {"type": "function_call", "call_id": "call_1", "name": "read"}}, {"tools": []}]}
+{"fn": "responsesEventToDeltas", "args": ["response.function_call_arguments.delta", {"item_id": "call_1", "delta": "{\"a\":"}, {"tools": [{"id": "call_1"}]}]}
+{"fn": "responsesEventToDeltas", "args": ["response.completed", {"type": "response.completed"}, {"tools": []}]}
+{"fn": "rewriteSSE", "args": ["data: {\"id\":\"chatcmpl-1\",\"model\":\"upstream\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"hi\",\"tool_calls\":[{\"index\":0,\"function\":{\"name\":\"read\"}}]},\"finish_reason\":null}]}", "fixture", false, null]}
+{"fn": "rewriteSSE", "args": ["data: {\"model\":\"upstream\",\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0}]},\"finish_reason\":\"tool_calls\"}]}", "fixture", true, null]}
+{"fn": "rewriteSSE", "args": ["data: [DONE]", "fixture", false, null]}
+{"fn": "rewriteSSE", "args": ["event: ping\ndata: not-json", "fixture", false, null]}
+{"fn": "rewriteSSE", "args": ["", "fixture", false, null]}
+{"fn":"responsesInputToMessages","args":[[{"role":"user","content":[{"type":"input_image","file_id":"file-1"}]}]]}
+{"fn":"responsesInputToMessages","args":[[{"role":"user","content":[{"type":"input_image"}]}]]}
+{"fn":"responsesInputToMessages","args":[[{"role":"user","content":[{"type":"input_file","file_url":"https://fixture.invalid/a"}]}]]}
+{"fn":"responsesInputToMessages","args":[[{"type":"function_call_output","call_id":"c1","output":[{"type":"input_image","file_id":"f1"}]}]]}
+{"fn":"resolveModel","args":["dir/"]}
+{"fn":"resolveModel","args":["/"]}
+{"fn":"resolveModel","args":["a//big-pickle"]}

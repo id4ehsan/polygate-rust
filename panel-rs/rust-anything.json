@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/bridge/panel.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "panel-rs",
+  "exports": [
+    {
+      "name": "renderPanel",
+      "file": "original/vendor/bridge/panel.js",
+      "line": 253,
+      "params": [
+        {
+          "name": "description",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "messages": true,
+  "end_state": "scaffold"
+}

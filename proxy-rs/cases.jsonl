@@ -1,0 +1,278 @@
+{"fn":"configFile","args":[],"ok":"/home/hatch/.opencode-free-bridge/proxy.json","post":true}
+{"fn":"parseProxyUrl","args":[{"a":{"b":"c"}}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[null],"ok":{"ok":true,"url":""},"post":true}
+{"fn":"parseProxyUrl","args":[[]],"ok":{"ok":true,"url":""},"post":true}
+{"fn":"parseProxyUrl","args":[0],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[true],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[{"a":"b"}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[{}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":["x"],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[["a",1]],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"parseProxyUrl","args":[[3,1,2]],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"displayHost","args":[[]],"ok":"configured","post":true}
+{"fn":"displayHost","args":[{}],"ok":"configured","post":true}
+{"fn":"displayHost","args":[["a",1]],"ok":"configured","post":true}
+{"fn":"displayHost","args":["x"],"ok":"configured","post":true}
+{"fn":"displayHost","args":[null],"ok":null,"post":true}
+{"fn":"displayHost","args":[true],"ok":"configured","post":true}
+{"fn":"displayHost","args":[{"a":{"b":"c"}}],"ok":"configured","post":true}
+{"fn":"displayHost","args":[{"a":"b"}],"ok":"configured","post":true}
+{"fn":"displayHost","args":[0],"ok":null,"post":true}
+{"fn":"displayHost","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"configured","post":true}
+{"fn":"displayHost","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"configured","post":true}
+{"fn":"displayHost","args":[[3,1,2]],"ok":"configured","post":true}
+{"fn":"getProxyUrl","args":[],"ok":"","post":true}
+{"fn":"describe","args":[],"ok":{"mode":"direct","proxy":null,"hasCredentials":false,"source":"none","locked":false,"configPath":"/home/hatch/.opencode-free-bridge/proxy.json","error":null},"post":true}
+{"fn":"setProxyUrl","args":[[]],"ok":{"ok":true,"mode":"direct","proxy":null,"hasCredentials":false,"source":"none","locked":false,"configPath":"/home/hatch/.opencode-free-bridge/proxy.json","error":null},"post":true}
+{"fn":"setProxyUrl","args":[0],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[null],"ok":{"ok":true,"mode":"direct","proxy":null,"hasCredentials":false,"source":"none","locked":false,"configPath":"/home/hatch/.opencode-free-bridge/proxy.json","error":null},"post":true}
+{"fn":"setProxyUrl","args":["x"],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[true],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[{"a":"b"}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[{}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[["a",1]],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[{"a":{"b":"c"}}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"setProxyUrl","args":[[3,1,2]],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true}
+{"fn":"withProxy","args":[true],"ok":true,"post":true}
+{"fn":"withProxy","args":[{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"withProxy","args":[0],"ok":0,"post":true}
+{"fn":"withProxy","args":[["a",1]],"ok":["a",1],"post":true}
+{"fn":"withProxy","args":[[]],"ok":[],"post":true}
+{"fn":"withProxy","args":[{}],"ok":{},"post":true}
+{"fn":"withProxy","args":[{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"withProxy","args":[null],"ok":null,"post":true}
+{"fn":"withProxy","args":["x"],"ok":"x","post":true}
+{"fn":"withProxy","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"withProxy","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"withProxy","args":[[3,1,2]],"ok":[3,1,2],"post":true}
+{"fn":"netFetch","args":[[],{}],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",{"a":"b"}],"error":"Failed to parse URL from x","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},{"a":{"b":"c"}}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],null],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},null],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,{"a":{"b":"c"}}],"error":"Failed to parse URL from true","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},null],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],{"a":{"b":"c"}}],"error":"Failed to parse URL from a,1","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],{"a":"b"}],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},[]],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,{}],"error":"Failed to parse URL from null","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,{}],"error":"Failed to parse URL from true","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},{}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",{"a":{"b":"c"}}],"error":"Failed to parse URL from x","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],{"a":"b"}],"error":"Failed to parse URL from a,1","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,{}],"error":"Failed to parse URL from 0","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",null],"error":"Failed to parse URL from x","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],[]],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],{"a":{"b":"c"}}],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},["a",1]],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},{"a":"b"}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},{}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,[]],"error":"Failed to parse URL from true","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,[]],"error":"Failed to parse URL from null","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,null],"error":"Failed to parse URL from true","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},null],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],null],"error":"Failed to parse URL from a,1","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],["a",1]],"error":"Failed to parse URL from a,1","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",{}],"error":"Failed to parse URL from x","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,null],"error":"Failed to parse URL from 0","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",["a",1]],"error":"Failed to parse URL from x","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},["a",1]],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x","x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},[]],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,["a",1]],"error":"Failed to parse URL from true","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],{}],"error":"Failed to parse URL from a,1","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},["a",1]],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},[]],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,{"a":"b"}],"error":"Failed to parse URL from null","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,{"a":{"b":"c"}}],"error":"Failed to parse URL from null","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x",[]],"error":"Failed to parse URL from x","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,{"a":"b"}],"error":"Failed to parse URL from true","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],[]],"error":"Failed to parse URL from a,1","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,[]],"error":"Failed to parse URL from 0","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,{"a":"b"}],"error":"Failed to parse URL from 0","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{},{"a":"b"}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],true],"error":"undefined: Expected true to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[true,"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,["a",1]],"error":"Failed to parse URL from null","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":"b"},{}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"a":{"b":"c"}},0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[["a",1],"x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,["a",1]],"error":"Failed to parse URL from 0","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],["a",1]],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[null,null],"error":"Failed to parse URL from null","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],0],"error":"undefined: Expected 0 to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[0,{"a":{"b":"c"}}],"error":"Failed to parse URL from 0","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["X","x"],"error":"undefined: Expected x to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":["x","X"],"error":"undefined: Expected X to be one of: Null, Undefined, Object.","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"error":"Failed to parse URL from [object Object]","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[3,1,2],{}],"error":"Failed to parse URL from 3,1,2","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"netFetch","args":[[],[3,1,2]],"error":"Failed to parse URL from ","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[null,null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[[],{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[],null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[[],{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[{},true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[{},"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[[],0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[],["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":["x",true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[],{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[[],true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[],[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":["x",{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[true,["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[],{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},0],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[],"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x",[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],"x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},{"a":"b"}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":{"b":"c"}},true],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[0,{"$undefined":true}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"a":"b"},[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{},["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x","x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[[]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[null,["a",1]],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[["a",1],{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":["X","x"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true}
+{"fn":"testProxy","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"testProxy","args":[[3,1,2],null],"error":"Cannot read properties of null (reading 'timeoutMs')","error_type":"TypeError","post":true}
+{"fn":"parseProxyUrl","args":["http://user:pass@host:8080"],"ok":{"ok":true,"url":"http://user:pass@host:8080"},"post":true,"from":{"source":"inputs","line":1,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["https://host"],"ok":{"ok":true,"url":"https://host"},"post":true,"from":{"source":"inputs","line":2,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["HTTP://EXAMPLE.COM:8080/"],"ok":{"ok":true,"url":"http://example.com:8080"},"post":true,"from":{"source":"inputs","line":3,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:80"],"ok":{"ok":true,"url":"http://host"},"post":true,"from":{"source":"inputs","line":4,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["https://host:443"],"ok":{"ok":true,"url":"https://host"},"post":true,"from":{"source":"inputs","line":5,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:8080/path"],"ok":{"ok":false,"error":"URL proxy hanya boleh berisi skema, kredensial, host, dan port."},"post":true,"from":{"source":"inputs","line":6,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:8080?x=1"],"ok":{"ok":false,"error":"URL proxy hanya boleh berisi skema, kredensial, host, dan port."},"post":true,"from":{"source":"inputs","line":7,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:8080#frag"],"ok":{"ok":false,"error":"URL proxy hanya boleh berisi skema, kredensial, host, dan port."},"post":true,"from":{"source":"inputs","line":8,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["socks5://host:1080"],"ok":{"ok":false,"error":"Skema socks5: tidak didukung. Bun fetch hanya mendukung proxy http:// dan https:// (tunnel CONNECT). SOCKS5 ditolak runtime, jadi tidak bisa dipakai di sini."},"post":true,"from":{"source":"inputs","line":9,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["ftp://host"],"ok":{"ok":false,"error":"Skema ftp: tidak didukung. Bun fetch hanya mendukung proxy http:// dan https:// (tunnel CONNECT). SOCKS5 ditolak runtime, jadi tidak bisa dipakai di sini."},"post":true,"from":{"source":"inputs","line":10,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://"],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true,"from":{"source":"inputs","line":11,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://user@host"],"ok":{"ok":true,"url":"http://user@host"},"post":true,"from":{"source":"inputs","line":12,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:8080/"],"ok":{"ok":true,"url":"http://host:8080"},"post":true,"from":{"source":"inputs","line":13,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["  http://host:8080  "],"ok":{"ok":true,"url":"http://host:8080"},"post":true,"from":{"source":"inputs","line":14,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://[::1]:8080"],"ok":{"ok":true,"url":"http://[::1]:8080"},"post":true,"from":{"source":"inputs","line":15,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:8080//"],"ok":{"ok":false,"error":"URL proxy hanya boleh berisi skema, kredensial, host, dan port."},"post":true,"from":{"source":"inputs","line":16,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://user:pa%20ss@host:8080"],"ok":{"ok":true,"url":"http://user:pa%20ss@host:8080"},"post":true,"from":{"source":"inputs","line":17,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:99999"],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true,"from":{"source":"inputs","line":18,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://ho st:8080/"],"ok":{"ok":false,"error":"URL proxy tidak valid. Contoh: http://user:pass@host:8080"},"post":true,"from":{"source":"inputs","line":19,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["http://host:0"],"ok":{"ok":true,"url":"http://host:0"},"post":true,"from":{"source":"inputs","line":20,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"parseProxyUrl","args":["https://host:8443"],"ok":{"ok":true,"url":"https://host:8443"},"post":true,"from":{"source":"inputs","line":21,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"displayHost","args":["http://user:pass@host:8080"],"ok":"host:8080","post":true,"from":{"source":"inputs","line":22,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"displayHost","args":["https://host"],"ok":"host","post":true,"from":{"source":"inputs","line":23,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"displayHost","args":["not a url"],"ok":"configured","post":true,"from":{"source":"inputs","line":24,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"displayHost","args":[""],"ok":null,"post":true,"from":{"source":"inputs","line":25,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"displayHost","args":["http://host:80"],"ok":"host","post":true,"from":{"source":"inputs","line":26,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"displayHost","args":["http://[::1]:8080"],"ok":"[::1]:8080","post":true,"from":{"source":"inputs","line":27,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"setProxyUrl","args":["socks5://h:1"],"ok":{"ok":false,"error":"Skema socks5: tidak didukung. Bun fetch hanya mendukung proxy http:// dan https:// (tunnel CONNECT). SOCKS5 ditolak runtime, jadi tidak bisa dipakai di sini."},"post":true,"from":{"source":"inputs","line":28,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"setProxyUrl","args":["http://h:1/path"],"ok":{"ok":false,"error":"URL proxy hanya boleh berisi skema, kredensial, host, dan port."},"post":true,"from":{"source":"inputs","line":29,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"setProxyUrl","args":["http://h:1?x=2"],"ok":{"ok":false,"error":"URL proxy hanya boleh berisi skema, kredensial, host, dan port."},"post":true,"from":{"source":"inputs","line":30,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"netFetch","args":["http://127.0.0.1:9/",null],"error":"fetch failed","error_type":"TypeError","post":true,"from":{"source":"inputs","line":31,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"netFetch","args":["https://127.0.0.1:9/",null],"error":"fetch failed","error_type":"TypeError","post":true,"from":{"source":"inputs","line":32,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"testProxy","args":["http://host:8080",{}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true,"from":{"source":"inputs","line":33,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"testProxy","args":["http://host:8080",{"timeoutMs":1000}],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true,"from":{"source":"inputs","line":34,"file":"rust/proxy-rs/test-inputs.jsonl"}}
+{"fn":"testProxy","args":["http://host:8080"],"ok":{"ok":false,"error":"Proxy egress hanya berjalan di Bun; runtime Node tidak mendukung opsi proxy."},"post":true,"from":{"source":"inputs","line":35,"file":"rust/proxy-rs/test-inputs.jsonl"}}

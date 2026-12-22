@@ -1,0 +1,68 @@
+{
+  "unit": "original/vendor/protocols/adapters.mjs",
+  "files": 1,
+  "fingerprint": "f7f2d92b985384d3",
+  "file_sha256": {
+    "original/vendor/protocols/adapters.mjs": "68e7c2268123f539198679a409386ead37c88dd5185b526f2a41a902f2f214b5"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": "UTC",
+    "pinned": true
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 2096,
+  "cases_hash": "1eaefe6452787e7e",
+  "coverage": {
+    "lines": 3737,
+    "reached": 1313,
+    "files": [
+      {
+        "file": "original/vendor/protocols/adapters.mjs",
+        "lines": 3737,
+        "reached": 1313,
+        "missed": "159-163, 192-198, 200-204, 235, 240-245, 249-265, 380-404, 419-434, 440-443, 445-463, 503-529, 621, 754, 758-759, 762-763, 774-775, 870-874, 892-898, 1000, 1053-1054, 1058-1059, 1078-1082, 1107-1108, 1130-1132, 1190-1195, 1232-1235, 1241-1248, 1252-1257, 1259-1280, 1302-1306, 1322-1331, 1336-1340, 1342-1369, 1379-1384, 1397-1408, 1410-1413, 1425-1431, 1433-1447, 1449-1470, 1472-1532, 1534-1539, 1541-1578, 1580-1613, 1615-1624, 1626-1640, 1642-1654, 1656-1755, 1757-1829, 1831-1865, 1867-1880, 1883-1890, 1894-1921, 1924-2028, 2036-2108, 2112-2131, 2135-2179, 2194-2243, 2246-2255, 2271-2277, 2279-2314, 2316-2440, 2467-2483, 2490-2496, 2498-2541, 2543-2604, 2645-2676, 2680-2710, 2713-2747, 2749-2857, 2864-2885, 2887-2899, 2901-3057, 3063-3188, 3219-3254, 3256-3400, 3409, 3414-3416, 3418-3425, 3429-3437, 3442-3469, 3472-3480, 3482-3486, 3488-3494, 3496-3565, 3567-3617, 3619-3622, 3624-3686, 3688-3692, 3697-3709, 3711-3717, 3719-3746, 3748-3768, 3770-3792"
+      }
+    ]
+  },
+  "generated": 2096,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "original/vendor/protocols/adapters.mjs"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/protocols-rs",
+      "--messages",
+      "--pin-clock",
+      "--inputs",
+      "rust/protocols-rs/inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

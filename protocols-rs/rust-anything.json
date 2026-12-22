@@ -1,0 +1,1432 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/protocols/adapters.mjs",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "adapters-rs",
+  "exports": [
+    {
+      "name": "loadConfig",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 366,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "loadShippedModels",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 61,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isFallbackModelsPinned",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 436,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sanitize",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 471,
+      "params": [
+        {
+          "name": "cfg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "maskKey",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 465,
+      "params": [
+        {
+          "name": "k",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveModel",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1292,
+      "params": [
+        {
+          "name": "requested",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "effectiveDefault",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1285,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "modelFormat",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 583,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "responsesRequest",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2607,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "isStream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "responsesToChat",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 934,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requested",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "servedBy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "responsesEventToDeltas",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1198,
+      "params": [
+        {
+          "name": "event",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "state"
+      ]
+    },
+    {
+      "name": "usageToChat",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1218,
+      "params": [
+        {
+          "name": "u",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "chatMessagesToInput",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 856,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "chatToolsToResponses",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 916,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "responsesInputToMessages",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 989,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "responsesInputToChatBody",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1088,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "chatToResponses",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1151,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requested",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "servedBy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "rateLimitFor",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3406,
+      "params": [
+        {
+          "name": "req",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "probeAuthHeader",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2629,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "authForUpstream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1376,
+      "params": [
+        {
+          "name": "req",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "clientIp",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1300,
+      "params": [
+        {
+          "name": "req",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ipOmit",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1310,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "anthropicToChatBody",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 721,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "anthropicToChatMessages",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 628,
+      "params": [
+        {
+          "name": "system",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "anthropicToolsToChat",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 704,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "chatToAnthropic",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 780,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requested",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "servedBy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "pin",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "anthropicError",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 843,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "err",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "remapAgentTool",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 268,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "rawArgs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "loadAgentTools",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 134,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "rewriteSSE",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3190,
+      "params": [
+        {
+          "name": "block",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requested",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "strip",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "pinState",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseRetryAfter",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 531,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "retryableUpstream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 556,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "transientUpstream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 573,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "maxBodyBytes",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1392,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toBool",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1226,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "dflt",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "sseChunks",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1894,
+      "reason": "async generator over a Response body stream; stream object cannot cross bridge"
+    },
+    {
+      "name": "collectChatCompletion",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2036,
+      "reason": "async stream reader over Response body; network/stream state"
+    },
+    {
+      "name": "saveConfig",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 445,
+      "reason": "writes config file to disk and mutates module config state"
+    },
+    {
+      "name": "zenHeaders",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1342,
+      "reason": "CSPRNG trace/session ids + cwd project hash + module config"
+    },
+    {
+      "name": "recordReq",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1259,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "handleChat",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1626,
+      "reason": "async HTTP handler, req/res + upstream fetch"
+    },
+    {
+      "name": "handleMessages",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 1433,
+      "reason": "async HTTP handler, req/res + upstream fetch"
+    },
+    {
+      "name": "agentToolsFor",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 159,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "relayStream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2543,
+      "reason": "async SSE relay over req/res + upstream stream"
+    },
+    {
+      "name": "relayAnthropicStream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2279,
+      "reason": "calls its parameter `keepable`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "relayResponsesStream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2713,
+      "reason": "calls its parameter `keepable`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "relayChatAsResponsesStream",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2864,
+      "reason": "calls its parameter `keepable`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "relayResponsesPassthrough",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3063,
+      "reason": "calls its parameter `keepable`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "headersWall",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2271,
+      "reason": "AbortController + setTimeout timer object"
+    },
+    {
+      "name": "stripUnpinnedCalls",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2467,
+      "reason": "calls its parameter `keepable`: a function value cannot cross the bridge"
+    },
+    {
+      "name": "filterPinnedDelta",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 2498,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "fetchModels",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3219,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    },
+    {
+      "name": "handleModels",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3482,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "handleApiConfig",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3496,
+      "reason": "async HTTP handler, req/res + config file write"
+    },
+    {
+      "name": "handleStatus",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3567,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "handleTest",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3624,
+      "reason": "async HTTP handler, req/res + upstream fetch"
+    },
+    {
+      "name": "handleLogs",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3688,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "router",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3711,
+      "reason": "async HTTP router over req/res"
+    },
+    {
+      "name": "syncModels",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3256,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    },
+    {
+      "name": "scheduleSync",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3429,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "refreshUA",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3442,
+      "reason": "network fetch to npm registry + clock + config write"
+    },
+    {
+      "name": "scheduleUA",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 3472,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "sessionFor",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 515,
+      "reason": "CSPRNG session id + clock + session pool state"
+    },
+    {
+      "name": "sessionHeader",
+      "file": "original/vendor/protocols/adapters.mjs",
+      "line": 526,
+      "reason": "CSPRNG session id via sessionFor + config"
+    }
+  ],
+  "messages": true,
+  "end_state": "scaffold",
+  "domain": {
+    "params": {
+      "authForUpstream": {
+        "req": [
+          {
+            "headers": {},
+            "socket": {
+              "remoteAddress": "203.0.113.9"
+            }
+          },
+          {
+            "headers": {
+              "authorization": "Bearer abc123",
+              "x-forwarded-for": "1.1.1.1"
+            },
+            "socket": {
+              "remoteAddress": "127.0.0.1"
+            }
+          },
+          {
+            "headers": {
+              "authorization": "Bearer public"
+            },
+            "socket": {}
+          },
+          {
+            "headers": {},
+            "socket": {
+              "remoteAddress": "::ffff:192.168.1.5"
+            }
+          }
+        ]
+      },
+      "chatToAnthropic": {
+        "content": [
+          {
+            "id": "chatcmpl-1",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "hello"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-2",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "",
+                  "tool_calls": [
+                    {
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "read",
+                        "arguments": "{\"filePath\":\"a\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-3",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "partial",
+                  "tool_calls": [
+                    {
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "read",
+                        "arguments": "{\"filePath\":\"a\"}"
+                      }
+                    },
+                    {
+                      "id": "call_2",
+                      "type": "function",
+                      "function": {
+                        "name": "shell",
+                        "arguments": "{\"command\":\"pwd\",\"workdir\":\"/p\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "resp_4",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "answer"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-5",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": null
+                },
+                "finish_reason": "content_filter"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-6",
+            "created": 1700000002,
+            "choices": [
+              {
+                "message": {
+                  "content": "x",
+                  "reasoning_content": "thought"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 1
+            }
+          },
+          {
+            "id": "chatcmpl-7",
+            "created": 0,
+            "choices": [],
+            "usage": {}
+          },
+          {
+            "id": "chatcmpl-8",
+            "created": 1700000003,
+            "choices": [
+              {
+                "message": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "part"
+                    }
+                  ]
+                },
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {}
+          }
+        ]
+      },
+      "chatToResponses": {
+        "content": [
+          {
+            "id": "chatcmpl-1",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "hello"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-2",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "",
+                  "tool_calls": [
+                    {
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "read",
+                        "arguments": "{\"filePath\":\"a\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-3",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "partial",
+                  "tool_calls": [
+                    {
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "read",
+                        "arguments": "{\"filePath\":\"a\"}"
+                      }
+                    },
+                    {
+                      "id": "call_2",
+                      "type": "function",
+                      "function": {
+                        "name": "shell",
+                        "arguments": "{\"command\":\"pwd\",\"workdir\":\"/p\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "resp_4",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": "answer"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-5",
+            "created": 1700000000,
+            "choices": [
+              {
+                "message": {
+                  "content": null
+                },
+                "finish_reason": "content_filter"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "id": "chatcmpl-6",
+            "created": 1700000002,
+            "choices": [
+              {
+                "message": {
+                  "content": "x",
+                  "reasoning_content": "thought"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 1
+            }
+          },
+          {
+            "id": "chatcmpl-7",
+            "created": 0,
+            "choices": [],
+            "usage": {}
+          },
+          {
+            "id": "chatcmpl-8",
+            "created": 1700000003,
+            "choices": [
+              {
+                "message": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "part"
+                    }
+                  ]
+                },
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {}
+          }
+        ]
+      },
+      "clientIp": {
+        "req": [
+          {
+            "headers": {},
+            "socket": {
+              "remoteAddress": "203.0.113.9"
+            }
+          },
+          {
+            "headers": {
+              "authorization": "Bearer abc123",
+              "x-forwarded-for": "1.1.1.1"
+            },
+            "socket": {
+              "remoteAddress": "127.0.0.1"
+            }
+          },
+          {
+            "headers": {
+              "authorization": "Bearer public"
+            },
+            "socket": {}
+          },
+          {
+            "headers": {},
+            "socket": {
+              "remoteAddress": "::ffff:192.168.1.5"
+            }
+          }
+        ]
+      },
+      "rateLimitFor": {
+        "req": [
+          {
+            "headers": {},
+            "socket": {
+              "remoteAddress": "203.0.113.9"
+            }
+          },
+          {
+            "headers": {
+              "authorization": "Bearer abc123",
+              "x-forwarded-for": "1.1.1.1"
+            },
+            "socket": {
+              "remoteAddress": "127.0.0.1"
+            }
+          },
+          {
+            "headers": {
+              "authorization": "Bearer public"
+            },
+            "socket": {}
+          },
+          {
+            "headers": {},
+            "socket": {
+              "remoteAddress": "::ffff:192.168.1.5"
+            }
+          }
+        ]
+      },
+      "responsesEventToDeltas": {
+        "state": [
+          {
+            "tools": []
+          },
+          {
+            "tools": [
+              {
+                "id": "call_1"
+              }
+            ]
+          },
+          {
+            "tools": [
+              {
+                "id": "call_1"
+              },
+              {
+                "id": "call_2"
+              }
+            ]
+          }
+        ]
+      },
+      "responsesToChat": {
+        "data": [
+          {
+            "id": "resp_1",
+            "status": "completed",
+            "output": [
+              {
+                "type": "message",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "answer"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 7,
+              "output_tokens": 3,
+              "total_tokens": 10
+            }
+          },
+          {
+            "id": "resp_2",
+            "status": "incomplete",
+            "output_text": "partial",
+            "output": [],
+            "usage": {}
+          },
+          {
+            "id": "resp_3",
+            "status": "completed",
+            "output": [
+              {
+                "type": "reasoning",
+                "summary": [
+                  {
+                    "text": "t1"
+                  },
+                  {
+                    "text": "t2"
+                  }
+                ]
+              },
+              {
+                "type": "function_call",
+                "call_id": "call_1",
+                "name": "read",
+                "arguments": "{}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 1,
+              "output_tokens": 2
+            }
+          },
+          {
+            "id": "resp_4",
+            "output": [],
+            "usage": {}
+          },
+          {
+            "id": "resp_5",
+            "status": "completed",
+            "output": [
+              {
+                "type": "function_call",
+                "id": "fc_1",
+                "name": "grep",
+                "arguments": {
+                  "pattern": "x"
+                }
+              }
+            ],
+            "usage": {}
+          }
+        ]
+      },
+      "rewriteSSE": {
+        "block": [
+          "data: {\"model\":\"upstream\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"hi\"},\"finish_reason\":null}]}",
+          "data: [DONE]",
+          "event: ping\ndata: {\"model\":\"m\",\"choices\":[]}",
+          "data: not-json",
+          "",
+          ": comment"
+        ],
+        "pinState": [
+          null,
+          {
+            "$undefined": true
+          }
+        ],
+        "strip": [
+          false,
+          true
+        ]
+      }
+    }
+  }
+}

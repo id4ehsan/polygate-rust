@@ -1,0 +1,85 @@
+{"fn": "renderPanel", "args": [{"mode": "direct", "proxy": null, "hasCredentials": false, "source": "none", "locked": false, "configPath": "/home/bob/.config/opencode-free-bridge/proxy.json", "error": null}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "host:8080", "hasCredentials": true, "source": "file", "locked": false, "configPath": "/home/bob/.config/opencode-free-bridge/proxy.json", "error": null}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "proxy.corp:3128", "hasCredentials": false, "source": "env", "locked": true, "configPath": "/home/bob/.config/opencode-free-bridge/proxy.json", "error": null}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "direct", "proxy": null, "hasCredentials": false, "source": "none", "locked": false, "configPath": "/home/bob/.config/opencode-free-bridge/proxy.json", "error": "proxy.json tidak terbaca: Unexpected token } in JSON at position 12"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "configured", "hasCredentials": true, "source": "file", "locked": false, "configPath": "/home/bob/.config/opencode-free-bridge/proxy.json", "error": null}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"$undefined": true}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}]}
+{"fn": "renderPanel", "args": [{"mode": "direct", "proxy": null}, {"version": "1.5.0", "port": "20129"}]}
+{"fn": "renderPanel", "args": [{"mode": "direct", "proxy": null}, {"version": "1.5.0", "port": 8080}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "a&b<c>d\"e'f"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "<script>alert(1)</script>"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "http://user:p&ss@host:8080"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "café ☃ İstanbul Straße"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "  spaced  "}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "Proxy", "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy ", "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "", "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": 0, "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": true, "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": null, "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": 0}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": ""}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": false}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$num": "NaN"}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$num": "-0"}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$num": "Infinity"}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": 20129}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": 1e21}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": 1e-7}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": 0.5}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": -2.5}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": ["a", "b"]}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": [null, {"$undefined": true}, "x"]}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": [1, {"$num": "NaN"}, "x"]}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"x": 1}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": true}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$utf16": [104, 105]}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": {"$utf16": [112, 114, 111, 120, 121]}, "proxy": "h:1"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$bytes": [104, 105]}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$buffer": [104, 105]}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$map": []}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": {"$set": []}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": "v&<>\""}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": 1.5}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": 0}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": null}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": false}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": ["1", "2"]}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": {"x": 1}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": {"$num": "NaN"}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": {"$num": "Infinity"}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": ""}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": {"$bigint": "12345678901234567890"}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": {"$regexp": {"source": "a+", "flags": "g"}}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": 0}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": ""}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": null}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": false}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": 8080}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": "8080"}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": 1e21}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": {"$num": "-0"}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": ["8", "0"]}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"port": {"$utf16": [56, 48, 56, 48]}}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, null]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, "abc"]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, 5]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, true]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, []]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": "1.2.3"}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1"}, {"version": null, "port": null}]}
+{"fn": "renderPanel", "args": [null, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [0, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": ["", {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [false, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": ["proxy", {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [5, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [[], {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"$num": "NaN"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"proxy": "h:9"}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"$object": {"$num": "NaN"}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"$object": {"$undefined": true}}, {"version": "1.5.0", "port": 20129}]}
+{"fn": "renderPanel", "args": [{"mode": "proxy", "proxy": "h:1", "extra": "<b>ignored</b>"}, {"version": "1.5.0", "port": 20129, "extra": "ignored"}]}
