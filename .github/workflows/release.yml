@@ -142,7 +142,7 @@ jobs:
               wasm-bindgen --target web --out-dir "$2" --out-name "$3" "$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/$3.wasm"
             done
           else
-            ./scripts/build-wasm.sh
+            sh ./scripts/build-wasm.sh
           fi
       - name: Build frontend (bun)
         working-directory: desktop-tauri/frontend
