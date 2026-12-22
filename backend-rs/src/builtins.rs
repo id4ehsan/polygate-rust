@@ -513,11 +513,10 @@ impl GatewayBuiltins {
         ))
     }
 
-    /// Original `testRoute` for the direct route: provider catalog
-    /// reachability + one small chat check when a model is known.
-    /// Non-direct routes need the exit transport (proxy/pool/WARP/
-    /// Psiphon/Surfshark data planes), which is not ported — tool
-    /// error, never a reroute through direct.
+    /// Original `testRoute`: provider catalog reachability + one
+    /// small chat check when a model is known, through the named
+    /// route's exit plan (direct/proxy/relay/pool/WARP/Psiphon/
+    /// Surfshark/Tor) — never a reroute through direct.
     async fn test_route(&self, args: &Value) -> Result<Value, String> {
         let settings = self.settings();
         let wanted = args.get("route").and_then(Value::as_str).unwrap_or("");
@@ -536,13 +535,6 @@ impl GatewayBuiltins {
                     .cloned()
             })
             .ok_or("No route with that id or name. Call list_routes to see them.")?;
-        let kind = route.get("kind").and_then(Value::as_str).unwrap_or("");
-        if kind != "direct" {
-            return Err(format!(
-                "Testing the {} route needs the {kind} exit transport, which is not ported in backend-rs yet",
-                route.get("name").and_then(Value::as_str).unwrap_or(wanted)
-            ));
-        }
         let upstream = self
             .upstream
             .lock()

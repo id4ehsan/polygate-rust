@@ -459,9 +459,7 @@ fn why_not(
         return format!("{name} has reached Kilo's free limit for its address");
     }
     if s(r, "kind") == "warp" && !ready.warp_ready {
-        return format!(
-            "{name} is not connected (the usque MASQUE data plane is not ported in backend-rs)"
-        );
+        return format!("{name} is not connected (connect WARP on the Routing page first)");
     }
     if !ready.group_can(r) {
         return format!("{name} has no exit available for this provider");

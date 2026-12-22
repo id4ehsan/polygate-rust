@@ -457,21 +457,16 @@ async fn mcp_builtins_execute_over_gateway_state() {
     assert_eq!(data["chat"], "ok", "{v}");
     assert_eq!(data["provider"], "Mine");
 
-    // Non-direct route: explicit tool error, never rerouted.
+    // Non-direct route: tested through its exit plan (mock upstream
+    // here), never a not-ported stub, never rerouted to direct.
     let v = mcp_call(
         app.clone(),
         "polygate__test_route",
         json!({ "route": "warp" }),
     )
     .await;
-    assert_eq!(v["result"]["isError"], true, "{v}");
-    assert!(
-        v["result"]["content"][0]["text"]
-            .as_str()
-            .unwrap()
-            .contains("not ported"),
-        "{v}"
-    );
+    assert_ne!(v["result"]["isError"], true, "{v}");
+    assert_eq!(v["result"]["structuredContent"]["route"], "WARP", "{v}");
 
     // Unknown route: original wording.
     let v = mcp_call(app, "polygate__test_route", json!({ "route": "nope" })).await;

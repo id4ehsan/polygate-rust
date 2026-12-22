@@ -12,8 +12,10 @@
 //! captcha-cards are ported in `admin_zai.rs` and unknown zai
 //! subroutes answer the original 404.
 //!
-//! Direct routes only: a non-direct provider route yields an explicit
-//! 501 (transport), matching `providers.rs`. Account mutations made by
+//! Upstream calls ride the provider's resolved exit plan
+//! (`RouteClient::planned`: direct/proxy/relay/pool/WARP/Psiphon/
+//! Surfshark/Tor), fail-closed, never a silent direct dial. Account
+//! mutations made by
 //! inference land in shared in-memory settings; admin routes here
 //! persist immediately via `AppState::update_settings`.
 //!
@@ -23,7 +25,7 @@
 //! mode or the local manager token (`can_manage_local`) AND no
 //! forwarded headers. Conservative: never looser than manager trust.
 
-use crate::gateway::{json_response, now_ms, AppState, GResult, GatewayError};
+use crate::gateway::{json_response, now_ms, route_for_provider, AppState, GResult, GatewayError};
 use crate::providers_deepai as deepai;
 use crate::providers_zai as zai;
 use axum::body::Bytes;
@@ -60,10 +62,6 @@ fn merge(a: Value, b: Value) -> Value {
     Value::Object(out)
 }
 
-fn client() -> crate::providers::RouteClient {
-    crate::providers::RouteClient::direct()
-}
-
 fn bounded(v: &Value, lo: i64, hi: i64) -> Result<i64, GatewayError> {
     let n = match v {
         Value::Number(n) => n.as_f64(),
@@ -97,40 +95,34 @@ fn provider_by_kind(settings: &Value, kind: &str) -> Option<Value> {
         })
 }
 
-/// Direct-route gate for extension/admin upstream calls: resolve the
-/// provider's route; non-direct kinds are explicit 501 (transport).
-fn require_direct_route(settings: &Value, provider: &Value) -> Result<(), GatewayError> {
-    let route_id = {
-        let from_provider = zai::s(provider, "routeId");
-        if !from_provider.is_empty() {
-            from_provider
-        } else {
-            zai::s(settings, "routeId")
-        }
-    };
-    if route_id.is_empty() || route_id == "direct" {
-        return Ok(());
-    }
-    let kind = settings
-        .get("routes")
-        .and_then(Value::as_array)
-        .and_then(|routes| {
-            routes
-                .iter()
-                .find(|r| zai::s(r, "id") == route_id)
-                .map(|r| zai::s(r, "kind"))
-        })
-        .unwrap_or_default();
-    if kind.is_empty() || kind == "direct" {
-        Ok(())
-    } else {
-        Err(err(
-            501,
-            format!(
-                "Route kind {kind} is not ported in backend-rs yet (transport.ts); only direct routes can carry provider traffic"
-            ),
-        ))
-    }
+/// Exit-plan client for one provider's resolved route (original
+/// transport.ts routeForProvider + networkFetch): relay/proxy/pool/
+/// WARP/Psiphon/Surfshark/Tor plans ride `RouteClient::planned`,
+/// fail-closed — never a silent direct dial, never a not-ported stub.
+fn client_for(
+    state: &AppState,
+    settings: &Value,
+    provider: &Value,
+    kind: &str,
+    target: &str,
+) -> Result<crate::providers::RouteClient, GatewayError> {
+    let route = route_for_provider(state, settings, provider)?;
+    crate::providers::RouteClient::planned(&route, kind, target).map_err(|e| match e {
+        crate::providers::UpstreamError::Unsupported(m) => err(501, m),
+        crate::providers::UpstreamError::Gateway(status, ty, m) => err_typed(status, ty, m),
+        crate::providers::UpstreamError::Transport(m) => err_typed(502, "upstream_error", m),
+    })
+}
+
+fn deepai_client(
+    state: &AppState,
+    settings: &Value,
+    provider: Option<&Value>,
+) -> Result<crate::providers::RouteClient, GatewayError> {
+    let fallback = json!({ "id": "deepai", "kind": "deepai" });
+    let provider = provider.unwrap_or(&fallback);
+    let target = deepai::model_url(settings, Some(provider), "");
+    client_for(state, settings, provider, "deepai", &target)
 }
 
 fn persist_now(state: &AppState) -> Result<(), GatewayError> {
@@ -181,7 +173,13 @@ async fn zai_import_one(
     let imported = zai::parse_import(raw, now).map_err(|m| err(400, m))?;
     let settings = state.settings_snapshot();
     let provider = provider_by_kind(&settings, "zai").unwrap_or_else(|| json!({}));
-    require_direct_route(&settings, &provider)?;
+    let client = client_for(
+        state,
+        &settings,
+        &provider,
+        "zai",
+        &zai::base_url(&provider),
+    )?;
     let old = zai::accounts(&settings)
         .into_iter()
         .find(|a| zai::s(a, "id") == zai::s(&imported, "id"));
@@ -203,7 +201,7 @@ async fn zai_import_one(
     let mut imported = imported;
     imported["deviceMid"] = json!(device_mid);
     let balance = zai::fetch_balance(
-        &client(),
+        &client,
         &settings,
         &zai::base_url(&provider),
         &zai::s(&imported, "token"),
@@ -225,9 +223,15 @@ async fn zai_refresh_one(state: &AppState, id: &str) -> Result<(), GatewayError>
         .find(|a| zai::s(a, "id") == id)
         .ok_or_else(|| err(404, "That Z.ai account is not in the list"))?;
     let provider = provider_by_kind(&settings, "zai").unwrap_or_else(|| json!({}));
-    require_direct_route(&settings, &provider)?;
+    let client = client_for(
+        state,
+        &settings,
+        &provider,
+        "zai",
+        &zai::base_url(&provider),
+    )?;
     let balance = zai::fetch_balance(
-        &client(),
+        &client,
         &settings,
         &zai::base_url(&provider),
         &zai::s(&account, "token"),
@@ -576,13 +580,10 @@ pub async fn handle(
                             .find(|a| deepai::s(a, "id") == id)
                             .unwrap_or_else(|| json!({}));
                         let provider = deepai::provider_of(&settings);
-                        match require_direct_route(
-                            &settings,
-                            provider.as_ref().unwrap_or(&Value::Null),
-                        ) {
-                            Ok(()) => {
+                        match deepai_client(state, &settings, provider.as_ref()) {
+                            Ok(client) => {
                                 let probe = deepai::probe_theos(
-                                    &client(),
+                                    &client,
                                     &state.settings,
                                     provider.as_ref(),
                                     &account,
@@ -617,8 +618,8 @@ pub async fn handle(
                     .to_string();
                 let settings = state.settings_snapshot();
                 let provider = deepai::provider_of(&settings);
-                match require_direct_route(&settings, provider.as_ref().unwrap_or(&Value::Null)) {
-                    Ok(()) => {
+                match deepai_client(state, &settings, provider.as_ref()) {
+                    Ok(client) => {
                         let now = now_ms();
                         let targets: Vec<Value> = deepai::accounts(&settings)
                             .into_iter()
@@ -643,7 +644,7 @@ pub async fn handle(
                         let mut results: Vec<Value> = Vec::new();
                         for account in &targets {
                             let probe = deepai::probe_theos(
-                                &client(),
+                                &client,
                                 &state.settings,
                                 provider.as_ref(),
                                 account,
@@ -688,12 +689,9 @@ pub async fn handle(
                             .find(|a| deepai::s(a, "id") == id)
                             .unwrap_or_else(|| json!({}));
                         let provider = deepai::provider_of(&settings);
-                        match require_direct_route(
-                            &settings,
-                            provider.as_ref().unwrap_or(&Value::Null),
-                        ) {
-                            Ok(()) => match deepai::usage_summary(
-                                &client(),
+                        match deepai_client(state, &settings, provider.as_ref()) {
+                            Ok(client) => match deepai::usage_summary(
+                                &client,
                                 &settings,
                                 provider.as_ref(),
                                 &account,
@@ -738,13 +736,10 @@ pub async fn handle(
                     )),
                     Some(account) => {
                         let provider = deepai::provider_of(&settings);
-                        match require_direct_route(
-                            &settings,
-                            provider.as_ref().unwrap_or(&Value::Null),
-                        ) {
-                            Ok(()) => {
+                        match deepai_client(state, &settings, provider.as_ref()) {
+                            Ok(client) => {
                                 let result = deepai::detect_lane(
-                                    &client(),
+                                    &client,
                                     &state.settings,
                                     provider.as_ref(),
                                     &account,
@@ -1187,9 +1182,7 @@ fn require_enabled_deepai(settings: &Value, group: &str) -> Result<Value, Gatewa
         let (status, ty, message) = deepai::no_account_error(settings, group, false, now_ms());
         return Err(err_typed(status, &ty, message));
     }
-    let provider = provider.unwrap();
-    require_direct_route(settings, &provider)?;
-    Ok(provider)
+    Ok(provider.unwrap())
 }
 
 /// Extension dispatch. Caller (gateway) has already authenticated the
@@ -1258,7 +1251,8 @@ async fn json_extension(
         let account_id = deepai::s(&account, "id");
         exclude.insert(account_id.clone());
         let url = deepai::model_url(&snapshot, Some(&provider), sub_path);
-        let mut builder = client().post(url).body(body.to_vec());
+        let client = deepai_client(state, &snapshot, Some(&provider))?;
+        let mut builder = client.post(url).body(body.to_vec());
         for (k, v) in deepai::headers(&snapshot, &account, None, "", "", false) {
             builder = builder.header(k, v);
         }
@@ -1519,7 +1513,8 @@ async fn transcribe(state: &AppState, headers: &HeaderMap, body: &Bytes) -> GRes
         packed.extend_from_slice(&file.bytes);
         packed.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
         let url = deepai::root_url(&snapshot, Some(&provider), "/speech_to_text");
-        let resp = client()
+        let client = deepai_client(state, &snapshot, Some(&provider))?;
+        let resp = client
             .post(url)
             .header("api-key", deepai::s(&account, "apiKey"))
             .header(
@@ -1638,8 +1633,14 @@ async fn theos_extension(state: &AppState, query: &str, headers: &HeaderMap) -> 
         .and_then(Value::as_i64)
         .unwrap_or(0);
     if force || checked_at == 0 || now - checked_at >= 10 * 60_000 {
-        let probe =
-            deepai::probe_theos(&client(), &state.settings, Some(&provider), &target, false).await;
+        let probe = deepai::probe_theos(
+            &deepai_client(state, &settings, Some(&provider))?,
+            &state.settings,
+            Some(&provider),
+            &target,
+            false,
+        )
+        .await;
         let _ = persist_now(state);
         if probe.get("ok").and_then(Value::as_bool) != Some(true) && target.get("theos").is_none() {
             let message = deepai::s(&probe, "error");
@@ -1752,9 +1753,14 @@ async fn usage_extension(state: &AppState, query: &str, headers: &HeaderMap) -> 
         let (status, ty, message) = deepai::no_account_error(&settings, &group, false, now_ms());
         return Err(err_typed(status, &ty, message));
     };
-    let usage = deepai::usage_summary(&client(), &settings, Some(&provider), &account)
-        .await
-        .map_err(|(status, message)| err(status, message))?;
+    let usage = deepai::usage_summary(
+        &deepai_client(state, &settings, Some(&provider))?,
+        &settings,
+        Some(&provider),
+        &account,
+    )
+    .await
+    .map_err(|(status, message)| err(status, message))?;
     deepai::record_success(&state.settings, &deepai::s(&account, "id"), now_ms());
     let _ = persist_now(state);
     Ok(no_store(json_response(
