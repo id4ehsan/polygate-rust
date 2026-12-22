@@ -1,0 +1,68 @@
+{
+  "unit": "adapter/agent-logic.ts",
+  "files": 1,
+  "fingerprint": "43e641a0c17e084b",
+  "file_sha256": {
+    "adapter/agent-logic.ts": "9a789a6627ad806598f058b4cf17c4ba8472aa485629aadd799de87bc7f5ad72"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "Etc/UTC"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 4893,
+  "cases_hash": "008cbac0c7d0e3da",
+  "coverage": {
+    "lines": 492,
+    "reached": 492,
+    "files": [
+      {
+        "file": "adapter/agent-logic.ts",
+        "lines": 492,
+        "reached": 492,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 4893,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "adapter/agent-logic.ts"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/agent-logic-rs-napi",
+      "--count",
+      "100",
+      "--inputs",
+      "rust/agent-logic-rs-napi/inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

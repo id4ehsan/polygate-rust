@@ -1,0 +1,1029 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "adapter/agent-logic.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "agent-logic-rs",
+  "exports": [
+    {
+      "name": "plainError",
+      "file": "adapter/agent-logic.ts",
+      "line": 24,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fromEngineFiles",
+      "file": "adapter/agent-logic.ts",
+      "line": 39,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ name: string; mime: string; data: string; source: { type: 'inline' } }[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "modes",
+      "file": "adapter/agent-logic.ts",
+      "line": 49,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "modeLabel",
+      "file": "adapter/agent-logic.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "withChanges",
+      "file": "adapter/agent-logic.ts",
+      "line": 69,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "turns",
+          "ts_type": "{ message: string; at: number; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable?: boolean; why?: string }[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fromHistory",
+      "file": "adapter/agent-logic.ts",
+      "line": 87,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "any[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fromInbox",
+      "file": "adapter/agent-logic.ts",
+      "line": 113,
+      "params": [
+        {
+          "name": "list",
+          "ts_type": "any[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isQueued",
+      "file": "adapter/agent-logic.ts",
+      "line": 119,
+      "params": [
+        {
+          "name": "i",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "i is Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'queued' }>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "clearSubmitted",
+      "file": "adapter/agent-logic.ts",
+      "line": 121,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "submitted",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "empty",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "revision",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "submittedRevision",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "same",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "any",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "currentTrustReport",
+      "file": "adapter/agent-logic.ts",
+      "line": 123,
+      "params": [
+        {
+          "name": "report",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "request",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "current",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "any",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "snapshotEvents",
+      "file": "adapter/agent-logic.ts",
+      "line": 125,
+      "params": [
+        {
+          "name": "snapshot",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "events",
+          "ts_type": "{ type: string; data?: any }[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ events: any[]; refresh: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "reconnectNew",
+      "file": "adapter/agent-logic.ts",
+      "line": 145,
+      "params": [],
+      "returns": "{ generation: number; epoch: string; seq: number; syncing: boolean; buffered: any[]; parts: string[]; fresh: string[]; overflow: boolean; authoritative: [string, any][] }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "reconnectBegin",
+      "file": "adapter/agent-logic.ts",
+      "line": 205,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "{ generation: number; epoch: string; seq: number; syncing: boolean; buffered: any[]; parts: string[]; fresh: string[]; overflow: boolean; authoritative: [string, any][] }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "reconnectInvalidate",
+      "file": "adapter/agent-logic.ts",
+      "line": 206,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "{ generation: number; epoch: string; seq: number; syncing: boolean; buffered: any[]; parts: string[]; fresh: string[]; overflow: boolean; authoritative: [string, any][] }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "clear",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "reconnectReceive",
+      "file": "adapter/agent-logic.ts",
+      "line": 207,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "{ generation: number; epoch: string; seq: number; syncing: boolean; buffered: any[]; parts: string[]; fresh: string[]; overflow: boolean; authoritative: [string, any][] }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "event",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "reconnectInstall",
+      "file": "adapter/agent-logic.ts",
+      "line": 208,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "{ generation: number; epoch: string; seq: number; syncing: boolean; buffered: any[]; parts: string[]; fresh: string[]; overflow: boolean; authoritative: [string, any][] }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "request",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "snapshot",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "boundary",
+          "ts_type": "{ epoch: string; before: number; after: number; stream: number; connected: boolean; interrupted: boolean }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairNew",
+      "file": "adapter/agent-logic.ts",
+      "line": 214,
+      "params": [],
+      "returns": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairDelta",
+      "file": "adapter/agent-logic.ts",
+      "line": 231,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairRequest",
+      "file": "adapter/agent-logic.ts",
+      "line": 232,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "immediate",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairBegin",
+      "file": "adapter/agent-logic.ts",
+      "line": 233,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairComplete",
+      "file": "adapter/agent-logic.ts",
+      "line": 234,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ambiguous",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairFailed",
+      "file": "adapter/agent-logic.ts",
+      "line": 235,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairDispose",
+      "file": "adapter/agent-logic.ts",
+      "line": 236,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repairFire",
+      "file": "adapter/agent-logic.ts",
+      "line": 237,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "({ pending: boolean; running: boolean; closed: boolean; ended: boolean; lastDelta: number | null; retryAt: number; failures: number })",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "applyEvent",
+      "file": "adapter/agent-logic.ts",
+      "line": 239,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "e",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "approvalTitle",
+      "file": "adapter/agent-logic.ts",
+      "line": 292,
+      "params": [
+        {
+          "name": "action",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toolSubject",
+      "file": "adapter/agent-logic.ts",
+      "line": 296,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "input",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "folder",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "undoBlocked",
+      "file": "adapter/agent-logic.ts",
+      "line": 311,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Map<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "modelProviders",
+      "file": "adapter/agent-logic.ts",
+      "line": 323,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "{ id: string; name: string; provider: string; usable: boolean }[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "matchModels",
+      "file": "adapter/agent-logic.ts",
+      "line": 359,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "{ id: string; name: string; provider: string; usable: boolean }[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ id: string; name: string; provider: string; usable: boolean }[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "folderName",
+      "file": "adapter/agent-logic.ts",
+      "line": 366,
+      "params": [
+        {
+          "name": "folder",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "blocks",
+      "file": "adapter/agent-logic.ts",
+      "line": 373,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(Exclude<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'tool' }> | Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'reasoning' }>> | { kind: 'steps'; key: string; tools: Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'tool' }>[]; thoughts: Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'reasoning' }>[]; items: (Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'tool' }> | Extract<(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string }), { kind: 'reasoning' }>)[] })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stepKind",
+      "file": "adapter/agent-logic.ts",
+      "line": 399,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "('run' | 'read' | 'edit' | 'search' | 'web' | 'agent' | 'todo' | 'other')",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stepsParts",
+      "file": "adapter/agent-logic.ts",
+      "line": 402,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "{ name: string; input?: any; status?: string }[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ kind: ('run' | 'read' | 'edit' | 'search' | 'web' | 'agent' | 'todo' | 'other'); text: string }[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "failedNote",
+      "file": "adapter/agent-logic.ts",
+      "line": 414,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "{ name: string; input?: any; status?: string }[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stepsSummary",
+      "file": "adapter/agent-logic.ts",
+      "line": 416,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "{ name: string; input?: any; status?: string }[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "latestTodos",
+      "file": "adapter/agent-logic.ts",
+      "line": 421,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "(| { kind: 'user'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  // A message sent with \"queue\" while the agent worked: shown above the message box, not in the conversation, until the agent takes it in.\n  | { kind: 'queued'; key: string; text: string; files?: { name: string; mime: string; data: string; source: { type: 'inline' } }[]; skills?: { id: string; name: string }[] }\n  | { kind: 'text'; key: string; text: string }\n  | { kind: 'reasoning'; key: string; text: string; done: boolean }\n  | { kind: 'tool'; key: string; name: string; input?: any; metadata?: any; status: ('preparing' | 'running' | 'done' | 'failed'); output?: string; error?: string }\n  | { kind: 'note'; key: string; tone: 'info' | 'warn' | 'bad'; text: string }\n  | { kind: 'changes'; key: string; message: string; files: { file: string; status: string; additions: number; deletions: number; patch: string }[]; undoable: boolean; why?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ content: string; status: 'pending' | 'in_progress' | 'completed' | 'cancelled' })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseSkillFile",
+      "file": "adapter/agent-logic.ts",
+      "line": 449,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "file",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Omit<{id:string;name:string;description:string;text:string;auto:boolean},'id'>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "slashQuery",
+      "file": "adapter/agent-logic.ts",
+      "line": 463,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "menuEntries",
+      "file": "adapter/agent-logic.ts",
+      "line": 464,
+      "params": [
+        {
+          "name": "offer",
+          "ts_type": "({running:boolean;skills:{id:string;name:string;description:string;auto:boolean;source:'polygate'|'builtin'}[];templates:{id:string;kind:'command'|'skill';name:string;text:string}[]})",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "picked",
+          "ts_type": "{id:string;name:string}[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{key:string;title:string;detail:string;tag:string;choice:({kind:'skill';skill:{id:string;name:string}}|{kind:'template';text:string})}[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formChoice",
+      "file": "adapter/agent-logic.ts",
+      "line": 476,
+      "params": [
+        {
+          "name": "field",
+          "ts_type": "{key:string;type:string;title?:string;description?:string;required?:boolean;hidden?:boolean;default?:any;placeholder?:string;options?:{value:string;label:string;description?:string}[];custom?:boolean;when?:{key:string;op:string;value:any}[];minimum?:number;maximum?:number;minLength?:number;maxLength?:number;pattern?:string}",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "value",
+          "ts_type": "any",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "option",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formActive",
+      "file": "adapter/agent-logic.ts",
+      "line": 484,
+      "params": [
+        {
+          "name": "f",
+          "ts_type": "{key:string;type:string;title?:string;description?:string;required?:boolean;hidden?:boolean;default?:any;placeholder?:string;options?:{value:string;label:string;description?:string}[];custom?:boolean;when?:{key:string;op:string;value:any}[];minimum?:number;maximum?:number;minLength?:number;maxLength?:number;pattern?:string}",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "values",
+          "ts_type": "Record<string,any>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formAnswer",
+      "file": "adapter/agent-logic.ts",
+      "line": 487,
+      "params": [
+        {
+          "name": "fields",
+          "ts_type": "{key:string;type:string;title?:string;description?:string;required?:boolean;hidden?:boolean;default?:any;placeholder?:string;options?:{value:string;label:string;description?:string}[];custom?:boolean;when?:{key:string;op:string;value:any}[];minimum?:number;maximum?:number;minLength?:number;maxLength?:number;pattern?:string}[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "values",
+          "ts_type": "Record<string,any>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formReady",
+      "file": "adapter/agent-logic.ts",
+      "line": 488,
+      "params": [
+        {
+          "name": "fields",
+          "ts_type": "{key:string;type:string;title?:string;description?:string;required?:boolean;hidden?:boolean;default?:any;placeholder?:string;options?:{value:string;label:string;description?:string}[];custom?:boolean;when?:{key:string;op:string;value:any}[];minimum?:number;maximum?:number;minLength?:number;maxLength?:number;pattern?:string}[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "values",
+          "ts_type": "Record<string,any>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "splitRecommended",
+      "file": "adapter/agent-logic.ts",
+      "line": 490,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "agentFonts",
+      "file": "adapter/agent-logic.ts",
+      "line": 504,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "agentFontVars",
+      "file": "adapter/agent-logic.ts",
+      "line": 505,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

@@ -1,0 +1,56 @@
+# Build output
+target/
+**/target/
+dist/
+**/dist/
+node_modules/
+**/node_modules/
+*.node
+
+# Release artifacts and signing material — never commit
+release/
+release-signing/
+*.exe
+*.dll
+*.so
+*.dylib
+*.AppImage
+*.deb
+*.msi
+*.zip
+*.tar.gz
+*.cer
+*.crt
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Sidecar binaries (pinned downloads, see README "Sidecar binaries")
+resources/aether/*/aether
+resources/aether/*/aether.exe
+resources/aether/*/pt/
+resources/psiphon/psiphon-tunnel-core-*
+resources/opencode/*/opencode
+resources/opencode/*/opencode.exe
+
+# Local state and secrets
+.env
+.env.*
+settings.vault
+vault.key
+activity.sqlite
+activity.sqlite-*
+*.sqlite
+*.sqlite-*
+state/
+
+# Tooling / editor
+.app-record/
+.rust-anything/
+**/.rust-anything/
+audit.jsonl
+.DS_Store
+.idea/
+.vscode/
+*.log
