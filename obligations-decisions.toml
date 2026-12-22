@@ -1,0 +1,16 @@
+# Bob-approved decisions (2026-12-12, ADR-015): "port everything to rust
+# even proxy.ts and api.ts" — proxy.js keeps its hand-written V8 JSON
+# error reporter for fidelity despite the size gate.
+[[size]]
+unit = "original/vendor/bridge/proxy.js"
+max = 7.0
+adr = "ADR-015"
+date = "2026-12-12"
+reason = "Bob approved porting vendor/bridge/proxy.js fully on 2026-12-12, keeping the hand-written V8 JSON error reporter (1,237 Rust vs 200 JS lines, 6.2x) for fidelity rather than dropping it to shrink the port."
+
+[[size]]
+unit = "adapter/api.ts"
+max = 7.0
+adr = "ADR-015"
+date = "2026-12-12"
+reason = "Bob approved porting src/api.ts fully on 2026-12-12 via the adapter/api.ts adapter (303 Rust vs 47 adapter TS lines, 6.4x; the Rust includes URL/form/JSON-stringify semantics the browser gave the original for free)."

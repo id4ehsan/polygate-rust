@@ -1,0 +1,51 @@
+{"fn":"activeManagedExit","args":["psiphon",[{"id":"warp","enabled":true},{"id":"psiphon","enabled":true}]],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":54}}
+{"fn":"activeManagedExit","args":["surfshark",[{"id":"warp","enabled":true},{"id":"surfshark","enabled":true}]],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":55}}
+{"fn":"activeManagedExit","args":["warp",[{"id":"warp","enabled":true}],{"warp":{"engine":"embedded"}}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":56}}
+{"fn":"activeManagedExit","args":["warp",[{"id":"warp","enabled":true},{"id":"psiphon","enabled":true}],{"warp":{"engine":"disabled"},"psiphon":{"enabled":true}}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":57}}
+{"fn":"activeManagedExit","args":["direct",[{"id":"direct","enabled":true},{"id":"warp","enabled":true}]],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":58}}
+{"fn":"activeManagedExit","args":["direct",[{"id":"direct","enabled":true}],{"surfshark":{"enabled":true}}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":59}}
+{"fn":"activeManagedExit","args":["direct",[{"id":"direct","enabled":true}],{"warp":{"engine":"disabled"}}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":60}}
+{"fn":"exitGroupLabel","args":[{"installed":false,"running":false,"live":0},false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":45}}
+{"fn":"exitGroupLabel","args":[{"installed":true,"running":false,"live":0},false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":46}}
+{"fn":"exitGroupLabel","args":[{"installed":true,"running":false,"live":0},true],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":47}}
+{"fn":"exitGroupLabel","args":[{"installed":true,"running":true,"live":0},false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":48}}
+{"fn":"exitGroupLabel","args":[{"installed":true,"running":true,"live":3},false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":49}}
+{"fn":"exitGroupLabel","args":[{"installed":true,"running":true,"live":2,"busy":"reconnecting"},false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":50}}
+{"fn":"filterMiniLogs","args":[[{"id":"1","status":200},{"id":"2","status":429},{"id":"3","status":502},{"id":"4","status":200}],false,2],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":118}}
+{"fn":"filterMiniLogs","args":[[{"id":"1","status":200},{"id":"2","status":429},{"id":"3","status":502},{"id":"4","status":200}],true,10],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":119}}
+{"fn":"firstSentence","args":["Could not start a WARP tunnel. Your network reset the connection to Cloudflare's WARP servers, so it is probably blocking them. Tried x."],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":28}}
+{"fn":"firstSentence","args":["No full stop here"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":29}}
+{"fn":"firstSentence","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",50],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":30}}
+{"fn":"firstSentence","args":[""],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":31}}
+{"fn":"formatLatencyCompact","args":[0],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":96}}
+{"fn":"formatLatencyCompact","args":[482.4],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":97}}
+{"fn":"formatLatencyCompact","args":[1450],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":98}}
+{"fn":"formatLatencyCompact","args":[12400],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":99}}
+{"fn":"formatTheosCompact","args":[0],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":91}}
+{"fn":"formatTheosCompact","args":[42.567],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":92}}
+{"fn":"formatTheosCompact","args":[1200],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":93}}
+{"fn":"formatTheosCompact","args":[2500000],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":94}}
+{"fn":"formatTokensCompact","args":[0],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":84}}
+{"fn":"formatTokensCompact","args":[850],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":85}}
+{"fn":"formatTokensCompact","args":[1500],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":86}}
+{"fn":"formatTokensCompact","args":[125000],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":87}}
+{"fn":"formatTokensCompact","args":[3200000],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":88}}
+{"fn":"formatTokensCompact","args":[1400000000],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":89}}
+{"fn":"issueTargetPage","args":["z.ai"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":103}}
+{"fn":"issueTargetPage","args":["deepai"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":104}}
+{"fn":"issueTargetPage","args":["routing"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":105}}
+{"fn":"issueTargetPage","args":["warp"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":106}}
+{"fn":"issueTargetPage","args":["unknown-page"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":107}}
+{"fn":"issueTargetPage","args":[],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":108}}
+{"fn":"routeOptionLabel","args":["Direct connection",{"label":"Healthy"}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":34}}
+{"fn":"routeOptionLabel","args":["Direct connection"],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":35}}
+{"fn":"routeOptionLabel","args":["Spare proxy",{"label":"Not tested"}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":36}}
+{"fn":"routeOptionLabel","args":["Cloudflare WARP",{"label":"Used up today"}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":37}}
+{"fn":"warpLabel","args":["connected",false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":19}}
+{"fn":"warpLabel","args":["disconnected",false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":20}}
+{"fn":"warpLabel","args":["error",false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":21}}
+{"fn":"warpLabel","args":["not_installed",false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":22}}
+{"fn":"warpLabel","args":["connecting",false],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":23}}
+{"fn":"warpLabel","args":["connected",true],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":24}}
+{"fn":"zaiQuotaSummary","args":[null],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":64}}
+{"fn":"zaiQuotaSummary","args":[{"ready":3,"total":5,"models":{"GLM-5.4":{"knownRemaining":9000000,"knownTotal":15000000},"GLM-5.3-Flash":{"knownRemaining":20000000,"knownTotal":25000000}}}],"from":{"source":"tests","file":"original/tests/mini-logic.test.ts","line":65}}

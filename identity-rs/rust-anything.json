@@ -1,0 +1,642 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/bridge/identity.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "identity-rs",
+  "exports": [
+    {
+      "name": "parseVersions",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 355,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sortVersions",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 343,
+      "params": [
+        {
+          "name": "list",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "compareVersions",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 372,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "b",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseVersionFloor",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 380,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseCatalogData",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1241,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "readCachedSource",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1188,
+      "params": [
+        {
+          "name": "expectedRef",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractToolFromSource",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1001,
+      "params": [
+        {
+          "name": "source",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallbackName",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractToolNames",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1368,
+      "params": [
+        {
+          "name": "files",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractToolOverrides",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1456,
+      "params": [
+        {
+          "name": "files",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseSchemaExpr",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 882,
+      "params": [
+        {
+          "name": "expr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "source",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseFieldSchema",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 704,
+      "params": [
+        {
+          "name": "expr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "source",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "vars",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "depth",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractRecipe",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1489,
+      "params": [
+        {
+          "name": "files",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildUserAgent",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1662,
+      "params": [
+        {
+          "name": "next",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "applyRecipe",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1684,
+      "params": [
+        {
+          "name": "update",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "tag",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "arg2",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isIpAbuseRejection",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2172,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "errMsg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getUserAgent",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1673,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getRecipe",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2412,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getTools",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2416,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getHeaderNames",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2430,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getUnsentHeaders",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2560,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getToolNames",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2302,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getFreeModels",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2317,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getCatalogVerdict",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2388,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getModelFacts",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2382,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "applyToolOverrides",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2360,
+      "params": [
+        {
+          "name": "names",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveModelAlias",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2323,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getEndpoints",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2392,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildGateHeaders",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2523,
+      "params": [
+        {
+          "name": "ctx",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getSessionPrefix",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2572,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getState",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2581,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "selectVersion",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 363,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "sourceRef",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 385,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "resolveRelease",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 436,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "extractCatalog",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1326,
+      "reason": "network fetch + cache write, like refresh"
+    },
+    {
+      "name": "writeCachedSource",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1215,
+      "reason": "reads the environment (`process.pid`): the recording would hold this machine's value"
+    },
+    {
+      "name": "refresh",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 1889,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "ensureFresh",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2146,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    },
+    {
+      "name": "onGateRejection",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2186,
+      "reason": "network refresh + clock cooldown, like refresh"
+    },
+    {
+      "name": "createId",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2266,
+      "reason": "CSPRNG suffix (crypto.randomFillSync) cannot match recorded cases"
+    },
+    {
+      "name": "createSessionId",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2577,
+      "reason": "CSPRNG suffix via createId cannot match recorded cases"
+    },
+    {
+      "name": "getToolList",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2454,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "__reset",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2616,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "__setLastCheckTime",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2647,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "__setSessionPrefix",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2654,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "__setToolProfile",
+      "file": "original/vendor/bridge/identity.js",
+      "line": 2660,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    }
+  ],
+  "messages": true,
+  "end_state": "scaffold"
+}

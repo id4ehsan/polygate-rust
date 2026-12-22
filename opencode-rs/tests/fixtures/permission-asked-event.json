@@ -1,0 +1,1 @@
+{"created":1765000000000,"data":{"action":"shell","id":"per_1","metadata":{},"resources":["npm test"],"save":{"action":"shell","resource":"npm *"},"sessionID":"ses_abc"},"id":"evt_7","location":{"directory":"C:\\work\\proj"},"type":"permission.asked"}

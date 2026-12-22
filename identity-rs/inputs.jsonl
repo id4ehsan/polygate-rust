@@ -1,0 +1,41 @@
+{"fn": "parseVersions", "args": ["<title>v2.5.1</title><title>2.4.0</title><TITLE>V2.5.1</TITLE> junk <title>10.0.0</title>"]}
+{"fn": "parseVersions", "args": ["no versions here"]}
+{"fn": "sortVersions", "args": [["2.5.1", "2.10.0", "2.5.1", "bad", "1.0.0", 42, null, "2.5.0"]]}
+{"fn": "compareVersions", "args": ["2.5.1", "2.5.0"]}
+{"fn": "compareVersions", "args": ["2.5", "2.5.1"]}
+{"fn": "compareVersions", "args": [null, "1.0.0"]}
+{"fn": "compareVersions", "args": ["a.b.c", "1.2.3"]}
+{"fn": "parseVersionFloor", "args": ["Please upgrade to 2.6.0 or newer to continue"]}
+{"fn": "parseVersionFloor", "args": ["version 2.6.0 required"]}
+{"fn": "parseCatalogData", "args": [{"opencode": {"api": "https://opencode.ai/inference/openai/v1/", "npm": "@ai-sdk/openai-compatible", "models": {"Model-Free": {"cost": {"input": 0, "output": 0}, "family": "Model-Free", "reasoning": true, "limit": {"output": 4096}, "tool_call": true}, "paid-1": {"cost": {"input": 1, "output": 2}, "family": "paid", "reasoning": false}, "old-free": {"cost": {"input": 0, "output": 0}, "status": "deprecated", "family": "old"}, "no-tools": {"cost": {"input": 0, "output": 0}, "tool_call": false, "family": "nt"}, "routed": {"cost": {"input": 0, "output": "0"}, "provider": {"api": "https://opencode.ai/inference/anthropic/v1", "npm": "@ai-sdk/openai"}, "family": "routed"}, "bad id!": {"cost": {"input": 0, "output": 0}}}}}]}
+{"fn": "parseCatalogData", "args": [{"opencode": {"api": "https://evil.example.com/v1", "models": {}}}]}
+{"fn": "parseCatalogData", "args": [{"opencode": {"models": {"x": {"cost": {"input": "0", "output": ""}}}}}]}
+{"fn": "extractToolFromSource", "args": ["\nexport const name = \"read\"\nconst description = \"Read a file.\"\nconst Input = Schema.Struct({\n  path: Schema.String.annotate({ description: \"File path\" }),\n  offset: Schema.optional(Schema.Number).annotate({ description: \"Start line\" }),\n  limit: Schema.optional(Schema.Number),\n})\nexport const ReadTool = Tool.define(\"read\", {\n  description,\n  parameters: Input,\n})\neditor.add({\n  name: \"read\",\n  codemode: false,\n  input: Input,\n})\n", "read"]}
+{"fn": "extractToolFromSource", "args": ["const x = 1", "fallback"]}
+{"fn": "extractToolNames", "args": [{"tool:read": "\nexport const name = \"read\"\nconst description = \"Read a file.\"\nconst Input = Schema.Struct({\n  path: Schema.String.annotate({ description: \"File path\" }),\n  offset: Schema.optional(Schema.Number).annotate({ description: \"Start line\" }),\n  limit: Schema.optional(Schema.Number),\n})\nexport const ReadTool = Tool.define(\"read\", {\n  description,\n  parameters: Input,\n})\neditor.add({\n  name: \"read\",\n  codemode: false,\n  input: Input,\n})\n", "tool:patch": "\nexport const name = \"patch\"\nconst usePatch = event.model.id.includes(\"gpt\") && !event.model.id.includes(\"oss\")\nif (usePatch) {\n  delete event.tools.edit\n  delete event.tools.write\n} else {\n  delete event.tools.patch\n}\n", "other": "\nexport const name = \"read\"\nconst description = \"Read a file.\"\nconst Input = Schema.Struct({\n  path: Schema.String.annotate({ description: \"File path\" }),\n  offset: Schema.optional(Schema.Number).annotate({ description: \"Start line\" }),\n  limit: Schema.optional(Schema.Number),\n})\nexport const ReadTool = Tool.define(\"read\", {\n  description,\n  parameters: Input,\n})\neditor.add({\n  name: \"read\",\n  codemode: false,\n  input: Input,\n})\n"}]}
+{"fn": "extractToolOverrides", "args": [{"tool:patch": "\nexport const name = \"patch\"\nconst usePatch = event.model.id.includes(\"gpt\") && !event.model.id.includes(\"oss\")\nif (usePatch) {\n  delete event.tools.edit\n  delete event.tools.write\n} else {\n  delete event.tools.patch\n}\n"}]}
+{"fn": "extractToolOverrides", "args": [{"tool:read": "\nexport const name = \"read\"\nconst description = \"Read a file.\"\nconst Input = Schema.Struct({\n  path: Schema.String.annotate({ description: \"File path\" }),\n  offset: Schema.optional(Schema.Number).annotate({ description: \"Start line\" }),\n  limit: Schema.optional(Schema.Number),\n})\nexport const ReadTool = Tool.define(\"read\", {\n  description,\n  parameters: Input,\n})\neditor.add({\n  name: \"read\",\n  codemode: false,\n  input: Input,\n})\n"}]}
+{"fn": "parseSchemaExpr", "args": ["Schema.String", ""]}
+{"fn": "parseSchemaExpr", "args": ["Schema.Struct({ path: Schema.String })", ""]}
+{"fn": "parseFieldSchema", "args": ["Schema.String", ""]}
+{"fn": "parseFieldSchema", "args": ["Schema.optional(Schema.Number)", ""]}
+{"fn": "parseFieldSchema", "args": ["Schema.Array(Schema.String)", ""]}
+{"fn": "extractRecipe", "args": [{"identifier": "const chars = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\"\nconst length = 26\nconst current = BigInt(timestamp) * 0x1000n + BigInt(counter)", "sessionId": "export const make = () => make(\"ses_\" + descending)", "app": "return `opencode/${app.channel}/${app.version}/${app.name}`", "modelRequest": "headers: {\n        \"User-Agent\": ua,\n        \"x-opencode-session\": id,\n        ...(session.parentID ? { \"x-parent-session\": p } : {}),\n        }\n", "tool:read": "\nexport const name = \"read\"\nconst description = \"Read a file.\"\nconst Input = Schema.Struct({\n  path: Schema.String.annotate({ description: \"File path\" }),\n  offset: Schema.optional(Schema.Number).annotate({ description: \"Start line\" }),\n  limit: Schema.optional(Schema.Number),\n})\nexport const ReadTool = Tool.define(\"read\", {\n  description,\n  parameters: Input,\n})\neditor.add({\n  name: \"read\",\n  codemode: false,\n  input: Input,\n})\n", "tool:patch": "\nexport const name = \"patch\"\nconst usePatch = event.model.id.includes(\"gpt\") && !event.model.id.includes(\"oss\")\nif (usePatch) {\n  delete event.tools.edit\n  delete event.tools.write\n} else {\n  delete event.tools.patch\n}\n"}]}
+{"fn": "extractRecipe", "args": [{}]}
+{"fn": "buildUserAgent", "args": [{"channel": "latest", "version": "2.5.1", "client": "cli", "userAgentTemplate": "opencode/${app.channel}/${app.version}/${app.name}"}]}
+{"fn": "buildUserAgent", "args": [{"channel": "beta", "version": "9.9.9", "client": "cli"}]}
+{"fn": "buildUserAgent", "args": [{}]}
+{"fn": "isIpAbuseRejection", "args": [403, "Free models aren't available: abusive traffic detected"]}
+{"fn": "isIpAbuseRejection", "args": [403, "Forbidden, abuse traffic"]}
+{"fn": "isIpAbuseRejection", "args": [200, "abusive traffic"]}
+{"fn": "isIpAbuseRejection", "args": [403, null]}
+{"fn": "applyToolOverrides", "args": [["read", "edit", "write", "patch"], "gpt-5"]}
+{"fn": "resolveModelAlias", "args": ["model"]}
+{"fn": "resolveModelAlias", "args": [""]}
+{"fn": "getModelFacts", "args": ["model-free"]}
+{"fn": "getCatalogVerdict", "args": ["paid-1"]}
+{"fn": "getEndpoints", "args": ["routed"]}
+{"fn": "getEndpoints", "args": [null]}
+{"fn": "buildGateHeaders", "args": [{"userAgent": "opencode/latest/2.3.0/cli", "client": "cli", "project": "global", "sessionId": "ses_abc"}]}
+{"fn": "buildGateHeaders", "args": [{}]}
+{"fn": "readCachedSource", "args": ["abc123"]}

@@ -1,0 +1,278 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/src/mini-logic.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "mini-logic-rs",
+  "exports": [
+    {
+      "name": "warpLabel",
+      "file": "original/src/mini-logic.ts",
+      "line": 52,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "('disabled' | 'not_installed' | 'not_registered' | 'disconnected' | 'connecting' | 'connected' | 'error' | string)",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "busy",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "exitGroupLabel",
+      "file": "original/src/mini-logic.ts",
+      "line": 58,
+      "params": [
+        {
+          "name": "info",
+          "ts_type": "{ installed: boolean; running: boolean; live: number; busy?: string }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "working",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "activeManagedExit",
+      "file": "original/src/mini-logic.ts",
+      "line": 66,
+      "params": [
+        {
+          "name": "routeId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "routes",
+          "ts_type": "{ id: string; enabled: boolean }[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cfg",
+          "ts_type": "{ warp?: { engine?: string }; psiphon?: { enabled?: boolean }; surfshark?: { enabled?: boolean } }",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "'warp' | 'psiphon' | 'surfshark' | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "zaiQuotaSummary",
+      "file": "original/src/mini-logic.ts",
+      "line": 79,
+      "params": [
+        {
+          "name": "avail",
+          "ts_type": "{\n  ready?: number;\n  total?: number;\n  inFlightTotal?: number;\n  models?: Record<string, { knownRemaining?: number; knownTotal?: number; availableOn?: number }>;\n} | null",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  ready: number;\n  total: number;\n  glm54Rem: number;\n  glm54Tot: number;\n  flashRem: number;\n  flashTot: number;\n  hasQuota: boolean;\n}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatTokensCompact",
+      "file": "original/src/mini-logic.ts",
+      "line": 105,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatTheosCompact",
+      "file": "original/src/mini-logic.ts",
+      "line": 114,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatLatencyCompact",
+      "file": "original/src/mini-logic.ts",
+      "line": 121,
+      "params": [
+        {
+          "name": "msVal",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "issueTargetPage",
+      "file": "original/src/mini-logic.ts",
+      "line": 129,
+      "params": [
+        {
+          "name": "page",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "(| 'Overview'\n  | 'Models'\n  | 'Providers'\n  | 'Z.ai'\n  | 'DeepAI'\n  | 'Proxies'\n  | 'Relays'\n  | 'WARP'\n  | 'Psiphon'\n  | 'Surfshark'\n  | 'Routing'\n  | 'Doctor'\n  | 'Playground'\n  | 'Requests'\n  | 'Settings')",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filterMiniLogs",
+      "file": "original/src/mini-logic.ts",
+      "line": 135,
+      "params": [
+        {
+          "name": "logs",
+          "ts_type": "({ status: number })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "onlyErrors",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "limit",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "({ status: number })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "firstSentence",
+      "file": "original/src/mini-logic.ts",
+      "line": 142,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "max",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "routeOptionLabel",
+      "file": "original/src/mini-logic.ts",
+      "line": 147,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "info",
+          "ts_type": "{ label: string; role?: string }",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "clock",
+      "file": "original/src/mini-logic.ts",
+      "line": 152,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "messages": true,
+  "end_state": "scaffold"
+}

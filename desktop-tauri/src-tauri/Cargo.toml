@@ -1,0 +1,39 @@
+[package]
+name = "polygate-desktop"
+version = "0.8.0-beta.3"
+edition = "2021"
+publish = false
+description = "Polygate desktop shell: Tauri replacement for original/desktop (Electron)"
+
+[lib]
+name = "polygate_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "polygate-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "gzip", "brotli", "deflate", "stream", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+backend-rs = { path = "../../backend-rs" }
+# ListenerController type for the gateway listener attach (already in
+# the tree via backend-rs; no new crates).
+acme-rs = { path = "../../acme-rs" }
+
+[dev-dependencies]
+# Self-signed cert for the offline plain<->TLS rebind test (same pin
+# as acme-rs; already in the tree).
+rcgen = { version = "=0.14.12", default-features = false, features = ["pem", "ring"] }
+
+[workspace]

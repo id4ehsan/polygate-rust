@@ -1,0 +1,31 @@
+{
+  "bundle": {
+    "resources": {
+      "../../resources/psiphon/psiphon-tunnel-core-windows-i686.exe": "psiphon/psiphon-tunnel-core-windows-i686.exe",
+      "../../resources/psiphon/psiphon.json": "aether/windows-x86_64/psiphon.json",
+      "../../resources/psiphon/server-list.dat": "aether/windows-x86_64/server-list.dat",
+      "../../resources/psiphon/LICENSE": "psiphon/LICENSE",
+      "../../resources/psiphon/README.md": "psiphon/README.md",
+      "../../resources/psiphon/sha256.txt": "psiphon/sha256.txt",
+      "../../resources/opencode/2.6.6/opencode.exe": "agent/2.6.6/opencode.exe",
+      "../../resources/opencode/2.6.6/manifest.json": "agent/2.6.6/manifest.json",
+      "../../resources/opencode/2.6.6/package.json": "agent/2.6.6/package.json",
+      "../../resources/opencode/LICENSE": "agent/LICENSE",
+      "../../resources/opencode/README.md": "agent/README.md",
+      "../../resources/opencode/sha256.txt": "agent/sha256.txt",
+      "../../resources/aether/windows-x86_64/aether.exe": "aether/windows-x86_64/aether.exe",
+      "../../resources/aether/LICENSE": "aether/LICENSE",
+      "../../resources/aether/README.md": "aether/README.md",
+      "../../resources/aether/sha256.txt": "aether/sha256.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/THIRD-PARTY-NOTICES.txt": "aether/LICENSES/windows-x86_64/THIRD-PARTY-NOTICES.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/aether-LICENSE.txt": "aether/LICENSES/windows-x86_64/aether-LICENSE.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/lyrebird-LICENSE-GPL3.txt": "aether/LICENSES/windows-x86_64/lyrebird-LICENSE-GPL3.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/lyrebird-LICENSE.txt": "aether/LICENSES/windows-x86_64/lyrebird-LICENSE.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/lyrebird-THIRD-PARTY-NOTICES.txt": "aether/LICENSES/windows-x86_64/lyrebird-THIRD-PARTY-NOTICES.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/psiphon-tunnel-core-LICENSE.txt": "aether/LICENSES/windows-x86_64/psiphon-tunnel-core-LICENSE.txt",
+      "../../resources/aether/LICENSES/windows-x86_64/psiphon-tunnel-core-THIRD-PARTY-NOTICES.txt": "aether/LICENSES/windows-x86_64/psiphon-tunnel-core-THIRD-PARTY-NOTICES.txt",
+      "../../resources/aether/windows-x86_64/pt/psiphon-tunnel-core.exe": "aether/windows-x86_64/pt/psiphon-tunnel-core.exe",
+      "../../resources/aether/windows-x86_64/pt/lyrebird.exe": "aether/windows-x86_64/pt/lyrebird.exe"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "mcp-rs"
+version = "0.7.2"
+edition = "2021"
+publish = false
+description = "Polygate MCP hub (backend/mcp.ts): tools-only server + downstream stdio/Streamable-HTTP/legacy-SSE clients, on rmcp 3.13 types/handler with Polygate's exact HTTP surface"
+license = "MIT"
+
+# Exact pins. rmcp 3.13.0 is the current 3.x on crates.io (checked 2026-12-12);
+# research/mcp.md warned against the stale 0.17.0 docs line. axum/tokio/serde
+# match backend-rs so the coordinator can merge without version splits.
+[dependencies]
+async-trait = "=0.1.92"
+axum = "=0.8.9"
+bytes = "=1.12.2"
+futures = { version = "=0.3.34", default-features = false, features = ["std"] }
+getrandom = "=0.3.4"
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "stream", "http2"] }
+# No macros/schemars/auth: hub tools are runtime-discovered (hand-written
+# ServerHandler), and Polygate API-key auth stays in front (research §2.3/§4.10).
+rmcp = { version = "=3.13.0", default-features = false, features = ["server", "client"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros", "net", "time", "sync", "process", "io-util", "fs"] }
+url = "=2.5.8"
+
+[dev-dependencies]
+http-body-util = "=0.1.5"
+tower = { version = "=0.5.3", features = ["util"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
