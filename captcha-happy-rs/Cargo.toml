@@ -1,0 +1,39 @@
+[package]
+name = "captcha-happy-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Rust replacement for vendor/captcha-mint/captcha-happy.ts (ADR-016): pure-logic port + production chromiumoxide captcha backend (Bob decision 2026-12-19)"
+
+[dependencies]
+captcha-deadline-rs = { path = "../captcha-deadline-rs" }
+captcha-lease-rs = { path = "../captcha-lease-rs" }
+# Production captcha backend (src/chromium/): CDP driver for a
+# runtime-downloaded pinned Chrome-for-Testing headless-shell.
+# Chromium itself is NOT bundled/redistributed (no redistribution grant
+# for CfT); it is downloaded on the user machine from Google, SHA-256
+# pinned in src/chromium/acquire.rs. See that module for the licence note.
+chromiumoxide = "=0.7.0"
+futures = "0.3"
+# Funnel + acquisition HTTP. rustls + native roots (no OpenSSL build dep,
+# Windows-gnu friendly). `socks` so an env-proxy download can use a SOCKS
+# proxy; solve egress still rejects SOCKS explicitly (original semantics).
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "gzip", "brotli", "deflate", "stream", "socks"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+base64 = "0.22"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# "macros" is required by captcha-deadline-rs (tokio::select!) when this
+# crate is built standalone; backend-rs already enables it.
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "time", "sync", "macros", "net", "io-util"] }
+captcha-deadline-rs = { path = "../captcha-deadline-rs" }
+captcha-lease-rs = { path = "../captcha-lease-rs" }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+serde_json = "1"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

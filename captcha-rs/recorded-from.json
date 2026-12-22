@@ -1,0 +1,76 @@
+{
+  "unit": "original/vendor/captcha-mint/captcha.ts",
+  "files": 12,
+  "fingerprint": "c9b6da9f4c21dd3e",
+  "file_sha256": {
+    "original/vendor/captcha-mint/captcha-cookies.ts": "8e43444a1148154896e2ccaadd4a5a3086996b2f98d10ae655eea23461c0a6c2",
+    "original/vendor/captcha-mint/captcha-cpu-governor.ts": "7d42b99be8f28e355446b707c0ddcb7a1c4e61e67e2763bbb17f347a517683c0",
+    "original/vendor/captcha-mint/captcha-deadline.ts": "53d14833e50c686065386c75eb524e556fea01c53326f82ca33ded25a23b9adf",
+    "original/vendor/captcha-mint/captcha-happy.ts": "bf7171aec7d23f24c30978ded3ce5198b545f8f50e9d4e8d208a06db80d8f3bc",
+    "original/vendor/captcha-mint/captcha-lease.ts": "1942a16e3f6fae6bbea404f4f25c71074ec49a8c05d27ceacde280053b6ea02d",
+    "original/vendor/captcha-mint/captcha-pool.ts": "3ba67393926a0164fc73694c293911ea3e4359b54d1c826a1795ee9e4de2d062",
+    "original/vendor/captcha-mint/captcha-solver.ts": "7ff8036357501e415bbbe0b5720149d4f8b9280c42b4e9279e6d1a03cf378d5d",
+    "original/vendor/captcha-mint/captcha-sync-worker.ts": "c1c0f9799526985d48dc298c3b12c905d924796e38b66f8292a9fd42246fefab",
+    "original/vendor/captcha-mint/captcha-token.ts": "b18fbf02985ac52d109652b25265d1cb5ca08f92d0a1790fa10602eb638fabae",
+    "original/vendor/captcha-mint/captcha-transport.ts": "1835538f41994f5ba13af1d8d208222a780f65dbbf79c8c45081d7ddc46106d5",
+    "original/vendor/captcha-mint/captcha-worker-dispatch.ts": "5762e289aad99bcf1dab64a813636f70f38bb0d2379d87624ded2e12bc976710",
+    "original/vendor/captcha-mint/captcha.ts": "9174cc70f73f91f3af7430faeefc085382165c71f0dff5d1fa3ccffc2cfae8b0"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "Etc/UTC"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 216,
+  "cases_hash": "bd74844ba086cb89",
+  "generated": 216,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "original/vendor/captcha-mint/captcha-cpu-governor.ts",
+    "original/vendor/captcha-mint/captcha-deadline.ts",
+    "original/vendor/captcha-mint/captcha-lease.ts",
+    "original/vendor/captcha-mint/captcha-pool.ts",
+    "original/vendor/captcha-mint/captcha-solver.ts",
+    "original/vendor/captcha-mint/captcha-token.ts",
+    "original/vendor/captcha-mint/captcha-transport.ts",
+    "original/vendor/captcha-mint/captcha-worker-dispatch.ts",
+    "original/vendor/captcha-mint/captcha.ts"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/captcha-rs",
+      "--messages",
+      "--inputs",
+      "rust/captcha-rs/inputs.jsonl",
+      "--resolve-from",
+      "rust/captcha-rs/deps"
+    ],
+    "cwd": "../.."
+  }
+}

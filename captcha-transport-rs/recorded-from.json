@@ -1,0 +1,69 @@
+{
+  "unit": "original/vendor/captcha-mint/captcha-transport.ts",
+  "files": 1,
+  "fingerprint": "bd55c74a4a1d6ae5",
+  "file_sha256": {
+    "original/vendor/captcha-mint/captcha-transport.ts": "1835538f41994f5ba13af1d8d208222a780f65dbbf79c8c45081d7ddc46106d5"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "Etc/UTC"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 360,
+  "cases_hash": "9ddbb8a641594187",
+  "coverage": {
+    "lines": 74,
+    "reached": 30,
+    "files": [
+      {
+        "file": "original/vendor/captcha-mint/captcha-transport.ts",
+        "lines": 74,
+        "reached": 30,
+        "missed": "24-26, 31-32, 40-47, 51-81"
+      }
+    ]
+  },
+  "generated": 360,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "original/vendor/captcha-mint/captcha-transport.ts"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/captcha-transport-rs",
+      "--messages",
+      "--inputs",
+      "rust/captcha-transport-rs/inputs.jsonl",
+      "--resolve-from",
+      "rust/captcha-rs/deps"
+    ],
+    "cwd": "../.."
+  }
+}

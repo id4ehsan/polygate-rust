@@ -1,0 +1,16 @@
+[package]
+name = "captcha-pool-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-logic Rust port of vendor/captcha-mint pool/solver/mint/dispatch/governor state machines (Task D)"
+license = "MIT"
+
+[dependencies]
+captcha-happy-rs = { path = "../captcha-happy-rs" }
+captcha-lease-rs = { path = "../captcha-lease-rs" }
+tokio = { version = "1", features = ["rt", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+captcha-deadline-rs = { path = "../captcha-deadline-rs" }
+serde_json = "1"

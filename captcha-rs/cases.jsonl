@@ -1,0 +1,216 @@
+{"fn":"getCaptchaToken","args":["src/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["é"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello world"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hellons:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキスト"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leading"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.cline1\nline2"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ΣΊΣΥΦΟΣ"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing."],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  emoji 👍🏽 mix"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ünïcödéab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["key_name-1"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b😀c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["tab\tseparated"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["line1\nline2"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["src/a/b.tsns:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["tab\tseparated.leading"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[""],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abc"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["src/a/b.ts./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["key_name-1a.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straße{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ünïcödé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ns:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abc./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello world😀"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mix"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["key_name-1{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b😀cemoji 👍🏽 mix"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing.  padded  "],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["﻿bom"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hellohello world"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["{name} has {count} items{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  :"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["😀"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello worldkey_name-1"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:cHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello world./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["./x/**/*.jsonİstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:ctrailing."],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["{name} has {count} itemsns:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[":"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leadingİstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straße  padded  "],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  "],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["éünïcödé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßeΣΊΣΥΦΟΣ"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leadingtrailing."],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  a:b:c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßeünïcödé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello Worldemoji 👍🏽 mix"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["İstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b😀c./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:ca😀b😀c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["atab\tseparated"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキストa.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ünïcödé.leading"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["line1\nline2abc"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[":  padded  "],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello Worlda..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキストa..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a  padded  "],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello world日本語のテキスト"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.cns:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[":line1\nline2"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキスト{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ns:key.pathHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["tab\tseparatedHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello worlda.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mixHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLOab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  a.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.cHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLOa😀b😀c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a..ba:b:c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mixtrailing."],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a﻿bom"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLOkey_name-1"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキストab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["./x/**/*.json./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a..b﻿bom"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ΣΊΣΥΦΟΣemoji 👍🏽 mix"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLOa.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["astraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a..bHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:ca:b:c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ünïcödéhello world"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["İstanbulhello world"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abΣΊΣΥΦΟΣ"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  İstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["İstanbulünïcödé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leadingünïcödé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ns:key.pathline1\nline2"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["aa😀b😀c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLOstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[":src/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mixa.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[":ns:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a日本語のテキスト"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキストstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ab😀"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["key_name-1./x/**/*.json"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキストtab\tseparated"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.csrc/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["é:"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[":hello"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ΣΊΣΥΦΟΣab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキスト﻿bom"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["tab\tseparatedhello"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキスト日本語のテキスト"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßeHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["😀hello world"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ünïcödéa..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ünïcödéHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["😀HELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["éé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:cabc"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leadingsrc/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["./x/**/*.jsontab\tseparated"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["line1\nline2{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ab{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a..ba..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.ca..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ns:key.pathé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßeabc"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.cstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing.İstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["﻿bomab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b😀c:"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  a😀b😀c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing.src/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["src/a/b.tsa..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["İstanbulline1\nline2"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["éstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b😀c{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["asrc/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßetab\tseparated"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["hello worldHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["éhello"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["﻿boma😀b😀c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["tab\tseparatedkey_name-1"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["{name} has {count} itemsabc"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["﻿bom.leading"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abcünïcödé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mixHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abcİstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["{name} has {count} itemsHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ΣΊΣΥΦΟΣhello"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["HELLOa..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["İstanbula..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["😀  padded  "],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello WorldHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mixkey_name-1"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["﻿bomns:key.path"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leading:"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leadingé"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["aab"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßeHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing.日本語のテキスト"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["line1\nline2straße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello World:"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello Worldstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["emoji 👍🏽 mixstraße"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ΣΊΣΥΦΟΣ😀"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.cİstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing.hello"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["aa..b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello Worlda.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["straßesrc/a/b.ts"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキスト😀"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["﻿bomtrailing."],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語のテキストemoji 👍🏽 mix"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":[".leading日本語のテキスト"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["  padded  .leading"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["éhello world"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["Hello World﻿bom"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b😀cİstanbul"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["abcHELLO"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:cΣΊΣΥΦΟΣ"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a:b:cline1\nline2"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a.b.cHello World"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["trailing..leading"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a..ba.b.c"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["héllo wörld"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["👍🏽 thumbs"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["日本語"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["ılık ırmak"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["👨‍👩‍👧 family"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a😀b"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a²b x½ y①"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["aⅠb Ⅻ"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["a𐐀b 𝐀bc"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["कि ٣٤"],"error":"Captcha config unavailable","error_type":"Error","post":true}
+{"fn":"getCaptchaToken","args":["1.0.0"],"error":"Captcha config unavailable","error_type":"Error","post":true,"from":{"source":"inputs","line":1,"file":"rust/captcha-rs/inputs.jsonl"}}
+{"fn":"getCaptchaToken","args":[""],"error":"Captcha config unavailable","error_type":"Error","post":true,"from":{"source":"inputs","line":2,"file":"rust/captcha-rs/inputs.jsonl"}}
+{"fn":"getCaptchaToken","args":["0.0.0"],"error":"Captcha config unavailable","error_type":"Error","post":true,"from":{"source":"inputs","line":3,"file":"rust/captcha-rs/inputs.jsonl"}}
+{"fn":"getCaptchaToken","args":["3.2.1-beta.1"],"error":"Captcha config unavailable","error_type":"Error","post":true,"from":{"source":"inputs","line":4,"file":"rust/captcha-rs/inputs.jsonl"}}
+{"fn":"getCaptchaToken","args":["a b&c=d?e"],"error":"Captcha config unavailable","error_type":"Error","post":true,"from":{"source":"inputs","line":5,"file":"rust/captcha-rs/inputs.jsonl"}}

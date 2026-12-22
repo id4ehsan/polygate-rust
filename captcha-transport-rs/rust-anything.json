@@ -1,0 +1,63 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/captcha-mint/captcha-transport.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "captcha-transport-rs",
+  "exports": [
+    {
+      "name": "validateCaptchaProxy",
+      "file": "original/vendor/captcha-mint/captcha-transport.ts",
+      "line": 9,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "createCaptchaRoute",
+      "file": "original/vendor/captcha-mint/captcha-transport.ts",
+      "line": 23,
+      "reason": "uses `CaptchaRoute`, which mentions `Dispatcher`, a class or library type"
+    },
+    {
+      "name": "bootstrapCaptchaRoute",
+      "file": "original/vendor/captcha-mint/captcha-transport.ts",
+      "line": 30,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "__setCaptchaTransportForTest",
+      "file": "original/vendor/captcha-mint/captcha-transport.ts",
+      "line": 36,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "captchaFetch",
+      "file": "original/vendor/captcha-mint/captcha-transport.ts",
+      "line": 39,
+      "reason": "uses `RequestInit`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "readBoundedBody",
+      "file": "original/vendor/captcha-mint/captcha-transport.ts",
+      "line": 50,
+      "reason": "uses `Response`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    }
+  ],
+  "messages": true,
+  "end_state": "scaffold"
+}

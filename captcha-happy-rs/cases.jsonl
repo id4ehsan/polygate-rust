@@ -1,0 +1,13 @@
+{"fn":"sniff_mime","input":"https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js","expected":"application/javascript"}
+{"fn":"sniff_mime","input":"https://x.example/a.JS?v=1","expected":"application/javascript"}
+{"fn":"sniff_mime","input":"https://x.example/a.css","expected":"text/css"}
+{"fn":"sniff_mime","input":"https://x.example/a.png#frag","expected":"image/png"}
+{"fn":"sniff_mime","input":"https://x.example/a.jpeg","expected":"image/jpeg"}
+{"fn":"sniff_mime","input":"https://x.example/a.jpg?x=.js","expected":"image/jpeg"}
+{"fn":"sniff_mime","input":"https://x.example/a.json","expected":"application/json"}
+{"fn":"sniff_mime","input":"https://x.example/a.wasm","expected":"application/octet-stream"}
+{"fn":"sha1_hex","input":"","expected":"da39a3ee5e6b4b0d3255bfef95601890afd80709"}
+{"fn":"sha1_hex","input":"abc","expected":"a9993e364706816aba3e25717850c26c9cd0d89d"}
+{"fn":"sha1_hex","input":"https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js","expected":"98eabfd3403370b42850d5fa7ba4378b3ab4a31d"}
+{"fn":"wrap_guest_source","input":"var x=1;","filename":"https://o.alicdn.com/a.js","scope":"w1","expected":"with(globalThis.__capGuestScopes[\"w1\"]){\nvar x=1;\n}\n//# sourceURL=https://o.alicdn.com/a.js"}
+{"fn":"wrap_guest_source","input":"var x=1;","filename":null,"scope":"w2","expected":"with(globalThis.__capGuestScopes[\"w2\"]){\nvar x=1;\n}"}

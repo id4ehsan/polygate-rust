@@ -1,0 +1,26 @@
+[
+  {
+    "path": "desktop-tauri/frontend/src/agent-logic-wasm/agent_logic_rs_bg.wasm",
+    "b64": "binaries/desktop-tauri__frontend__src__agent-logic-wasm__agent_logic_rs_bg.wasm.b64",
+    "sha256": "148eb2d3dd67d34843fa9962437bb0b9cc917fda0c3629bd8b8389c4238a4916",
+    "bytes": 714335
+  },
+  {
+    "path": "desktop-tauri/frontend/src/api-wasm/api_rs_bg.wasm",
+    "b64": "binaries/desktop-tauri__frontend__src__api-wasm__api_rs_bg.wasm.b64",
+    "sha256": "303d54f8ccdec791e639e38080f810e8c09200ebe4955df2b47facb1a35554ec",
+    "bytes": 534768
+  },
+  {
+    "path": "desktop-tauri/src-tauri/icons/icon.ico",
+    "b64": "binaries/desktop-tauri__src-tauri__icons__icon.ico.b64",
+    "sha256": "43b126870bc79a0d2650486ae6f3694b434854c6007d93731a245fd8cb00c7f0",
+    "bytes": 22187
+  },
+  {
+    "path": "desktop-tauri/src-tauri/icons/icon.png",
+    "b64": "binaries/desktop-tauri__src-tauri__icons__icon.png.b64",
+    "sha256": "375225314bd5b95e4d24b25faeb61e0a8199ab1e49c792e2efb08367c8b06a2e",
+    "bytes": 12573
+  }
+]

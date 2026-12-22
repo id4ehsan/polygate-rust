@@ -1,0 +1,22 @@
+[package]
+name = "captcha-deadline-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native Rust port of vendor/captcha-mint/captcha-deadline.ts (ADR-016)"
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "time", "sync", "macros", "net", "io-util"] }
+
+[features]
+default = []
+# Real HTTP fetch race via reqwest. The core crate is transport-agnostic:
+# `fetch_with` reproduces the run/consume/cancel contract for any transport.
+http = ["dep:reqwest"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

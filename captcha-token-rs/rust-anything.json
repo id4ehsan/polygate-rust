@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/captcha-mint/captcha-token.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "captcha-token-rs",
+  "exports": [
+    {
+      "name": "parseCertifyId",
+      "file": "original/vendor/captcha-mint/captcha-token.ts",
+      "line": 2,
+      "params": [
+        {
+          "name": "param",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isCaptchaDuplicateError",
+      "file": "original/vendor/captcha-mint/captcha-token.ts",
+      "line": 16,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isCaptchaIpBlockError",
+      "file": "original/vendor/captcha-mint/captcha-token.ts",
+      "line": 29,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "messages": true,
+  "end_state": "scaffold"
+}

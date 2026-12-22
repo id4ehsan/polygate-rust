@@ -1,0 +1,51 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/captcha-mint/captcha.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "captcha-rs",
+  "exports": [
+    {
+      "name": "getCaptchaToken",
+      "file": "original/vendor/captcha-mint/captcha.ts",
+      "line": 80,
+      "params": [
+        {
+          "name": "appVersion",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<{ verifyParam: string; region: string }>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "detectCaptchaChallenge",
+      "file": "original/vendor/captcha-mint/captcha.ts",
+      "line": 38,
+      "reason": "uses `Response`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "shutdownCaptcha",
+      "file": "original/vendor/captcha-mint/captcha.ts",
+      "line": 89,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "startCaptchaPool",
+      "file": "original/vendor/captcha-mint/captcha.ts",
+      "line": 98,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    }
+  ],
+  "messages": true,
+  "end_state": "scaffold"
+}

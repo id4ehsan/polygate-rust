@@ -1,0 +1,16 @@
+[package]
+name = "captcha-lease-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native Rust port of vendor/captcha-mint/captcha-lease.ts (ADR-016)"
+
+[dependencies]
+captcha-deadline-rs = { path = "../captcha-deadline-rs" }
+tokio = { version = "1", features = ["rt", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

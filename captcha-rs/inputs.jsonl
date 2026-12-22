@@ -1,0 +1,5 @@
+{"fn": "getCaptchaToken", "args": ["1.0.0"]}
+{"fn": "getCaptchaToken", "args": [""]}
+{"fn": "getCaptchaToken", "args": ["0.0.0"]}
+{"fn": "getCaptchaToken", "args": ["3.2.1-beta.1"]}
+{"fn": "getCaptchaToken", "args": ["a b&c=d?e"]}

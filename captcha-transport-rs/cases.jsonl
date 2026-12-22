@@ -1,0 +1,360 @@
+{"fn":"validateCaptchaProxy","args":["abc"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2src/a/b.ts"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["  padded  "],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbul"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hello world"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキストé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿bom"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2a😀b😀c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["straße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mix"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hello"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["key_name-1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀cHELLO"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["é"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["😀"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing."],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ab{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.ts"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.hello"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a:b:c"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbul./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.chello"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLO"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀cΣΊΣΥΦΟΣ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["Hello World"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLOkey_name-1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿bom{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["tab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ab  padded  "],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leadingstraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.ca..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[""],"ok":"","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mix:"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["{name} has {count} itemsab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["é.leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLOns:key.path"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a..bHello World"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ns:key.path{name} has {count} items"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.ts.leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣhello world"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abca..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ns:key.path"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.é"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abc{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["Hello World{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödéünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["{name} has {count} itemsstraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.ts﻿bom"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["tab\tseparatedHELLO"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["éé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["aİstanbul"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["aline1\nline2"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2straße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hello worldtab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["./x/**/*.jsonstraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["  padded  日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣ😀"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["./x/**/*.jsonünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["😀😀"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mixhello"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["{name} has {count} itemstrailing."],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mix日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mixtrailing."],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿bom./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["key_name-1tab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leading:"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":hello world"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hello worldHello World"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbulünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["helloa:b:c"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a:b:c{name} has {count} items"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leadingline1\nline2"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leadingHELLO"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödéa😀b😀c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":﻿bom"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ns:key.path:"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2hello world"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣns:key.path"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.c  padded  "],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abca.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["straßeé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["aba..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀cHello World"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿boma"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ns:key.patha😀b😀c"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbulabc"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["aa"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.cünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ab./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["😀a:b:c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2tab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキストa😀b😀c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀cabc"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mixsrc/a/b.ts"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbulhello world"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mix.leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["éhello"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hellokey_name-1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödéa.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["tab\tseparated:"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":a..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["  padded  emoji 👍🏽 mix"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.cab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mixtab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.tsHello World"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":emoji 👍🏽 mix"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbulline1\nline2"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abca"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2line1\nline2"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["./x/**/*.json{name} has {count} items"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2abc"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a:b:cHello World"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿bomHELLO"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLO日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.a:b:c"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLOtab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a:b:cHELLO"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿bom﻿bom"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödé  padded  "],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.tskey_name-1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abckey_name-1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mix./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödé﻿bom"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLOΣΊΣΥΦΟΣ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mixünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hellostraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["  padded  :"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキスト:"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣ日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.tstab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödéstraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.straße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["tab\tseparateda..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["line1\nline2a.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["tab\tseparateda.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abcΣΊΣΥΦΟΣ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["😀a.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.cΣΊΣΥΦΟΣ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣa:b:c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["HELLO.leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leadinga..b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["trailing.emoji 👍🏽 mix"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキストhello"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ns:key.path  padded  "],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["atab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["  padded  ünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["key_name-1ab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["./x/**/*.jsonhello world"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["éa.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["tab\tseparated  padded  "],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["emoji 👍🏽 mixa.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["İstanbulemoji 👍🏽 mix"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ünïcödé.leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["﻿bomünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hello world日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["Hello Worldé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["😀./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.tsa.b.c"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abcns:key.path"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leadingtab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a:b:ckey_name-1"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a:b:ctab\tseparated"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["src/a/b.tsab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["Hello Worldab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣtrailing."],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["./x/**/*.jsona"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["key_name-1line1\nline2"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["hello  padded  "],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a.b.c日本語のテキスト"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキストHello World"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[".leading./x/**/*.json"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキストünïcödé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ékey_name-1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語のテキストstraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[":ab"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["straßetab\tseparated"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΊΣΥΦΟΣé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀cstraße"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b😀c:"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a..b.leading"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["  padded  src/a/b.ts"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["😀:"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["abé"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["héllo wörld"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["👍🏽 thumbs"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["日本語"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ılık ırmak"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["👨‍👩‍👧 family"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a😀b"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a²b x½ y①"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["aⅠb Ⅻ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a𐐀b 𝐀bc"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["कि ٣٤"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["Iı İi"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["K K k"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ſ s S"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["x‍y 👨‍👩‍👧"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["a b c　d"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["١٢٣ ٤٥"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["𝟘𝟙 ²³"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["snake_case foo-bar o'neil"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ǅungla Ǆ"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["one\r\ntwo threefour"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["café café"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":["ΣΑΣ σας ς"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true}
+{"fn":"validateCaptchaProxy","args":[""],"ok":"","post":true,"from":{"source":"inputs","line":1,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":[" "],"ok":"","post":true,"from":{"source":"inputs","line":2,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["  \t\n\r  "],"ok":"","post":true,"from":{"source":"inputs","line":3,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":[" "],"ok":"","post":true,"from":{"source":"inputs","line":4,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["﻿"],"ok":"","post":true,"from":{"source":"inputs","line":5,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":[" "],"ok":"","post":true,"from":{"source":"inputs","line":6,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["　 "],"ok":"","post":true,"from":{"source":"inputs","line":7,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":8,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["​http://example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":9,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["\u0001http://example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":10,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["\u0000http://example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":11,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["  http://example.com:8080  "],"ok":"http://example.com:8080/","post":true,"from":{"source":"inputs","line":12,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["\t https://proxy.example.com \n"],"ok":"https://proxy.example.com/","post":true,"from":{"source":"inputs","line":13,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["﻿http://example.com﻿"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":14,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":[" http://example.com "],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":15,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":16,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["https://example.com"],"ok":"https://example.com/","post":true,"from":{"source":"inputs","line":17,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":18,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:8080"],"ok":"http://example.com:8080/","post":true,"from":{"source":"inputs","line":19,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:80"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":20,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["https://example.com:443"],"ok":"https://example.com/","post":true,"from":{"source":"inputs","line":21,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["https://example.com:80"],"ok":"https://example.com:80/","post":true,"from":{"source":"inputs","line":22,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:443"],"ok":"http://example.com:443/","post":true,"from":{"source":"inputs","line":23,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["HTTP://EXAMPLE.COM"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":24,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["Http://User:Pass@Example.COM:8080/"],"ok":"http://User:Pass@example.com:8080/","post":true,"from":{"source":"inputs","line":25,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://user:pass@example.com:3128"],"ok":"http://user:pass@example.com:3128/","post":true,"from":{"source":"inputs","line":26,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://user@example.com"],"ok":"http://user@example.com/","post":true,"from":{"source":"inputs","line":27,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://user:pa:ss@example.com"],"ok":"http://user:pa%3Ass@example.com/","post":true,"from":{"source":"inputs","line":28,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://@example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":29,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://:pass@example.com"],"ok":"http://:pass@example.com/","post":true,"from":{"source":"inputs","line":30,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://user%40domain:pa%3Ass@example.com"],"ok":"http://user%40domain:pa%3Ass@example.com/","post":true,"from":{"source":"inputs","line":31,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://127.0.0.1:1080"],"ok":"http://127.0.0.1:1080/","post":true,"from":{"source":"inputs","line":32,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://[::1]:8080"],"ok":"http://[::1]:8080/","post":true,"from":{"source":"inputs","line":33,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://[2001:db8::1]"],"ok":"http://[2001:db8::1]/","post":true,"from":{"source":"inputs","line":34,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com."],"ok":"http://example.com./","post":true,"from":{"source":"inputs","line":35,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exa_mple.com"],"ok":"http://exa_mple.com/","post":true,"from":{"source":"inputs","line":36,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://a-b.example-1.com"],"ok":"http://a-b.example-1.com/","post":true,"from":{"source":"inputs","line":37,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://xn--mnchen-3ya.de"],"ok":"http://xn--mnchen-3ya.de/","post":true,"from":{"source":"inputs","line":38,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://münchen.de"],"ok":"http://xn--mnchen-3ya.de/","post":true,"from":{"source":"inputs","line":39,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://ß.de"],"ok":"http://xn--zca.de/","post":true,"from":{"source":"inputs","line":40,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://faß.de"],"ok":"http://xn--fa-hia.de/","post":true,"from":{"source":"inputs","line":41,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://☃.net"],"ok":"http://xn--n3h.net/","post":true,"from":{"source":"inputs","line":42,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://😀.com"],"ok":"http://xn--e28h.com/","post":true,"from":{"source":"inputs","line":43,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://ı.com"],"ok":"http://xn--cfa.com/","post":true,"from":{"source":"inputs","line":44,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://İ.com"],"ok":"http://xn--i-9bb.com/","post":true,"from":{"source":"inputs","line":45,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com?"],"ok":"http://example.com/?","post":true,"from":{"source":"inputs","line":46,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com#"],"ok":"http://example.com/#","post":true,"from":{"source":"inputs","line":47,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/?"],"ok":"http://example.com/?","post":true,"from":{"source":"inputs","line":48,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/#"],"ok":"http://example.com/#","post":true,"from":{"source":"inputs","line":49,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com?#"],"ok":"http://example.com/?#","post":true,"from":{"source":"inputs","line":50,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/?#"],"ok":"http://example.com/?#","post":true,"from":{"source":"inputs","line":51,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/."],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":52,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/.."],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":53,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/%2e"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":54,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/%2e%2e"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":55,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/./"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":56,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/foo/.."],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":57,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/foo/../"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":58,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":59,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:/"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":60,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:080"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":61,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:00080"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":62,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:65535"],"ok":"http://example.com:65535/","post":true,"from":{"source":"inputs","line":63,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http:example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":64,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http:/example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":65,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http:\\\\example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":66,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com\\"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":67,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http:\\/\\/example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":68,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exa\tmple.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":69,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["ht\ttp://example.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":70,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:80\n80"],"ok":"http://example.com:8080/","post":true,"from":{"source":"inputs","line":71,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://%65xample.com"],"ok":"http://example.com/","post":true,"from":{"source":"inputs","line":72,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://%41.com"],"ok":"http://a.com/","post":true,"from":{"source":"inputs","line":73,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://123.456"],"ok":"http://123.0.1.200/","post":true,"from":{"source":"inputs","line":74,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://0x7f.1"],"ok":"http://127.0.0.1/","post":true,"from":{"source":"inputs","line":75,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://0177.0.0.1"],"ok":"http://127.0.0.1/","post":true,"from":{"source":"inputs","line":76,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://2130706433"],"ok":"http://127.0.0.1/","post":true,"from":{"source":"inputs","line":77,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://0.0.0.0"],"ok":"http://0.0.0.0/","post":true,"from":{"source":"inputs","line":78,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["https://sub.domain.example.co.uk:8443/"],"ok":"https://sub.domain.example.co.uk:8443/","post":true,"from":{"source":"inputs","line":79,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":80,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["//example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":81,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":82,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://:8080"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":83,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exa mple.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":84,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:99999"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":85,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:65536"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":86,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:abc"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":87,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://[::1"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":88,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://[v1.fe]"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":89,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["://example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":90,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http//example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":91,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["ht tp://example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":92,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exam|ple.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":93,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exam^ple.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":94,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exam<ple.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":95,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://256.256.256.256"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":96,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://1.2.3.4.5"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":97,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:80:80"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":98,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["1http://example.com"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":99,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://exam ple.com:8080"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":100,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["not a url"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":101,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com:80x"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":102,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["https://[::ffff:999.1.1.1]"],"error":"invalid ZAI_CAPTCHA_PROXY URL","error_type":"Error","post":true,"from":{"source":"inputs","line":103,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["socks5://127.0.0.1:1080"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":104,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["socks://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":105,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["socks5h://example.com:1080"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":106,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["ftp://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":107,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["ws://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":108,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["wss://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":109,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["file:///etc/passwd"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":110,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["data:text/plain,hi"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":111,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["javascript:alert(1)"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":112,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["mailto:a@example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":113,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["about:blank"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":114,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["chrome://extensions"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":115,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["httpx://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":116,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["socks5://example.com/path?x=1#frag"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":117,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http+unix://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":118,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["SOCKS5://example.com"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":119,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["git://example.com/repo.git"],"error":"unsupported ZAI_CAPTCHA_PROXY scheme: only HTTP/HTTPS proxies are supported; SOCKS cannot fall back to direct","error_type":"Error","post":true,"from":{"source":"inputs","line":120,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/proxy"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":121,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/proxy/"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":122,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com//"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":123,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/?x=1"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":124,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com?x"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":125,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/#frag"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":126,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com#frag"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":127,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/path?x=1#frag"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":128,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/%20"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":129,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/%2f"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":130,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/../foo"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":131,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["https://example.com:8443/pac"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":132,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/foo/."],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":133,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com\\path"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":134,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com?="],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":135,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com#="],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":136,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
+{"fn":"validateCaptchaProxy","args":["http://example.com/?a=b&c=d"],"error":"invalid ZAI_CAPTCHA_PROXY: expected an HTTP/HTTPS proxy origin","error_type":"Error","post":true,"from":{"source":"inputs","line":137,"file":"rust/captcha-transport-rs/inputs.jsonl"}}
