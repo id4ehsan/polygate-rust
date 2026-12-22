@@ -54,3 +54,9 @@ audit.jsonl
 .idea/
 .vscode/
 *.log
+
+# Generated frontend wasm and icons (regenerate, see README Building)
+desktop-tauri/frontend/src/api-wasm/*.wasm
+desktop-tauri/frontend/src/agent-logic-wasm/*.wasm
+desktop-tauri/src-tauri/icons/icon.ico
+desktop-tauri/src-tauri/icons/icon.png

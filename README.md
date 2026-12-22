@@ -115,11 +115,19 @@ copy; some internal docs still use that prefix).
 ## Building
 
 Prerequisites: a current Rust toolchain (rustup), [Bun](https://bun.sh/)
-for the frontend, and the Tauri CLI (`cargo install tauri-cli --version ^2`).
+for the frontend, the Tauri CLI (`cargo install tauri-cli --version ^2`),
+and wasm-bindgen (`cargo install wasm-bindgen-cli --version 0.2.130`).
+Generated frontend `.wasm` modules and Tauri icons are not committed;
+regenerate the wasm first with `./scripts/build-wasm.sh`, and icons with
+`cargo tauri icon desktop-tauri/frontend/public/favicon.svg` before
+bundling installers.
 Windows builds need the WebView2 Evergreen runtime at run time; Linux
 builds need WebKitGTK development libraries.
 
 ```sh
+# Generated frontend wasm (not committed)
+./scripts/build-wasm.sh
+
 # Frontend
 cd desktop-tauri/frontend
 bun install
