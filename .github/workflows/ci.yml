@@ -1,0 +1,100 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend-rs
+      - name: Test backend
+        working-directory: backend-rs
+        run: cargo test --release
+      - name: Build backend
+        working-directory: backend-rs
+        run: cargo build --release
+      - name: Smoke test (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          export POLYGATE_STATE="$(mktemp -d)"
+          export POLYGATE_ADMIN_TOKEN="$(openssl rand -hex 16)"
+          export POLYGATE_PORT=4317
+          ./backend-rs/target/release/backend-rs &
+          pid=$!
+          trap 'kill $pid' EXIT
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4317/healthz && break || sleep 1; done
+          curl -sf http://127.0.0.1:4317/healthz
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4317/admin/state)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $POLYGATE_ADMIN_TOKEN" http://127.0.0.1:4317/admin/state)" = 200
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:POLYGATE_STATE = Join-Path $env:RUNNER_TEMP "polygate-state"
+          New-Item -ItemType Directory -Force $env:POLYGATE_STATE | Out-Null
+          $env:POLYGATE_ADMIN_TOKEN = [guid]::NewGuid().ToString("N")
+          $env:POLYGATE_PORT = "4317"
+          $proc = Start-Process -PassThru .\backend-rs\target\release\backend-rs.exe
+          try {
+            $ok = $false
+            foreach ($i in 1..30) {
+              try { if ((Invoke-WebRequest -UseBasicParsing http://127.0.0.1:4317/healthz).StatusCode -eq 200) { $ok = $true; break } }
+              catch { Start-Sleep 1 }
+            }
+            if (-not $ok) { throw "healthz never returned 200" }
+            $noAuth = (Invoke-WebRequest -UseBasicParsing -SkipHttpErrorCheck http://127.0.0.1:4317/admin/state).StatusCode
+            $auth = (Invoke-WebRequest -UseBasicParsing -SkipHttpErrorCheck -Headers @{Authorization = "Bearer $env:POLYGATE_ADMIN_TOKEN"} http://127.0.0.1:4317/admin/state).StatusCode
+            if ($noAuth -ne 401 -or $auth -ne 200) { throw "admin auth pattern wrong: $noAuth/$auth (want 401/200)" }
+          } finally { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+  frontend-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: oven-sh/setup-bun@v2
+      - name: Linux Tauri dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Install wasm-bindgen 0.2.130
+        shell: bash
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - name: Regenerate frontend wasm
+        shell: bash
+        run: ./scripts/build-wasm.sh
+      - name: Build frontend (bun)
+        working-directory: desktop-tauri/frontend
+        shell: bash
+        run: |
+          bun install --frozen-lockfile || bun install
+          bun run build
+      - name: Check desktop crate
+        working-directory: desktop-tauri/src-tauri
+        shell: bash
+        run: |
+          # Icons are not committed; regenerate if absent.
+          if [ ! -f icons/icon.png ]; then
+            cargo install tauri-cli --version "^2" --locked
+            cargo tauri icon ../frontend/public/favicon.svg || echo "::warning::icon regeneration failed; desktop check may fail on bundle config"
+          fi
+          cargo check --release

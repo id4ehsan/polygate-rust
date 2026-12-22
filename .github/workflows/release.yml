@@ -1,0 +1,215 @@
+name: Release
+# Future releases only. The v0.8.0-beta.3-rust.1 prerelease assets are the
+# exact locally built files (hashes in its notes) and must be uploaded
+# manually; CI-built assets will differ (signing/sidecars) and must not
+# replace them. See docs/CI-RELEASE.md.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build (manual run; no release upload unless run from that tag)'
+        required: false
+permissions:
+  contents: write
+env:
+  AETHER_VERSION: v2.5.4
+  PSIPHON_COMMIT: 5ef8dc79dc7cb19b0db998bbe6c595e856f49439
+  OPENCODE_VERSION: 2.6.6
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows-x86_64
+            aether_asset: aether-windows-x86_64.zip
+            aether_sha256: 623521d52c60d87ab06b9485d7ab9ac506c6b8c48e1c9420a958ce5b6715b5c2
+            psiphon_src: windows/psiphon-tunnel-core-i686.exe
+            psiphon_dst: resources/psiphon/psiphon-tunnel-core-windows-i686.exe
+            psiphon_sha256: 1e211bdd7a584faa9f9bad345595ed57249e6b867d17bb5da4c70a6f0e041db4
+          - os: ubuntu-latest
+            platform: linux-x86_64
+            aether_asset: aether-linux-x86_64-musl.tar.gz
+            aether_sha256: b8af14794b4f11d2e50716bcdf03c1f7b7ccdeeae072b3861d8358d9beced6b8
+            psiphon_src: linux/psiphon-tunnel-core-x86_64
+            psiphon_dst: resources/psiphon/psiphon-tunnel-core-linux-amd64
+            psiphon_sha256: 1bc1bffba94284562e3387e45be184ccfc9edbd753da6f9d058d4c9c167e3cfb
+          - os: macos-latest
+            platform: macos-arm64
+            aether_asset: aether-macos-arm64.tar.gz
+            aether_sha256: 2073ac8f83c5cbbc35adb1ef0392845db2b98d154ef3c972faa5ba8143879a46
+            # No official Psiphon macOS build exists at the pinned commit
+            # (repo has android/ios/linux/windows only); the Aether pt/
+            # psiphon-tunnel-core in the archive above is the macOS path.
+            psiphon_src: ''
+            psiphon_dst: ''
+            psiphon_sha256: ''
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: oven-sh/setup-bun@v2
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            backend-rs
+            desktop-tauri/src-tauri
+      - name: Linux Tauri dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Download pinned sidecars (Aether + pt cores, Psiphon official)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256_check() { if command -v sha256sum >/dev/null; then sha256sum -c -; else shasum -a 256 -c -; fi; }
+          mkdir -p "resources/aether/${{ matrix.platform }}/pt" resources/psiphon
+          # Aether patterniha v2.5.4 (archive contains aether[.exe], pt/psiphon-tunnel-core[.exe], pt/lyrebird[.exe], LICENSES/)
+          curl -fL -o /tmp/aether-archive "https://github.com/patterniha/Aether/releases/download/${AETHER_VERSION}/${{ matrix.aether_asset }}"
+          echo "${{ matrix.aether_sha256 }}  /tmp/aether-archive" | sha256_check
+          mkdir -p /tmp/aether-extract
+          if [[ "${{ matrix.aether_asset }}" == *.zip ]]; then unzip -q /tmp/aether-archive -d /tmp/aether-extract; else tar -xzf /tmp/aether-archive -C /tmp/aether-extract; fi
+          # TODO: confirm archive internal layout on first CI run; flatten one level if nested.
+          src=/tmp/aether-extract
+          [ -f "$src/aether.exe" ] || [ -f "$src/aether" ] || src=$(find /tmp/aether-extract -maxdepth 2 -name 'aether*' -type f | head -1 | xargs -r dirname)
+          cp -R "$src"/. "resources/aether/${{ matrix.platform }}/"
+          rm -f "resources/aether/${{ matrix.platform }}/run-aether.bat"
+          # Psiphon official tunnel-core at pinned commit (none for macOS)
+          if [ -n "${{ matrix.psiphon_src }}" ]; then
+            curl -fL -o "${{ matrix.psiphon_dst }}" "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/${PSIPHON_COMMIT}/${{ matrix.psiphon_src }}"
+            echo "${{ matrix.psiphon_sha256 }}  ${{ matrix.psiphon_dst }}" | sha256_check
+          else
+            echo "No official Psiphon build for ${{ matrix.platform }}; relying on Aether pt/psiphon-tunnel-core"
+          fi
+          ls -R "resources/aether/${{ matrix.platform }}" resources/psiphon
+      - name: Download pinned OpenCode 2.6.6 (Windows only)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL -o /tmp/opencode.tgz "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-${OPENCODE_VERSION}.tgz"
+          mkdir -p /tmp/opencode-extract resources/opencode/2.6.6
+          tar -xzf /tmp/opencode.tgz -C /tmp/opencode-extract
+          cp /tmp/opencode-extract/package/bin/opencode.exe resources/opencode/2.6.6/opencode.exe
+          echo "0288c42bedd7c7694e382157f9cbb1b1ea98881b90247ba6c993eed02539cb9b  resources/opencode/2.6.6/opencode.exe" | sha256sum -c -
+      - name: Install wasm-bindgen 0.2.130 and regenerate wasm
+        shell: bash
+        run: |
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+          ./scripts/build-wasm.sh
+      - name: Build frontend (bun)
+        working-directory: desktop-tauri/frontend
+        shell: bash
+        run: |
+          bun install --frozen-lockfile || bun install
+          bun run build
+      - name: Build backend
+        working-directory: backend-rs
+        run: cargo build --release
+      - name: Regenerate icons if absent
+        shell: bash
+        run: |
+          cargo install tauri-cli --version "^2" --locked
+          if [ ! -f desktop-tauri/src-tauri/icons/icon.png ]; then
+            (cd desktop-tauri/src-tauri && cargo tauri icon ../frontend/public/favicon.svg)
+          fi
+      - name: Build desktop bundles (NSIS / AppImage+deb / dmg+app)
+        working-directory: desktop-tauri
+        shell: bash
+        env:
+          # Ad-hoc signing on macOS (no Developer ID / notarization yet);
+          # Gatekeeper will still warn. See docs/CI-RELEASE.md.
+          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && '-' || '' }}
+        run: |
+          case "$RUNNER_OS" in
+            Windows) cargo tauri build --bundles nsis ;;
+            macOS) cargo tauri build --bundles dmg,app ;;
+            *) cargo tauri build --bundles appimage,deb ;;
+          esac
+      - name: Optional Windows code signing
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if (-not $env:WINDOWS_CERT_PFX_BASE64) {
+            Write-Warning "WINDOWS_CERT_PFX_BASE64 secret not set: shipping UNSIGNED binaries. SmartScreen will warn. Set the secret (base64 PFX) + WINDOWS_CERT_PASSWORD to sign."
+            exit 0
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP "cert.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX_BASE64))
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1 -ExpandProperty FullName
+          Get-ChildItem -Recurse desktop-tauri\src-tauri\target\release\bundle -Include *.exe | ForEach-Object {
+            & $signtool sign /f $pfx /p $env:WINDOWS_CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $_.FullName
+          }
+          Remove-Item $pfx -Force
+      - name: Package Windows portable zip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}" -replace '^v',''
+          $stage = "dist/polygate-$version-windows-x86_64"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item desktop-tauri\src-tauri\target\release\*.exe $stage -ErrorAction SilentlyContinue
+          Copy-Item backend-rs\target\release\backend-rs.exe $stage
+          Copy-Item -Recurse resources\aether,resources\psiphon,resources\opencode $stage
+          # TODO: verify portable layout matches the manually built zip
+          # (exe-anchored aether/psiphon/agent folders) on first CI run.
+          Compress-Archive -Path "$stage\*" -DestinationPath "dist/polygate-$version-windows-x86_64.zip"
+          Copy-Item desktop-tauri\src-tauri\target\release\bundle\nsis\*.exe dist\
+      - name: Collect Linux packages
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p dist
+          find desktop-tauri/src-tauri/target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) -exec cp {} dist/ \;
+          ls -lh dist
+      - name: Collect macOS packages (dmg + app zip + backend tarball)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          version="${GITHUB_REF_NAME#v}"
+          find desktop-tauri/src-tauri/target/release/bundle -type f -name '*.dmg' -exec cp {} dist/ \;
+          app=$(find desktop-tauri/src-tauri/target/release/bundle/macos -maxdepth 1 -name '*.app' | head -1)
+          test -n "$app"
+          ditto -c -k --keepParent "$app" "dist/polygate-$version-macos-arm64.app.zip"
+          stage="dist/polygate-$version-macos-arm64-backend"
+          mkdir -p "$stage"
+          cp backend-rs/target/release/backend-rs "$stage/polygate-backend"
+          cp -R resources/aether "$stage/"
+          tar -czf "dist/polygate-$version-macos-arm64-backend.tar.gz" -C dist "polygate-$version-macos-arm64-backend"
+          rm -rf "$stage"
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: SHA256SUMS
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - name: Upload to GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') || contains(github.ref_name, 'rc') }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
