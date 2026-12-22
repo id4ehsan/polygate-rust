@@ -1,0 +1,23 @@
+[request]
+method = "POST"
+path = "/v1/a%C2%A0b/completions"
+body = '{"model": "auto", "messages": [{"role": "user", "content": "Say hello"}]}'
+
+[request.headers]
+Authorization = "Bearer pg_your_key"
+Content-Type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-headers = "authorization, content-type, x-api-key, anthropic-version, anthropic-beta, x-session-id, x-session-affinity, x-zcode-affinity-scope, x-deepai-group"
+access-control-allow-methods = "GET, POST, OPTIONS"
+access-control-allow-origin = "*"
+access-control-expose-headers = "x-polygate-model, x-polygate-route, x-polygate-chain, x-polygate-skipped, retry-after"
+access-control-max-age = "600"
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"

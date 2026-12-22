@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/admin/login"
+body = "not json"
+
+[request.headers]
+content-type = "text/plain"
+
+[response]
+status = 415
+optional_headers = []
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"

@@ -1,0 +1,63 @@
+[package]
+name = "backend-rs"
+version = "0.8.0-beta.3"
+edition = "2021"
+description = "Polygate backend core: vault/backup/settings merge, activity.sqlite, metrics, admin surface, provider routing over an injectable upstream, SSE proxy primitive"
+license = "MIT"
+
+# Pinned per rust/research/vault-compat.md + axum-sse.md (checked 2026-12-12).
+# Exact pins for direct deps; Cargo.lock pins the rest.
+[dependencies]
+# Sibling crates integrated into the gateway (see src/integration.rs).
+acme-rs = { path = "../acme-rs" }
+agent-rs = { path = "../agent-rs" }
+opencode-rs = { path = "../opencode-rs" }
+async-trait = "=0.1.92"
+mcp-rs = { path = "../mcp-rs" }
+# Free provider bridge (src/providers_free.rs) + captcha trait seam.
+server-rs = { path = "../server-rs" }
+identity-rs = { path = "../identity-rs", default-features = false }
+captcha-happy-rs = { path = "../captcha-happy-rs" }
+chromiumoxide = "=0.7.0"
+captcha-lease-rs = { path = "../captcha-lease-rs" }
+# Non-direct transport/exits (src/transport.rs, src/engines.rs).
+psiphon-rs = { path = "../psiphon-rs" }
+usque-rs = { path = "../usque-rs" }
+wireproxy-rs = { path = "../wireproxy-rs" }
+tower = { version = "=0.5.3", features = ["util"] }
+aes-gcm = "=0.10.3"
+axum = "=0.8.9"
+base64 = "=0.22.1"
+bytes = "=1.12.2"
+flate2 = "=1.1.11" # gunzip bodies a Netlify relay cannot carry compressed
+futures = { version = "=0.3.34", default-features = false, features = ["std"] }
+getrandom = "=0.3.4"
+hmac = "=0.12.1"
+rusqlite = { version = "=0.37.0", features = ["bundled", "serialize"] }
+# Provider HTTP (direct routes only). Checked 2026-12-12: 0.12.28 is in the
+# local registry cache and network was available; pinned exact like the rest.
+reqwest = { version = "=0.12.28", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "gzip", "brotli", "deflate", "zstd", "stream", "json", "socks"] }
+scrypt = "=0.11.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros", "net", "time", "sync", "fs", "signal", "io-util", "process"] }
+
+# OpenCode sidecar lifecycle (src/agent_lifecycle.rs): Job Object
+# kill-on-close + process identity for orphan cleanup. Already in
+# the tree transitively (0.61.2 in Cargo.lock); direct dep only
+# adds the feature set below.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+
+[dev-dependencies]
+flate2 = "=1.1.11" # gunzip bridge request bodies in mocks
+psiphon-rs = { path = "../psiphon-rs" }
+async-trait = "=0.1.92"
+base64 = "=0.22.1"
+http-body-util = "=0.1.5"
+tower = { version = "=0.5.3", features = ["util"] }
+
+[profile.release]
+debug = false

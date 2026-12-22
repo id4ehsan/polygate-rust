@@ -1,0 +1,109 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/src/appearance.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "appearance-rs",
+  "exports": [
+    {
+      "name": "normalizeAppearance",
+      "file": "original/src/appearance.ts",
+      "line": 40,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "Partial<Record<keyof { mode: ('system' | 'light' | 'dark'); theme: string; font: string; text: string }, unknown>>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ mode: ('system' | 'light' | 'dark'); theme: string; font: string; text: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveMode",
+      "file": "original/src/appearance.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "('system' | 'light' | 'dark')",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "systemDark",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "'light' | 'dark'",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "appearanceAttributes",
+      "file": "original/src/appearance.ts",
+      "line": 53,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "{ mode: ('system' | 'light' | 'dark'); theme: string; font: string; text: string }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "systemDark",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<'data-mode' | 'data-theme' | 'data-font' | 'data-text', string | null>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "readAppearance",
+      "file": "original/src/appearance.ts",
+      "line": 64,
+      "params": [],
+      "returns": "{ mode: ('system' | 'light' | 'dark'); theme: string; font: string; text: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "saveAppearance",
+      "file": "original/src/appearance.ts",
+      "line": 69,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "applyAppearance",
+      "file": "original/src/appearance.ts",
+      "line": 75,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "followSystem",
+      "file": "original/src/appearance.ts",
+      "line": 88,
+      "reason": "takes or returns a function"
+    }
+  ],
+  "end_state": "scaffold"
+}

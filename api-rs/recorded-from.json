@@ -1,0 +1,67 @@
+{
+  "unit": "adapter/api.ts",
+  "files": 1,
+  "fingerprint": "3d01cd75372106fd",
+  "file_sha256": {
+    "adapter/api.ts": "ecdf16e5aa6bfa43213db11210c756b57f3a725412ef9e9dd5b0c055e73c63ae"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "Etc/UTC"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1590,
+  "cases_hash": "71c1132bf8f2ac8a",
+  "coverage": {
+    "lines": 54,
+    "reached": 54,
+    "files": [
+      {
+        "file": "adapter/api.ts",
+        "lines": 54,
+        "reached": 54,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 1590,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "adapter/api.ts"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.1",
+    "v8": "13.6.233.17-node.58",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/api-rs-napi",
+      "--messages",
+      "--inputs",
+      "rust/api-rs-napi/inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

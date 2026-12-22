@@ -1,0 +1,23 @@
+[package]
+name = "agent-rs"
+version = "0.7.2"
+edition = "2021"
+publish = false
+description = "Polygate agent interface (backend/agent.ts routes/events) shaped against opencode-rs; native execution remains explicitly Unsupported pending Bob's funding decision"
+license = "MIT"
+
+[dependencies]
+async-trait = "=0.1.92"
+axum = "=0.8.9"
+futures = { version = "=0.3.34", default-features = false, features = ["std"] }
+opencode-rs = { path = "../opencode-rs" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+http-body-util = "=0.1.5"
+tower = { version = "=0.5.3", features = ["util"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

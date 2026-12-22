@@ -1,0 +1,13 @@
+[request]
+method = "GET"
+path = "/rust-anything-missing"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"

@@ -1,0 +1,31 @@
+{"fn": "initFromLocation", "args": ["#token=abc123", "http://127.0.0.1:4317/", "/", ""]}
+{"fn": "initFromLocation", "args": ["#token=abc&x=1", "http://host/polygate/index.html", "/polygate/", "?y=2"]}
+{"fn": "initFromLocation", "args": ["", "http://host/polygate/", "/polygate/", ""]}
+{"fn": "initFromLocation", "args": ["#other=1", "https://example.com/a/b/c", "/a/b/c", "?q=1"]}
+{"fn": "initFromLocation", "args": ["#token=", "http://host/", "/", ""]}
+{"fn": "initFromLocation", "args": ["#token=a+b%20c", "http://host/x/", "/x/", ""]}
+{"fn": "atPath", "args": ["/polygate", "/api/state"]}
+{"fn": "atPath", "args": ["", "/api/state"]}
+{"fn": "hasTokenValue", "args": ["abc"]}
+{"fn": "hasTokenValue", "args": [""]}
+{"fn": "authHeaders", "args": ["abc"]}
+{"fn": "authHeaders", "args": [""]}
+{"fn": "planRequest", "args": ["/polygate", "tok", "/api/x"]}
+{"fn": "planRequest", "args": ["", "", "/api/x", {"a": 1, "b": [true, null, "s"]}]}
+{"fn": "planRequest", "args": ["", "tok", "/api/x", null]}
+{"fn": "planRequest", "args": ["", "", "/api/x", "text"]}
+{"fn": "planRequest", "args": ["", "", "/api/x", 42]}
+{"fn": "interpretResponse", "args": [200, true, "{\"ok\":true,\"n\":1}"]}
+{"fn": "interpretResponse", "args": [200, true, ""]}
+{"fn": "interpretResponse", "args": [200, true, "<html>captive</html>"]}
+{"fn": "interpretResponse", "args": [200, true, "[1,2]"]}
+{"fn": "interpretResponse", "args": [200, true, "null"]}
+{"fn": "interpretResponse", "args": [403, false, "{\"error\":\"nope\"}"]}
+{"fn": "interpretResponse", "args": [500, false, "{\"error\":{\"message\":\"boom\"}}"]}
+{"fn": "interpretResponse", "args": [500, false, "not json"]}
+{"fn": "interpretResponse", "args": [404, false, ""]}
+{"fn": "interpretResponse", "args": [499, false, "{\"error\":{}}"]}
+{"fn": "cancelledError", "args": []}
+{"fn": "isCancelledStatus", "args": [499]}
+{"fn": "isCancelledStatus", "args": [500]}
+{"fn": "isCancelledStatus", "args": ["499"]}

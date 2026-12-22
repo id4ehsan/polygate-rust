@@ -1,0 +1,6 @@
+{"fn":"appearanceAttributes","args":[{"mode":"system","theme":"mono","font":"inter","text":"default"},true],"from":{"source":"tests","file":"original/tests/appearance.test.ts","line":39}}
+{"fn":"appearanceAttributes","args":[{"mode":"light","theme":"sea","font":"barlow","text":"default"},true],"from":{"source":"tests","file":"original/tests/appearance.test.ts","line":40}}
+{"fn":"normalizeAppearance","args":[{}],"from":{"source":"tests","file":"original/tests/appearance.test.ts","line":31}}
+{"fn":"normalizeAppearance","args":[{"mode":"dark","theme":"mono","font":"inter","text":"large"}],"from":{"source":"tests","file":"original/tests/appearance.test.ts","line":32}}
+{"fn":"normalizeAppearance","args":[{"mode":"sepia","theme":"\"><script>","font":42,"text":null}],"from":{"source":"tests","file":"original/tests/appearance.test.ts","line":33}}
+{"fn":"normalizeAppearance","args":[{"mode":"light","theme":"gone"}],"from":{"source":"tests","file":"original/tests/appearance.test.ts","line":34}}
