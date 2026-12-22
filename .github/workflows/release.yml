@@ -39,7 +39,7 @@ jobs:
             psiphon_src: linux/psiphon-tunnel-core-x86_64
             psiphon_dst: resources/psiphon/psiphon-tunnel-core-linux-amd64
             psiphon_sha256: 1bc1bffba94284562e3387e45be184ccfc9edbd753da6f9d058d4c9c167e3cfb
-          - os: macos-14
+          - os: macos-latest
             platform: macos-arm64
             optional: true
             aether_asset: aether-macos-arm64.tar.gz
