@@ -25,6 +25,7 @@ jobs:
         include:
           - os: windows-latest
             platform: windows-x86_64
+            optional: false
             aether_asset: aether-windows-x86_64.zip
             aether_sha256: 623521d52c60d87ab06b9485d7ab9ac506c6b8c48e1c9420a958ce5b6715b5c2
             psiphon_src: windows/psiphon-tunnel-core-i686.exe
@@ -32,13 +33,15 @@ jobs:
             psiphon_sha256: 1e211bdd7a584faa9f9bad345595ed57249e6b867d17bb5da4c70a6f0e041db4
           - os: ubuntu-latest
             platform: linux-x86_64
+            optional: false
             aether_asset: aether-linux-x86_64-musl.tar.gz
             aether_sha256: b8af14794b4f11d2e50716bcdf03c1f7b7ccdeeae072b3861d8358d9beced6b8
             psiphon_src: linux/psiphon-tunnel-core-x86_64
             psiphon_dst: resources/psiphon/psiphon-tunnel-core-linux-amd64
             psiphon_sha256: 1bc1bffba94284562e3387e45be184ccfc9edbd753da6f9d058d4c9c167e3cfb
-          - os: macos-latest
+          - os: macos-14
             platform: macos-arm64
+            optional: true
             aether_asset: aether-macos-arm64.tar.gz
             aether_sha256: 2073ac8f83c5cbbc35adb1ef0392845db2b98d154ef3c972faa5ba8143879a46
             # No official Psiphon macOS build exists at the pinned commit
@@ -48,6 +51,10 @@ jobs:
             psiphon_dst: ''
             psiphon_sha256: ''
     runs-on: ${{ matrix.os }}
+    # macOS arm64 hosted runners repeatedly were not acquired (capacity)
+    # and blocked publishing the succeeded Windows/Linux builds in
+    # rust.3/rust.4; macOS is optional, Windows/Linux stay required.
+    continue-on-error: ${{ matrix.optional }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -246,7 +253,9 @@ jobs:
           merge-multiple: true
       - name: SHA256SUMS
         working-directory: dist
-        run: sha256sum * > SHA256SUMS && cat SHA256SUMS
+        run: |
+          ls polygate-*-windows-x86_64.zip *.AppImage *.deb >/dev/null
+          sha256sum * > SHA256SUMS && cat SHA256SUMS
       - name: Upload to GitHub release
         uses: softprops/action-gh-release@v2
         with:
