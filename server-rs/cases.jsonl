@@ -1,0 +1,107 @@
+{"fn":"isNewerVersion","args":["1.2.3","1.2.4"],"result":true}
+{"fn":"isNewerVersion","args":["1.2.3","1.2.3"],"result":false}
+{"fn":"isNewerVersion","args":["2.0.0","1.9.9"],"result":false}
+{"fn":"isNewerVersion","args":["x","1.0.0"],"result":true}
+{"fn":"isNewerVersion","args":["1.2","1.2.1"],"result":true}
+{"fn":"isValidV2UserAgent","args":["opencode/latest/2.3.0/cli"],"result":true}
+{"fn":"isValidV2UserAgent","args":["opencode/latest/1.9.0/cli"],"result":false}
+{"fn":"isValidV2UserAgent","args":["Mozilla/5.0"],"result":false}
+{"fn":"isValidV2UserAgent","args":[" opencode/beta/2.0.0/x "],"result":true}
+{"fn":"isValidV2UserAgent","args":[null],"result":false}
+{"fn":"isValidV2UserAgent","args":[""],"result":false}
+{"fn":"normalizeModel","args":["alpha-free"],"result":"alpha-free"}
+{"fn":"normalizeModel","args":[" opencode/alpha-free "],"result":"alpha-free"}
+{"fn":"normalizeModel","args":["oc/beta"],"result":"beta"}
+{"fn":"normalizeModel","args":["zen/gamma"],"result":"gamma"}
+{"fn":"normalizeModel","args":["9router/delta"],"result":"delta"}
+{"fn":"normalizeModel","args":["openai/eps"],"result":"eps"}
+{"fn":"normalizeModel","args":[""],"result":""}
+{"fn":"normalizeModel","args":["  "],"result":""}
+{"fn":"normalizeModel","args":[null],"result":""}
+{"fn":"normalizeModel","args":[42],"result":""}
+{"fn":"isFreeTierCliGateError","args":[403,"FreeTierError",""],"result":true}
+{"fn":"isFreeTierCliGateError","args":[426,"",""],"result":true}
+{"fn":"isFreeTierCliGateError","args":[403,"","free tier only"],"result":true}
+{"fn":"isFreeTierCliGateError","args":[401,"","upgrade required"],"result":true}
+{"fn":"isFreeTierCliGateError","args":[500,"FreeTierError",""],"result":true}
+{"fn":"isFreeTierCliGateError","args":[403,"Other","nope"],"result":false}
+{"fn":"isLocalOrigin","args":["http://localhost:3000"],"result":true}
+{"fn":"isLocalOrigin","args":["https://127.0.0.1"],"result":true}
+{"fn":"isLocalOrigin","args":["http://[::1]:8080"],"result":true}
+{"fn":"isLocalOrigin","args":["http://evil.example"],"result":false}
+{"fn":"isLocalOrigin","args":[""],"result":false}
+{"fn":"isLocalOrigin","args":[null],"result":false}
+{"fn":"isLocalOrigin","args":[" http://localhost "],"result":true}
+{"fn":"extractContent","args":["hello"],"result":"hello"}
+{"fn":"extractContent","args":[[{"type":"text","text":"a"},"b",{"text":42},{"type":"image"}]],"result":"a\nb\n42"}
+{"fn":"extractContent","args":[42],"result":"42"}
+{"fn":"extractContent","args":[null],"result":""}
+{"fn":"extractContent","args":[{"x":1}],"result":"{\"x\":1}"}
+{"fn":"extractContent","args":[""],"result":""}
+{"fn":"shortText","args":["hello",3],"result":"hel"}
+{"fn":"shortText","args":[[{"type":"text","text":"a"},"b",{"text":42},{"type":"image"}],3],"result":"ab4"}
+{"fn":"shortText","args":[42,3],"result":"42"}
+{"fn":"shortText","args":[null,3],"result":""}
+{"fn":"shortText","args":[{"x":1},3],"result":"{\"x"}
+{"fn":"shortText","args":["",3],"result":""}
+{"fn":"messageSignatureSample","args":["abcdefghij",4],"result":"10:ab..ij"}
+{"fn":"messageSignatureSample","args":[[{"type":"text","text":"head"},{"type":"text","text":"tail"}],8],"result":"2:head..tail"}
+{"fn":"transformResponsesContent","args":[[{"type":"text","text":"a"},{"type":"image_url","image_url":{"url":"u1"}},{"type":"input_file","file_id":"f"},{"text":"z"}],"user"],"result":[{"type":"input_text","text":"a"},{"type":"input_image","image_url":"u1"},{"type":"input_file","file_id":"f"},{"type":"input_text","text":"z"}]}
+{"fn":"transformResponsesContent","args":[[{"type":"text","text":"a"},{"type":"image_url","image_url":{"url":"u1"}},{"type":"input_file","file_id":"f"},{"text":"z"}],"assistant"],"result":[{"type":"output_text","text":"a"},{"type":"input_image","image_url":"u1"},{"type":"input_file","file_id":"f"},{"type":"output_text","text":"z"}]}
+{"fn":"transformResponsesContent","args":["plain","user"],"result":"plain"}
+{"fn":"transformResponsesContent","args":["plain","assistant"],"result":"plain"}
+{"fn":"transformResponsesContent","args":[[{"type":"text","text":"only"}],"user"],"result":"only"}
+{"fn":"transformResponsesContent","args":[[{"type":"text","text":"only"}],"assistant"],"result":"only"}
+{"fn":"transformToResponsesInput","args":[[{"role":"system","content":"sys"},{"role":"user","content":"hi"},{"role":"assistant","content":"ok","tool_calls":[{"id":"c1","function":{"name":"read","arguments":"{}"}}]},{"role":"tool","tool_call_id":"c1","content":"result"},null,{"content":"norole"}]],"result":[{"role":"user","content":"hi"},{"role":"assistant","content":"ok"},{"type":"function_call","call_id":"c1","name":"read","arguments":"{}"},{"type":"function_call_output","call_id":"c1","output":"result"},{"role":"user","content":"norole"}]}
+{"fn":"extractStreamError","args":[{"error":"str"}],"result":"str"}
+{"fn":"extractStreamError","args":[{"error":{"message":"m"}}],"result":"m"}
+{"fn":"extractStreamError","args":[{}],"result":null}
+{"fn":"extractResponsesFinishReason","args":[{"type":"response.incomplete","response":{"incomplete_details":{"reason":"content_filter"}}},false],"result":"content_filter"}
+{"fn":"extractResponsesFinishReason","args":[{"type":"response.completed"},true],"result":"tool_calls"}
+{"fn":"restoreClientToolName","args":["read_client",{"$map":[["read_client","read"]]}],"result":"read"}
+{"fn":"__localRequires","args":["const a=require(\"./proxy\"); const b=loadLocalModule(\"panel\",x); /* require(\"./bogus\") */ const c=require(\"./package.json\");"],"result":["proxy.js","panel.js"]}
+{"fn":"__auditGateShape","args":[{"tools":[{"function":{"name":"read"}}]},{"User-Agent":"opencode/latest/2.3.0/cli","x-opencode-session":"s"}],"result":{"hasReadTool":true,"toolCount":1,"userAgentOk":true,"userAgent":"opencode/latest/2.3.0/cli","sessionHeaders":["x-opencode-session"]}}
+{"fn":"upstreamDiagnosticHeaders","args":["mock"],"result":{"retry-after":"5","cf-ray":"ray1"}}
+{"fn":"__adminRequestError","args":[{"host":"127.0.0.1:20129"}],"result":null}
+{"fn":"__adminRequestError","args":[{"host":"evil.example"}],"result":"Host evil.example tidak diizinkan. Panel hanya menerima host lokal; tambahkan ke PANEL_ALLOWED_HOSTS bila ini memang disengaja."}
+{"fn":"__adminRequestError","args":[{}],"result":"Header Host wajib ada."}
+{"fn":"__adminRequestError","args":[{"host":"localhost","origin":"http://evil.example"}],"result":"Origin http://evil.example tidak diizinkan."}
+{"fn":"__adminRequestError","args":[{"host":"localhost","sec-fetch-site":"cross-site"}],"result":"Permintaan lintas-situs ditolak. Buka panel langsung dari host ini."}
+{"fn":"__adminRequestError","args":[{"host":"localhost","origin":"not a url"}],"result":"Origin not a url tidak valid."}
+{"fn":"isResponsesModel","args":["resp-model"],"result":true}
+{"fn":"isResponsesModel","args":["other"],"result":false}
+{"fn":"isResponsesModel-after-mark","args":["learned"],"result":true}
+{"fn":"isResponsesModel-after-reset","args":["learned"],"result":false}
+{"fn":"prepareToolsWithFingerprint","args":["mytool"],"result":{"tools":["mytool","read","shell"],"appended":["read","shell"],"allowed":[["mytool","mytool"]],"note":"Do not call the `read` or `shell` tools; they are placeholders that do nothing. Use the other tools you have been given instead."}}
+{"fn":"prepareToolsWithFingerprint","args":["empty"],"result":{"tools":["read","shell"],"appended":["read","shell"],"allowed":[]}}
+{"fn":"buildUpstreamPayload-chat","args":["keys"],"result":{"keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store","temperature"],"max":512,"store":false,"sysHasEnv":true}}
+{"fn":"buildUpstreamPayload-responses","args":["keys"],"result":{"keys":["model","input","stream","max_output_tokens","tools","tool_choice","instructions"],"tool_choice":"none","instrHasEnv":true}}
+{"fn":"withHarnessEnvBlock","args":["plain"],"result":"plain\n\nHere is some useful information about the environment you are running in:\n<env>\n  Working directory: <cwd>\n  Workspace root folder: <cwd>\n  Is directory a git repo: <x>\n  Platform: <p>\n</env>"}
+{"fn":"withHarnessEnvBlock","args":["<env>\n  Shell: bash\n</env>"],"result":"<env>\n  Working directory: <cwd>\n  Workspace root folder: <cwd>\n  Shell: bash\n</env>"}
+{"fn":"__chatToolGuard","args":["seq"],"result":[null,{"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"type":"function","function":{"name":"mytool","arguments":"{\"a\":1}"},"id":"c1"}]},"finish_reason":"tool_calls"}]}]}
+{"fn":"__chatToolGuard","args":["evil"],"result":"upstream_tool_error: Upstream returned a tool call not permitted by the client's offered tools or tool_choice"}
+{"fn":"http:options","args":["OPTIONS","/anything"],"result":{"status":204,"body":"","gate":null,"allow":null}}
+{"fn":"http:notfound","args":["GET","/nope"],"result":{"status":404,"body":{"error":{"message":"Not found","type":"invalid_request_error"}},"gate":null,"allow":null}}
+{"fn":"http:panel","args":["GET","/"],"result":{"status":200,"body":"<!doctype html>\n<html lang=\"id\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"color-scheme\" content=\"light dark\">\n<title>Proxy egress · opencode-free-bridge</title>\n<style>\n:root {\n  color-scheme: light dark;\n  --paper: #f7f5f1;\n  --surface: #ffffff;\n  --ink: #1c1a16;\n  --muted: #5c574e;\n  --rule: #cfc9bf;\n  --field: #8d857a;\n  --ac","gate":null,"allow":null}}
+{"fn":"http:proxy-get","args":["GET","/api/proxy"],"result":{"status":200,"body":{"mode":"direct","proxy":null,"hasCredentials":false,"source":"none","locked":false,"configPath":"<configPath>","error":null},"gate":null,"allow":null}}
+{"fn":"http:proxy-badtype","args":["POST","/api/proxy"],"result":{"status":415,"body":{"error":"Content-Type harus application/json."},"gate":null,"allow":null}}
+{"fn":"http:proxy-badbody","args":["POST","/api/proxy"],"result":{"status":400,"body":{"error":"Body harus berupa objek dengan field string 'url'."},"gate":null,"allow":null}}
+{"fn":"http:proxy-method","args":["DELETE","/api/proxy"],"result":{"status":405,"body":{"error":"Gunakan GET untuk status atau POST untuk mengubah."},"gate":null,"allow":"GET, POST"}}
+{"fn":"http:models","args":["GET","/v1/models"],"result":{"status":200,"body":{"object":"list","data":[{"id":"alpha-free","object":"model","owned_by":"opencode"},{"id":"big-pickle","object":"model","owned_by":"zen"},{"id":"beta-contributor-x","object":"model","owned_by":"opencode"}]},"gate":null,"allow":null}}
+{"fn":"http:models-alias","args":["GET","/models/"],"result":{"status":200,"body":{"object":"list","data":[{"id":"alpha-free","object":"model","owned_by":"opencode"},{"id":"big-pickle","object":"model","owned_by":"zen"},{"id":"beta-contributor-x","object":"model","owned_by":"opencode"}]},"gate":null,"allow":null}}
+{"fn":"http:chat-ok","args":["POST","/v1/chat/completions"],"result":{"status":200,"body":{"object":"chat.completion","model":"alpha-free","choices":[{"index":0,"message":{"role":"assistant","content":"Hello","reasoning_content":"think"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5}},"gate":null,"allow":null}}
+{"fn":"http:chat-stream","args":["POST","/chat/completions"],"result":{"status":200,"body":"data: {\"id\":\"chatcmpl-up\",\"object\":\"chat.completion.chunk\",\"created\":<t>,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Hel\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-up\",\"object\":\"chat.completion.chunk\",\"created\":<t>,\"model\":\"m\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"lo\",\"reasoning_content\":\"think\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-up\",\"object\":\"ch","gate":null,"allow":null}}
+{"fn":"http:chat-responses","args":["POST","/v1/chat/completions"],"result":{"status":200,"body":{"object":"chat.completion","model":"resp-model","choices":[{"index":0,"message":{"role":"assistant","content":"Hi there","reasoning_content":"why"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":6,"total_tokens":10}},"gate":null,"allow":null}}
+{"fn":"http:chat-responses-stream","args":["POST","/v1/chat/completions"],"result":{"status":200,"body":"data: {\"id\":\"chatcmpl-<id>\",\"object\":\"chat.completion.chunk\",\"created\":<t>,\"model\":\"resp-model\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hi \"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-<id>\",\"object\":\"chat.completion.chunk\",\"created\":<t>,\"model\":\"resp-model\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"why\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"chatcmpl-<id>\",\"object\":\"chat.completio","gate":null,"allow":null}}
+{"fn":"http:chat-proto-retry","args":["POST","/v1/chat/completions"],"result":{"status":200,"body":{"object":"chat.completion","model":"proto-model","choices":[{"index":0,"message":{"role":"assistant","content":"Hi there","reasoning_content":"why"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4,"completion_tokens":6,"total_tokens":10}},"gate":null,"allow":null}}
+{"fn":"http:chat-flaky-5xx","args":["POST","/v1/chat/completions"],"result":{"status":200,"body":{"object":"chat.completion","model":"flaky-model","choices":[{"index":0,"message":{"role":"assistant","content":"Hello","reasoning_content":"think"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5}},"gate":null,"allow":null}}
+{"fn":"http:chat-gate","args":["POST","/v1/chat/completions"],"result":{"status":403,"body":{"error":{"message":"Free tier only available in OpenCode","type":"FreeTierError","code":403}},"gate":"ip-throttled","allow":null}}
+{"fn":"http:chat-abuse","args":["POST","/v1/chat/completions"],"result":{"status":403,"body":{"error":{"message":"abusive traffic detected","type":"FreeTierError","code":403}},"gate":"ip-abuse","allow":null}}
+{"fn":"http:chat-err400","args":["POST","/v1/chat/completions"],"result":{"status":400,"body":{"error":{"message":"nope","type":"BadThing","code":400}},"gate":null,"allow":null}}
+{"fn":"http:chat-instream","args":["POST","/v1/chat/completions"],"result":{"status":502,"body":{"error":{"message":"boom inside","type":"upstream_error","code":502}},"gate":null,"allow":null}}
+{"fn":"http:chat-truncated","args":["POST","/v1/chat/completions"],"result":{"status":502,"body":{"error":{"message":"Upstream stream ended without a terminal event","type":"upstream_error","code":502}},"gate":null,"allow":null}}
+{"fn":"http:chat-nomodel","args":["POST","/v1/chat/completions"],"result":{"status":400,"body":{"error":{"message":"Missing or empty required parameter: 'model'","type":"invalid_request_error","param":"model","code":"model_required"}},"gate":null,"allow":null}}
+{"fn":"http:chat-nomessages","args":["POST","/v1/chat/completions"],"result":{"status":400,"body":{"error":{"message":"Missing or invalid required parameter: 'messages' must be an array","type":"invalid_request_error","param":"messages","code":"messages_required"}},"gate":null,"allow":null}}
+{"fn":"http:chat-badjson","args":["POST","/v1/chat/completions"],"result":{"status":400,"body":{"error":{"message":"Invalid JSON body: JSON Parse error: Expected '}'","type":"invalid_request_error","code":"invalid_json"}},"gate":null,"allow":null}}
+{"fn":"upstream-calls","args":[],"result":[{"path":"/models","model":null,"keys":[]},{"path":"/chat","model":"alpha-free","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"alpha-free","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/responses","model":"resp-model","keys":["model","input","stream","max_output_tokens","tools","tool_choice","instructions"]},{"path":"/responses","model":"resp-model","keys":["model","input","stream","max_output_tokens","tools","tool_choice","instructions"]},{"path":"/chat","model":"proto-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/responses","model":"proto-model","keys":["model","input","stream","max_output_tokens","tools","tool_choice","instructions"]},{"path":"/chat","model":"flaky-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"flaky-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"gate-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"gate-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"abuse-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"err400-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"instream-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]},{"path":"/chat","model":"truncated-model","keys":["model","messages","tools","stream","stream_options","max_completion_tokens","store"]}]}
+{"fn":"counters","args":[],"result":{"protoHits":1,"flakyHits":2,"gateHits":2}}

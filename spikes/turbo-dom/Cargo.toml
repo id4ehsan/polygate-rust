@@ -1,0 +1,13 @@
+[package]
+name = "turbo-dom-spike"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+turbo-dom-browser-env = "0.8.11"
+v8 = { package = "turbo-dom-v8", version = "158.0.0" }
+captcha-happy-rs = { path = "../../captcha-happy-rs" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+
+[workspace]

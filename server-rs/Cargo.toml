@@ -1,0 +1,26 @@
+[package]
+name = "server-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Native Rust rework of original/vendor/bridge/server.js (blocked unit, ADR-008/015): explicit route/module/update registries, hash-manifest update gate"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+sha2 = "0.10"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "rustls-tls-native-roots", "gzip", "brotli", "deflate", "zstd"] }
+identity-rs = { path = "../identity-rs", default-features = false }
+# Bridge 2.6.3 gzip POST bodies (prepareUpstreamRequest); already in
+# the lock graph via reqwest's gzip feature.
+flate2 = "1"
+# Local date for the harness env block (`new Date().toDateString()`).
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+proxy-rs = { path = "../proxy-rs", default-features = false }
+panel-rs = { path = "../panel-rs", default-features = false }
+token-budget-rs = { path = "../token-budget-rs", default-features = false }
+
+[workspace]

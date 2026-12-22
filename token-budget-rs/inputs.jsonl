@@ -1,0 +1,76 @@
+{"fn": "isReasoningModel", "args": ["muse"]}
+{"fn": "isReasoningModel", "args": ["Muse-Spark"]}
+{"fn": "isReasoningModel", "args": ["cat-jam"]}
+{"fn": "isReasoningModel", "args": ["big-pickle"]}
+{"fn": "isReasoningModel", "args": ["longcat"]}
+{"fn": "isReasoningModel", "args": ["mimo"]}
+{"fn": "isReasoningModel", "args": ["nemotron-free"]}
+{"fn": "isReasoningModel", "args": [""]}
+{"fn": "isReasoningModel", "args": [null]}
+{"fn": "isReasoningModel", "args": [{"$undefined": true}]}
+{"fn": "isReasoningModel", "args": [0]}
+{"fn": "isReasoningModel", "args": [123]}
+{"fn": "isReasoningModel", "args": [true]}
+{"fn": "isReasoningModel", "args": [false]}
+{"fn": "isReasoningModel", "args": [[]]}
+{"fn": "isReasoningModel", "args": [["muse"]]}
+{"fn": "isReasoningModel", "args": [{}]}
+{"fn": "isReasoningModel", "args": ["  muse  "]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": "high"}, "muse"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": "low"}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": "none"}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": "None"}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": "NONE"}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": ""}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": null}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": 0}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": 1}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": true}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": []}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{"reasoning_effort": {}}, "unknown-model"]}
+{"fn": "isReasoningRequest", "args": [{}, "muse"]}
+{"fn": "isReasoningRequest", "args": [null, "muse"]}
+{"fn": "isReasoningRequest", "args": [{"$undefined": true}, "muse"]}
+{"fn": "isReasoningRequest", "args": ["body", "muse"]}
+{"fn": "isReasoningRequest", "args": [0, "muse"]}
+{"fn": "isReasoningRequest", "args": [[], "muse"]}
+{"fn": "effectiveMaxTokens", "args": [50, "muse", {}]}
+{"fn": "effectiveMaxTokens", "args": [100, "cat-jam", {}]}
+{"fn": "effectiveMaxTokens", "args": [256, "big-pickle", {}]}
+{"fn": "effectiveMaxTokens", "args": [512, "longcat", {}]}
+{"fn": "effectiveMaxTokens", "args": [2048, "muse", {}]}
+{"fn": "effectiveMaxTokens", "args": [50, "unknown-model", {"reasoning_effort": "high"}]}
+{"fn": "effectiveMaxTokens", "args": [50, "unknown-model", {"reasoning_effort": "none"}]}
+{"fn": "effectiveMaxTokens", "args": [0, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [-1, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [0.5, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [511.9, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [512.9, "unknown-model", {"reasoning_effort": "high"}]}
+{"fn": "effectiveMaxTokens", "args": [1023, "unknown-model", {"reasoning_effort": "high"}]}
+{"fn": "effectiveMaxTokens", "args": [1024, "unknown-model", {"reasoning_effort": "high"}]}
+{"fn": "effectiveMaxTokens", "args": [1025, "unknown-model", {"reasoning_effort": "high"}]}
+{"fn": "effectiveMaxTokens", "args": [131072, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [200000, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [1000000000, "unknown-model", {"reasoning_effort": "high"}]}
+{"fn": "effectiveMaxTokens", "args": ["100", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [" 100 ", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": ["", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": ["   ", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": ["abc", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": ["12px", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": ["0x10", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": ["1e3", "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [null, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [{"$undefined": true}, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [true, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [false, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [[], "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [[100], "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [[1, 2], "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [{}, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [{"$num": "NaN"}, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [{"$num": "Infinity"}, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [{"$num": "-Infinity"}, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [{"$num": "-0"}, "unknown-model", {}]}
+{"fn": "effectiveMaxTokens", "args": [50, null, null]}
+{"fn": "effectiveMaxTokens", "args": [50, {"$undefined": true}, {"$undefined": true}]}

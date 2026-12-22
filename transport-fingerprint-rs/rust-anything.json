@@ -1,0 +1,44 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "original/vendor/bridge/transport-fingerprint.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "transport-fingerprint-rs",
+  "exports": [
+    {
+      "name": "parseClientHello",
+      "file": "original/vendor/bridge/transport-fingerprint.js",
+      "line": 34,
+      "params": [
+        {
+          "name": "buf",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "capture",
+      "file": "original/vendor/bridge/transport-fingerprint.js",
+      "line": 75,
+      "reason": "opens a TCP listener and fetches it to measure the host runtime's TLS ClientHello (network and host TLS stack): the recording would hold this machine's fingerprint"
+    },
+    {
+      "name": "describe",
+      "file": "original/vendor/bridge/transport-fingerprint.js",
+      "line": 102,
+      "reason": "reads process.versions for the runtime string: the recording would hold this machine's runtime version"
+    }
+  ],
+  "end_state": "scaffold"
+}
