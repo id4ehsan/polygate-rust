@@ -261,10 +261,10 @@ jobs:
         working-directory: dist
         run: |
           ls polygate-*-windows-x86_64.zip *.AppImage *.deb >/dev/null
-         # Artifacts may contain staging directories (rust.6: the Windows
-        # portable stage dir); sha256sum * and the release upload must
-        # only see files.
-        find . -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          # Artifacts may contain staging directories (rust.6: the Windows
+          # portable stage dir); sha256sum * and the release upload must
+          # only see files.
+          find . -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
           sha256sum * > SHA256SUMS && cat SHA256SUMS
       - name: Upload to GitHub release
         uses: softprops/action-gh-release@v2
