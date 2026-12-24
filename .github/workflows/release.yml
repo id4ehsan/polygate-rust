@@ -207,9 +207,9 @@ jobs:
           New-Item -ItemType Directory -Force $stage | Out-Null
           Copy-Item desktop-tauri\src-tauri\target\release\*.exe $stage -ErrorAction SilentlyContinue
           Copy-Item backend-rs\target\release\backend-rs.exe $stage
-          Copy-Item -Recurse resources\aether,resources\psiphon,resources\opencode $stage
-          # TODO: verify portable layout matches the manually built zip
-          # (exe-anchored aether/psiphon/agent folders) on first CI run.
+          Copy-Item -Recurse resources\aether,resources\psiphon $stage
+          Copy-Item -Recurse resources\opencode "$stage\agent"
+          # Portable layout: exe-anchored aether/psiphon/agent folders (engine looks in agent/2.6.6).
           Compress-Archive -Path "$stage\*" -DestinationPath "dist/polygate-$version-windows-x86_64.zip"
           Remove-Item -Recurse -Force $stage
           Copy-Item desktop-tauri\src-tauri\target\release\bundle\nsis\*.exe dist\
@@ -265,6 +265,7 @@ jobs:
           # portable stage dir); sha256sum * and the release upload must
           # only see files.
           find . -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          rm -f linuxdeploy*.AppImage
           sha256sum * > SHA256SUMS && cat SHA256SUMS
       - name: Upload to GitHub release
         uses: softprops/action-gh-release@v2
