@@ -92,9 +92,12 @@ jobs:
           if [ -n "${{ matrix.psiphon_src }}" ]; then
             curl -fL -o "${{ matrix.psiphon_dst }}" "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/${PSIPHON_COMMIT}/${{ matrix.psiphon_src }}"
             echo "${{ matrix.psiphon_sha256 }}  ${{ matrix.psiphon_dst }}" | sha256_check
+            chmod +x "${{ matrix.psiphon_dst }}"
           else
             echo "No official Psiphon build for ${{ matrix.platform }}; relying on Aether pt/psiphon-tunnel-core"
           fi
+          cmp resources/psiphon/psiphon.json resources/aether/psiphon.json
+          cmp resources/psiphon/server-list.dat resources/aether/server-list.dat
           ls -R "resources/aether/${{ matrix.platform }}" resources/psiphon
       - name: Download pinned sidecars (Windows, pwsh)
         if: runner.os == 'Windows'
@@ -121,6 +124,9 @@ jobs:
           Remove-Item -Force -ErrorAction SilentlyContinue "resources/aether/${{ matrix.platform }}/run-aether.bat"
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/$env:PSIPHON_COMMIT/${{ matrix.psiphon_src }}" -OutFile '${{ matrix.psiphon_dst }}'
           Assert-Hash '${{ matrix.psiphon_dst }}' '${{ matrix.psiphon_sha256 }}'
+          foreach ($f in 'psiphon.json','server-list.dat') {
+            if ((Get-FileHash "resources/psiphon/$f").Hash -ne (Get-FileHash "resources/aether/$f").Hash) { throw "resources/aether/$f out of sync with resources/psiphon/$f" }
+          }
           Get-ChildItem -Recurse "resources/aether/${{ matrix.platform }}", resources/psiphon
 
       - name: Download pinned OpenCode 2.6.6 (Windows only)
@@ -210,6 +216,14 @@ jobs:
           Copy-Item -Recurse resources\aether,resources\psiphon $stage
           Copy-Item -Recurse resources\opencode "$stage\agent"
           # Portable layout: exe-anchored aether/psiphon/agent folders (engine looks in agent/2.6.6).
+          foreach ($rel in 'psiphon\psiphon-tunnel-core-windows-i686.exe','psiphon\psiphon.json','psiphon\server-list.dat','aether\windows-x86_64\psiphon.json','aether\windows-x86_64\server-list.dat','agent\2.6.6\opencode.exe') {
+            if (-not (Test-Path (Join-Path $stage $rel))) { throw "portable zip staging missing $rel" }
+          }
+          if (Test-Path (Join-Path $stage 'opencode')) { throw 'portable zip staging has opencode/ (must be agent/)' }
+          $conf = Get-Content desktop-tauri\src-tauri\tauri.windows.conf.json -Raw
+          foreach ($dest in '"psiphon/psiphon.json"','"psiphon/server-list.dat"','"aether/windows-x86_64/psiphon.json"','"agent/2.6.6/opencode.exe"') {
+            if ($conf -notlike "*$dest*") { throw "tauri.windows.conf.json missing resource dest $dest" }
+          }
           Compress-Archive -Path "$stage\*" -DestinationPath "dist/polygate-$version-windows-x86_64.zip"
           Remove-Item -Recurse -Force $stage
           Copy-Item desktop-tauri\src-tauri\target\release\bundle\nsis\*.exe dist\
@@ -219,6 +233,12 @@ jobs:
         run: |
           mkdir -p dist
           find desktop-tauri/src-tauri/target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) -exec cp {} dist/ \;
+          deb=$(ls dist/*.deb)
+          listing=$(dpkg-deb -c "$deb")
+          for rel in usr/lib/Polygate/psiphon/psiphon-tunnel-core-linux-amd64 usr/lib/Polygate/psiphon/psiphon.json usr/lib/Polygate/psiphon/server-list.dat usr/lib/Polygate/aether/linux-x86_64/psiphon.json usr/lib/Polygate/aether/linux-x86_64/server-list.dat; do
+            echo "$listing" | grep -q "$rel" || { echo "deb missing $rel"; exit 1; }
+          done
+          echo "$listing" | grep 'psiphon/psiphon-tunnel-core-linux-amd64' | grep -q '^-rwx' || { echo 'deb Psiphon core not executable'; exit 1; }
           ls -lh dist
       - name: Collect macOS packages (dmg + app zip + backend tarball)
         if: runner.os == 'macOS'
@@ -230,6 +250,9 @@ jobs:
           find desktop-tauri/src-tauri/target/release/bundle -type f -name '*.dmg' -exec cp {} dist/ \;
           app=$(find desktop-tauri/src-tauri/target/release/bundle/macos -maxdepth 1 -name '*.app' | head -1)
           test -n "$app"
+          for rel in psiphon/psiphon.json psiphon/server-list.dat aether/macos-arm64/psiphon.json aether/macos-arm64/server-list.dat; do
+            test -f "$app/Contents/Resources/$rel" || { echo "app bundle missing Contents/Resources/$rel"; exit 1; }
+          done
           ditto -c -k --keepParent "$app" "dist/polygate-$version-macos-arm64.app.zip"
           stage="dist/polygate-$version-macos-arm64-backend"
           mkdir -p "$stage"
@@ -257,6 +280,22 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - name: Assert release asset layout
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          zip=$(ls polygate-*-windows-x86_64.zip)
+          listing=$(unzip -l "$zip")
+          for rel in agent/2.6.6/opencode.exe psiphon/psiphon-tunnel-core-windows-i686.exe psiphon/psiphon.json psiphon/server-list.dat aether/windows-x86_64/psiphon.json aether/windows-x86_64/server-list.dat; do
+            echo "$listing" | grep -q "$rel" || { echo "windows zip missing $rel"; exit 1; }
+          done
+          if echo "$listing" | grep -qE ' opencode/'; then echo 'windows zip has top-level opencode/ (must be agent/)'; exit 1; fi
+          deb=$(ls *.deb)
+          dlisting=$(dpkg-deb -c "$deb")
+          for rel in usr/lib/Polygate/psiphon/psiphon-tunnel-core-linux-amd64 usr/lib/Polygate/psiphon/psiphon.json usr/lib/Polygate/psiphon/server-list.dat; do
+            echo "$dlisting" | grep -q "$rel" || { echo "deb missing $rel"; exit 1; }
+          done
+          echo "$dlisting" | grep 'psiphon/psiphon-tunnel-core-linux-amd64' | grep -q '^-rwx' || { echo 'deb Psiphon core not executable'; exit 1; }
       - name: SHA256SUMS
         working-directory: dist
         run: |
