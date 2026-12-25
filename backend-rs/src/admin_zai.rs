@@ -4822,6 +4822,30 @@ fn run_capture(program: &str, args: &[&str], timeout_secs: u64) -> Option<(bool,
         }
     }
 }
+
+/// Doctor sidecar lookup (2026-12-25): mirror actual discovery
+/// (warp_aether/psiphon-rs/tor) instead of only beside-exe/state,
+/// which false-failed deb/AppImage installs (exe in usr/bin,
+/// resources in usr/lib/Polygate) and macOS .app bundles
+/// (Contents/MacOS vs Contents/Resources). Search order:
+/// beside exe, POLYGATE_RESOURCE_DIR/POLYGATE_APP_DIR (passed in),
+/// exe/../lib/Polygate, exe/../Resources, state dir.
+fn doctor_sidecar(
+    rel: &str,
+    exe_dir: &std::path::Path,
+    state_dir: &std::path::Path,
+    env_dirs: &[std::path::PathBuf],
+) -> Option<std::path::PathBuf> {
+    let mut candidates = vec![exe_dir.join(rel)];
+    candidates.extend(env_dirs.iter().map(|d| d.join(rel)));
+    if let Some(parent) = exe_dir.parent() {
+        candidates.push(parent.join("lib").join("Polygate").join(rel));
+        candidates.push(parent.join("Resources").join(rel));
+    }
+    candidates.push(state_dir.join(rel));
+    candidates.into_iter().find(|p| p.exists())
+}
+
 fn doctor_report(state: &AppState) -> Value {
     // Rust-port doctor (2026-12-21): checks the components this
     // build actually ships/uses — Rust backend, bundled sidecars,
@@ -4843,14 +4867,14 @@ fn doctor_report(state: &AppState) -> Value {
         .ok()
         .and_then(|e| e.parent().map(|d| d.to_path_buf()))
         .unwrap_or_default();
+    let env_dirs: Vec<std::path::PathBuf> = ["POLYGATE_RESOURCE_DIR", "POLYGATE_APP_DIR"]
+        .iter()
+        .filter_map(|k| std::env::var(k).ok())
+        .filter(|v| !v.trim().is_empty())
+        .map(std::path::PathBuf::from)
+        .collect();
     let sidecar = |rel: &str| -> Option<std::path::PathBuf> {
-        let beside = exe_dir.join(rel);
-        if beside.exists() {
-            Some(beside)
-        } else {
-            let in_state = state.config.state_dir.join(rel);
-            in_state.exists().then_some(in_state)
-        }
+        doctor_sidecar(rel, &exe_dir, &state.config.state_dir, &env_dirs)
     };
     let mut checks: Vec<Value> = Vec::new();
     let mut add = |id: &str, label: &str, ok: bool, optional: bool, detail: String, fix: &str| {
@@ -4918,8 +4942,8 @@ fn doctor_report(state: &AppState) -> Value {
         psiphon
             .as_ref()
             .map(|d| d.display().to_string())
-            .unwrap_or_else(|| "not found beside the executable".into()),
-        "Re-extract the full portable zip (psiphon/ folder included)",
+            .unwrap_or_else(|| "not found beside the executable, in the app/resource folder, or in the state folder".into()),
+        "Reinstall or re-extract the full package (psiphon/ folder included)",
     );
     let aether = sidecar("aether");
     add(
@@ -4930,8 +4954,8 @@ fn doctor_report(state: &AppState) -> Value {
         aether
             .as_ref()
             .map(|d| d.display().to_string())
-            .unwrap_or_else(|| "not found beside the executable".into()),
-        "Re-extract the full portable zip (aether/ folder included)",
+            .unwrap_or_else(|| "not found beside the executable, in the app/resource folder, or in the state folder".into()),
+        "Reinstall or re-extract the full package (aether/ folder included)",
     );
     {
         // Alternate Psiphon backend (2026-12-22): Aether
@@ -4959,9 +4983,9 @@ fn doctor_report(state: &AppState) -> Value {
                 "selected backend={backend}; pt/psiphon-tunnel-core {} (official client stays default/fallback; Linux arm64 Psiphon runs through this backend)",
                 pt.as_ref()
                     .map(|d| d.display().to_string())
-                    .unwrap_or_else(|| "not found beside the executable".into())
+                    .unwrap_or_else(|| "not found beside the executable, in the app/resource folder, or in the state folder".into())
             ),
-            "Re-extract the full portable zip (aether/<platform>/pt/ included)",
+            "Reinstall or re-extract the full package (aether/<platform>/pt/ included)",
         );
     }
     {
@@ -4974,7 +4998,7 @@ fn doctor_report(state: &AppState) -> Value {
             ok,
             true,
             detail,
-            "Re-extract the full portable zip (aether/<platform>/pt/lyrebird included)",
+            "Reinstall or re-extract the full package (aether/<platform>/pt/lyrebird included)",
         );
     }
     let agent = sidecar("agent/2.6.6");
@@ -4988,12 +5012,12 @@ fn doctor_report(state: &AppState) -> Value {
             .map(|d| d.display().to_string())
             .unwrap_or_else(|| {
                 if std::env::consts::OS == "windows" {
-                    "not found beside the executable".into()
+                    "not found beside the executable, in the app/resource folder, or in the state folder".into()
                 } else {
                     "Windows desktop only in this build".into()
                 }
             }),
-        "Re-extract the full portable zip (agent/ folder included)",
+        "Reinstall or re-extract the full package (agent/ folder included)",
     );
     add(
         "surfshark-wireguard",
@@ -6902,5 +6926,55 @@ fn worker_details(state: &AppState, body: &Value, action: &str) -> GResult {
             ok(json!({ "log": redacted }))
         }
         _ => Err(err(404, "Unknown worker action")),
+    }
+}
+
+#[cfg(test)]
+mod doctor_sidecar_tests {
+    use super::doctor_sidecar;
+    use std::path::PathBuf;
+
+    fn fixture(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "polygate-doctor-sidecar-{tag}-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn finds_deb_layout_lib_polygate() {
+        // deb/AppImage: exe usr/bin, resources usr/lib/Polygate.
+        let root = fixture("deb");
+        let exe_dir = root.join("usr/bin");
+        let res = root.join("usr/lib/Polygate/psiphon");
+        std::fs::create_dir_all(&exe_dir).unwrap();
+        std::fs::create_dir_all(&res).unwrap();
+        let state = root.join("state");
+        assert_eq!(doctor_sidecar("psiphon", &exe_dir, &state, &[]), Some(res));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn finds_env_resource_dir_and_prefers_beside_exe() {
+        let root = fixture("env");
+        let exe_dir = root.join("bin");
+        let env_dir = root.join("resources");
+        std::fs::create_dir_all(env_dir.join("aether")).unwrap();
+        std::fs::create_dir_all(&exe_dir).unwrap();
+        let state = root.join("state");
+        assert_eq!(
+            doctor_sidecar("aether", &exe_dir, &state, &[env_dir.clone()]),
+            Some(env_dir.join("aether"))
+        );
+        std::fs::create_dir_all(exe_dir.join("aether")).unwrap();
+        assert_eq!(
+            doctor_sidecar("aether", &exe_dir, &state, &[env_dir]),
+            Some(exe_dir.join("aether"))
+        );
+        assert_eq!(doctor_sidecar("nope", &exe_dir, &state, &[]), None);
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

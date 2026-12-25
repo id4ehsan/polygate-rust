@@ -2,8 +2,10 @@
   "bundle": {
     "resources": {
       "../../resources/psiphon/psiphon-tunnel-core-windows-i686.exe": "psiphon/psiphon-tunnel-core-windows-i686.exe",
-      "../../resources/psiphon/psiphon.json": "aether/windows-x86_64/psiphon.json",
-      "../../resources/psiphon/server-list.dat": "aether/windows-x86_64/server-list.dat",
+      "../../resources/psiphon/psiphon.json": "psiphon/psiphon.json",
+      "../../resources/aether/psiphon.json": "aether/windows-x86_64/psiphon.json",
+      "../../resources/psiphon/server-list.dat": "psiphon/server-list.dat",
+      "../../resources/aether/server-list.dat": "aether/windows-x86_64/server-list.dat",
       "../../resources/psiphon/LICENSE": "psiphon/LICENSE",
       "../../resources/psiphon/README.md": "psiphon/README.md",
       "../../resources/psiphon/sha256.txt": "psiphon/sha256.txt",

@@ -501,7 +501,7 @@ pub fn doctor_info(settings: &Value) -> (bool, String) {
         None => (
             false,
             format!(
-                "mode={} enabled={}; aether + pt/{} not found beside the executable",
+                "mode={} enabled={}; aether + pt/{} not found beside the executable, in the app/resource folder, or in the state folder",
                 cfg.mode,
                 cfg.enabled,
                 lyrebird_name()

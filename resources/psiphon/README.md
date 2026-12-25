@@ -27,3 +27,9 @@ Both programs are Psiphon Inc.'s official builds from
 programs; it does not link to them.
 
 There is no official Linux arm64 build, so Psiphon is not offered on Linux arm64.
+
+Packaging note (2026-12-25): installed formats (NSIS/deb/AppImage/dmg) need
+`psiphon.json` + `server-list.dat` beside the official core in `psiphon/`
+AND beside Aether in `aether/<platform>/`. Tauri's resource map allows one
+destination per source file, so byte-identical copies live in
+`resources/aether/`; keep both copies in sync (CI asserts they match).

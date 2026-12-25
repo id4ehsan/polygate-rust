@@ -4,8 +4,10 @@
       "minimumSystemVersion": "11.0"
     },
     "resources": {
-      "../../resources/psiphon/psiphon.json": "aether/macos-arm64/psiphon.json",
-      "../../resources/psiphon/server-list.dat": "aether/macos-arm64/server-list.dat",
+      "../../resources/psiphon/psiphon.json": "psiphon/psiphon.json",
+      "../../resources/aether/psiphon.json": "aether/macos-arm64/psiphon.json",
+      "../../resources/psiphon/server-list.dat": "psiphon/server-list.dat",
+      "../../resources/aether/server-list.dat": "aether/macos-arm64/server-list.dat",
       "../../resources/psiphon/LICENSE": "psiphon/LICENSE",
       "../../resources/psiphon/README.md": "psiphon/README.md",
       "../../resources/aether/macos-arm64/aether": "aether/macos-arm64/aether",
