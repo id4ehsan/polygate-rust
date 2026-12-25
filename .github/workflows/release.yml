@@ -214,6 +214,7 @@ jobs:
           Copy-Item desktop-tauri\src-tauri\target\release\*.exe $stage -ErrorAction SilentlyContinue
           Copy-Item backend-rs\target\release\backend-rs.exe $stage
           Copy-Item -Recurse resources\aether,resources\psiphon $stage
+                    Copy-Item resources\aether\psiphon.json,resources\aether\server-list.dat "$stage\aether\windows-x86_64\"
           Copy-Item -Recurse resources\opencode "$stage\agent"
           # Portable layout: exe-anchored aether/psiphon/agent folders (engine looks in agent/2.6.6).
           foreach ($rel in 'psiphon\psiphon-tunnel-core-windows-i686.exe','psiphon\psiphon.json','psiphon\server-list.dat','aether\windows-x86_64\psiphon.json','aether\windows-x86_64\server-list.dat','agent\2.6.6\opencode.exe') {
@@ -258,6 +259,8 @@ jobs:
           mkdir -p "$stage"
           cp backend-rs/target/release/backend-rs "$stage/polygate-backend"
           cp -R resources/aether "$stage/"
+                    cp resources/aether/psiphon.json resources/aether/server-list.dat "$stage/aether/macos-arm64/"
+                    test -f "$stage/aether/macos-arm64/psiphon.json" && test -f "$stage/aether/macos-arm64/server-list.dat"
           tar -czf "dist/polygate-$version-macos-arm64-backend.tar.gz" -C dist "polygate-$version-macos-arm64-backend"
           rm -rf "$stage"
           ls -lh dist
