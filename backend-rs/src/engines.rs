@@ -4002,6 +4002,10 @@ fn reset_time(until_ms: i64) -> String {
 /// provider: one small streaming chat through exactly this route,
 /// 30 s timeout, classified ok/incomplete/limited/busy/refused/
 /// unknown. Returns (chat, line, model).
+/// A model-level error (400/404/410/502/503 — e.g. Kilo lists a free
+/// model whose NVIDIA backend function is gone, 404 "Function ...
+/// Not found") says nothing about the exit, so up to three models are
+/// tried, mirroring canaryResponse; skipped models are named.
 async fn provider_chat_check(
     state: &AppState,
     route: &Value,
@@ -4027,137 +4031,130 @@ async fn provider_chat_check(
                 .unwrap_or(i64::MAX),
         )
     });
-    let Some(model) = usable.into_iter().next() else {
+    if usable.is_empty() {
         return (
             "unknown".into(),
             format!("a chat request could not be sent: no {pname} model is ready"),
             None,
         );
-    };
-    let model_name = {
-        let n = s(&model, "name");
-        if n.is_empty() {
-            s(&model, "id").to_string()
-        } else {
-            n.to_string()
-        }
-    };
-    let attempt = async {
-        let response = state
-            .upstream
-            .chat(crate::providers::ChatRequest {
-                protocol: String::new(),
-                raw_body: Value::Null,
-                workspace_id: String::new(),
-                client_stream: false,
-                provider: provider.clone(),
-                model: model.clone(),
-                chat: json!({"messages": [{"role": "user", "content": "Reply with OK."}],
-                         "max_tokens": 8, "stream": true}),
+    }
+    let mut skipped: Vec<String> = Vec::new();
+    let mut last: Option<(String, String, Option<String>)> = None;
+    for model in usable.into_iter().take(3) {
+        let model_name = {
+            let n = s(&model, "name");
+            if n.is_empty() {
+                s(&model, "id").to_string()
+            } else {
+                n.to_string()
+            }
+        };
+        let attempt = async {
+            let response = state.upstream.chat(crate::providers::ChatRequest {
+                protocol: String::new(), raw_body: Value::Null, workspace_id: String::new(),
+                client_stream: false, provider: provider.clone(), model: model.clone(),
+                chat: json!({"messages": [{"role": "user", "content": "Reply with OK."}], "max_tokens": 8, "stream": true}),
                 route: route.clone(),
-                session: crate::providers::session_for(
-                    "route-test",
-                    &[json!({"role": "user", "content": "route-test"})],
-                    None,
-                ),
+                session: crate::providers::session_for("route-test", &[json!({"role": "user", "content": "route-test"})], None),
                 request_id: format!("canary-{}", crate::settings::new_uuid()),
-            })
-            .await?;
-        let status = response.status;
-        let mut stream = response.body;
-        let mut bytes = Vec::new();
-        while let Some(chunk) = stream.next().await {
-            if let Ok(chunk) = chunk {
-                bytes.extend_from_slice(&chunk);
-                if bytes.len() > 64 * 1024 {
-                    break;
+            }).await?;
+            let status = response.status;
+            let mut stream = response.body;
+            let mut bytes = Vec::new();
+            while let Some(chunk) = stream.next().await {
+                if let Ok(chunk) = chunk {
+                    bytes.extend_from_slice(&chunk);
+                    if bytes.len() > 64 * 1024 {
+                        break;
+                    }
                 }
             }
-        }
-        Ok::<_, crate::providers::UpstreamError>((
-            status,
-            String::from_utf8_lossy(&bytes).into_owned(),
-        ))
-    };
-    let (status, text) = match tokio::time::timeout(Duration::from_secs(30), attempt).await {
-        Ok(Ok(v)) => v,
-        Ok(Err(e)) => {
-            return (
-                "unknown".into(),
-                format!(
-                    "a chat request could not be sent ({})",
-                    crate::settings::redact_error(&state.settings_snapshot(), &e.to_string(), 140),
-                ),
-                None,
-            )
-        }
-        Err(_) => {
-            return (
-                "unknown".into(),
-                "a chat request could not be sent (the chat request timed out after 30s)".into(),
-                None,
-            )
-        }
-    };
-    if (200..300).contains(&status) {
-        return match crate::background::unfinished_reason(&text) {
-            Some(why) => (
-                "incomplete".into(),
-                format!("and {pname} accepted a small chat request to {model_name}, but {why}"),
-                Some(model_name),
-            ),
-            None => (
-                "ok".into(),
-                format!("and {model_name} answered a small {pname} chat request"),
-                Some(model_name),
-            ),
+            Ok::<_, crate::providers::UpstreamError>((
+                status,
+                String::from_utf8_lossy(&bytes).into_owned(),
+            ))
         };
-    }
-    let brief = crate::settings::redact_error(
-        &state.settings_snapshot(),
-        &text.split_whitespace().collect::<Vec<_>>().join(" "),
-        140,
-    );
-    if s(provider, "kind") == "kilo"
-        && (status == 429 && text.contains("PROMOTION_MODEL_LIMIT_REACHED"))
-    {
-        return ("limited".into(),
-            "but Kilo's free tier has stopped answering from this network address (it limits anonymous use per address). Try again later, from another exit, or with a saved Kilo key".into(),
-            None);
-    }
-    if status == 429 {
-        return (
-            "busy".into(),
-            format!("but {model_name} was busy (HTTP 429). Try again in a minute"),
-            Some(model_name),
+        let (status, text) = match tokio::time::timeout(Duration::from_secs(30), attempt).await {
+            Ok(Ok(v)) => v,
+            Ok(Err(e)) => {
+                return (
+                    "unknown".into(),
+                    format!(
+                        "a chat request could not be sent ({})",
+                        crate::settings::redact_error(
+                            &state.settings_snapshot(),
+                            &e.to_string(),
+                            140
+                        )
+                    ),
+                    None,
+                )
+            }
+            Err(_) => {
+                return (
+                    "unknown".into(),
+                    "a chat request could not be sent (the chat request timed out after 30s)"
+                        .into(),
+                    None,
+                )
+            }
+        };
+        let note = if skipped.is_empty() {
+            String::new()
+        } else {
+            format!(" ({} unavailable, tried next model)", skipped.join(", "))
+        };
+        if (200..300).contains(&status) {
+            return match crate::background::unfinished_reason(&text) {
+                Some(why) => ("incomplete".into(), format!("and {pname} accepted a small chat request to {model_name}, but {why}{note}"), Some(model_name)),
+                None => ("ok".into(), format!("and {model_name} answered a small {pname} chat request{note}"), Some(model_name)),
+            };
+        }
+        let brief = crate::settings::redact_error(
+            &state.settings_snapshot(),
+            &text.split_whitespace().collect::<Vec<_>>().join(" "),
+            140,
         );
-    }
-    if status == 401 || status == 403 {
-        return (
-            "refused".into(),
+        if s(provider, "kind") == "kilo"
+            && status == 429
+            && text.contains("PROMOTION_MODEL_LIMIT_REACHED")
+        {
+            return ("limited".into(), "but Kilo's free tier has stopped answering from this network address (it limits anonymous use per address). Try again later, from another exit, or with a saved Kilo key".into(), None);
+        }
+        if status == 429 {
+            return (
+                "busy".into(),
+                format!("but {model_name} was busy (HTTP 429). Try again in a minute"),
+                Some(model_name),
+            );
+        }
+        if status == 401 || status == 403 {
+            return ("refused".into(), format!("but {pname} refused the request to {model_name} (HTTP {status}) from this exit{}", if brief.is_empty() { String::new() } else { format!(": {brief}") }), Some(model_name));
+        }
+        last = Some((
+            "unknown".into(),
             format!(
-                "but {pname} refused the request to {model_name} (HTTP {status}) from this exit{}",
+                "but a chat request to {model_name} through it failed (HTTP {status}{})",
                 if brief.is_empty() {
                     String::new()
                 } else {
-                    format!(": {brief}")
+                    format!(" {brief}")
                 }
             ),
-            Some(model_name),
-        );
+            Some(model_name.clone()),
+        ));
+        if ![400, 404, 410, 502, 503].contains(&status) {
+            break;
+        }
+        skipped.push(format!("{model_name} HTTP {status}"));
     }
-    (
-        "unknown".into(),
-        format!(
-            "but a chat request to {model_name} through it failed (HTTP {status}{})",
-            if brief.is_empty() {
-                String::new()
-            } else {
-                format!(" {brief}")
-            }
-        ),
-        Some(model_name),
-    )
+    last.unwrap_or_else(|| {
+        (
+            "unknown".into(),
+            format!("a chat request could not be sent: no {pname} model is ready"),
+            None,
+        )
+    })
 }
 
 async fn route_test(state: &AppState, settings: &Value, body: &Bytes) -> GResult {

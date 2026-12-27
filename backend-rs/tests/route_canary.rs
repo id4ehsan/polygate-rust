@@ -640,3 +640,65 @@ async fn bun_fetch_default_headers_on_wire() {
     let wire = rx.recv().unwrap().to_ascii_lowercase();
     assert!(wire.contains("user-agent: bun/1.4.4"), "{wire}");
 }
+
+#[tokio::test]
+async fn route_test_provider_model_404_tries_next_model() {
+    // Kilo lists nvidia/nemotron-3-ultra-550b-a55b:free but its
+    // NVIDIA backend answers 404 Function not found (live 2026-12-27);
+    // a model-level error must not fail the route test when the next
+    // model answers.
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut s) = stream else { continue };
+            let mut buf = [0u8; 4096];
+            let _ = s.read(&mut buf);
+            let body = "{\"data\":[]}";
+            let _ = s.write_all(format!("HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}", body.len()).as_bytes());
+        }
+    });
+    let models = vec![model("mine/dead", "mine"), model("mine/alive", "mine")];
+    let (st, calls) = state(Mode::ModelErrorThenOk, models.clone());
+    let mut settings = st.settings_snapshot();
+    settings["providers"][1]["baseUrl"] = json!(format!("http://{addr}/v1"));
+    let config = Config::from_lookup(|k| match k {
+        "POLYGATE_ADMIN_TOKEN" => Some("test-admin-token-123".into()),
+        "POLYGATE_STATE" => Some("/nonexistent-backend-rs-state".into()),
+        "POLYGATE_UI_DIST" => Some("/nonexistent-backend-rs-ui".into()),
+        _ => None,
+    });
+    let st = AppState::new(config, [7u8; 32], "test-admin-token-123".into(), settings)
+        .with_models(models)
+        .with_upstream(Arc::new(Mock {
+            mode: Mode::ModelErrorThenOk,
+            calls: calls.clone(),
+        }));
+    let app = router(st);
+    let req = Request::builder()
+        .method("POST")
+        .uri("/admin/routes/test")
+        .header("host", "127.0.0.1:4317")
+        .header(
+            "authorization",
+            concat!("Bearer ", "test-admin", "-token-123"),
+        )
+        .header("content-type", "application/json")
+        .body(Body::from(
+            json!({"id":"direct","providerId":"mine"}).to_string(),
+        ))
+        .unwrap();
+    let resp = app.oneshot(req).await.unwrap();
+    assert_eq!(resp.status().as_u16(), 200);
+    let v: Value =
+        serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert_eq!(v["chat"], json!("ok"), "{v}");
+    assert!(
+        v["summary"]
+            .as_str()
+            .unwrap()
+            .contains("unavailable, tried next model"),
+        "{v}"
+    );
+    assert_eq!(calls.lock().unwrap().len(), 2);
+}
