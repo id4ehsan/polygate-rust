@@ -16,7 +16,7 @@ permissions:
 env:
   AETHER_VERSION: v2.5.4
   PSIPHON_COMMIT: 5ef8dc79dc7cb19b0db998bbe6c595e856f49439
-  OPENCODE_VERSION: 2.6.6
+  OPENCODE_VERSION: 2.7.0
 jobs:
   build:
     strategy:
@@ -129,7 +129,7 @@ jobs:
           }
           Get-ChildItem -Recurse "resources/aether/${{ matrix.platform }}", resources/psiphon
 
-      - name: Download pinned OpenCode 2.6.6 (Windows only)
+      - name: Download pinned OpenCode 2.7.0 (Windows only)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -137,11 +137,11 @@ jobs:
           $tgz = Join-Path $env:RUNNER_TEMP 'opencode.tgz'
           Invoke-WebRequest -Uri "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-$env:OPENCODE_VERSION.tgz" -OutFile $tgz
           $extract = Join-Path $env:RUNNER_TEMP 'opencode-extract'
-          New-Item -ItemType Directory -Force $extract, resources/opencode/2.6.6 | Out-Null
+          New-Item -ItemType Directory -Force $extract, resources/opencode/2.7.0 | Out-Null
           tar -xzf $tgz -C $extract
-          Copy-Item (Join-Path $extract 'package/bin/opencode.exe') resources/opencode/2.6.6/opencode.exe
-          $actual = (Get-FileHash -Algorithm SHA256 resources/opencode/2.6.6/opencode.exe).Hash.ToLower()
-          if ($actual -ne '0288c42bedd7c7694e382157f9cbb1b1ea98881b90247ba6c993eed02539cb9b') { throw "opencode hash mismatch: $actual" }
+          Copy-Item (Join-Path $extract 'package/bin/opencode.exe') resources/opencode/2.7.0/opencode.exe
+          $actual = (Get-FileHash -Algorithm SHA256 resources/opencode/2.7.0/opencode.exe).Hash.ToLower()
+          if ($actual -ne 'c5b30f63511b44e04f3d1c4a5474ee03133e2549047032f932d9e7cb4f121522') { throw "opencode hash mismatch: $actual" }
       - name: Install wasm-bindgen 0.2.130 and regenerate wasm
         shell: bash
         run: |
@@ -216,13 +216,13 @@ jobs:
           Copy-Item -Recurse resources\aether,resources\psiphon $stage
                     Copy-Item resources\aether\psiphon.json,resources\aether\server-list.dat "$stage\aether\windows-x86_64\"
           Copy-Item -Recurse resources\opencode "$stage\agent"
-          # Portable layout: exe-anchored aether/psiphon/agent folders (engine looks in agent/2.6.6).
-          foreach ($rel in 'psiphon\psiphon-tunnel-core-windows-i686.exe','psiphon\psiphon.json','psiphon\server-list.dat','aether\windows-x86_64\psiphon.json','aether\windows-x86_64\server-list.dat','agent\2.6.6\opencode.exe') {
+          # Portable layout: exe-anchored aether/psiphon/agent folders (engine looks in agent/2.7.0).
+          foreach ($rel in 'psiphon\psiphon-tunnel-core-windows-i686.exe','psiphon\psiphon.json','psiphon\server-list.dat','aether\windows-x86_64\psiphon.json','aether\windows-x86_64\server-list.dat','agent\2.7.0\opencode.exe') {
             if (-not (Test-Path (Join-Path $stage $rel))) { throw "portable zip staging missing $rel" }
           }
           if (Test-Path (Join-Path $stage 'opencode')) { throw 'portable zip staging has opencode/ (must be agent/)' }
           $conf = Get-Content desktop-tauri\src-tauri\tauri.windows.conf.json -Raw
-          foreach ($dest in '"psiphon/psiphon.json"','"psiphon/server-list.dat"','"aether/windows-x86_64/psiphon.json"','"agent/2.6.6/opencode.exe"') {
+          foreach ($dest in '"psiphon/psiphon.json"','"psiphon/server-list.dat"','"aether/windows-x86_64/psiphon.json"','"agent/2.7.0/opencode.exe"') {
             if ($conf -notlike "*$dest*") { throw "tauri.windows.conf.json missing resource dest $dest" }
           }
           Compress-Archive -Path "$stage\*" -DestinationPath "dist/polygate-$version-windows-x86_64.zip"
@@ -289,7 +289,7 @@ jobs:
           set -euo pipefail
           zip=$(ls polygate-*-windows-x86_64.zip)
           listing=$(unzip -l "$zip")
-          for rel in agent/2.6.6/opencode.exe psiphon/psiphon-tunnel-core-windows-i686.exe psiphon/psiphon.json psiphon/server-list.dat aether/windows-x86_64/psiphon.json aether/windows-x86_64/server-list.dat; do
+          for rel in agent/2.7.0/opencode.exe psiphon/psiphon-tunnel-core-windows-i686.exe psiphon/psiphon.json psiphon/server-list.dat aether/windows-x86_64/psiphon.json aether/windows-x86_64/server-list.dat; do
             echo "$listing" | grep -q "$rel" || { echo "windows zip missing $rel"; exit 1; }
           done
           if echo "$listing" | grep -qE ' opencode/'; then echo 'windows zip has top-level opencode/ (must be agent/)'; exit 1; fi
