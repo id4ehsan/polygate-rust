@@ -81,7 +81,7 @@ jobs:
         run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
       - name: Regenerate frontend wasm
         shell: bash
-        run: ./scripts/build-wasm.sh
+        run: sh ./scripts/build-wasm.sh
       - name: Build frontend (bun)
         working-directory: desktop-tauri/frontend
         shell: bash
