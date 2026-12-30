@@ -1157,6 +1157,34 @@ fn refresh_body(deps: &Deps, cfg: &Config, force: bool, recheck: bool, my_gen: i
     }
 }
 
+/// identity.js fetches the source set with `Promise.allSettled`
+/// (parallel, order preserved). Sequential fetching made a forced
+/// refresh take minutes on a slow egress (~30 files × per-file
+/// latency/timeout) where the original takes seconds, so a stale
+/// identity effectively never healed. Fetch in parallel threads,
+/// results in input order.
+fn fetch_texts_parallel(
+    deps: &Deps,
+    cfg: &Config,
+    ref_: &str,
+    files: &[(String, String)],
+) -> Vec<Result<String, String>> {
+    std::thread::scope(|scope| {
+        let handles: Vec<_> = files
+            .iter()
+            .map(|(_, file_path)| {
+                let url = format!("{}/{}/{}", cfg.source_base, ref_, file_path);
+                let timeout = cfg.source_timeout_ms;
+                scope.spawn(move || fetch_text(deps, &url, timeout))
+            })
+            .collect();
+        handles
+            .into_iter()
+            .map(|h| h.join().unwrap_or_else(|_| Err("fetch thread panicked".into())))
+            .collect()
+    })
+}
+
 fn gen_is_current(my_gen: i64) -> bool {
     with_state(|s| s.refresh_gen == my_gen)
 }
@@ -1303,9 +1331,9 @@ fn refresh_body_inner(
         }
         let mut fetched = Map::new();
         let mut settled_ok: HashMap<String, bool> = HashMap::new();
-        for (key, file_path) in &files_to_fetch {
-            let url = format!("{}/{}/{}", cfg.source_base, ref_, file_path);
-            match fetch_text(deps, &url, cfg.source_timeout_ms) {
+        let results = fetch_texts_parallel(deps, cfg, &ref_, &files_to_fetch);
+        for ((key, _), result) in files_to_fetch.iter().zip(results) {
+            match result {
                 Ok(text) => {
                     fetched.insert(key.clone(), Value::String(text));
                     settled_ok.insert(key.clone(), true);
@@ -1356,9 +1384,9 @@ fn refresh_body_inner(
                 }
             }
         }
-        for (key, file_path) in &ref_files {
-            let url = format!("{}/{}/{}", cfg.source_base, ref_, file_path);
-            match fetch_text(deps, &url, cfg.source_timeout_ms) {
+        let ref_results = fetch_texts_parallel(deps, cfg, &ref_, &ref_files);
+        for ((key, _), result) in ref_files.iter().zip(ref_results) {
+            match result {
                 Ok(text) => {
                     fetched.insert(key.clone(), Value::String(text));
                 }
@@ -1381,10 +1409,13 @@ fn refresh_body_inner(
                 ));
             }
         }
-        for (key, file, var_name) in &txt_refs {
-            let resolved = resolve_url_path(PLUGIN_DIR, file);
-            let url = format!("{}/{}/{}", cfg.source_base, ref_, resolved);
-            match fetch_text(deps, &url, cfg.source_timeout_ms) {
+        let txt_files: Vec<(String, String)> = txt_refs
+            .iter()
+            .map(|(key, file, _)| (key.clone(), resolve_url_path(PLUGIN_DIR, file)))
+            .collect();
+        let txt_results = fetch_texts_parallel(deps, cfg, &ref_, &txt_files);
+        for ((key, _, var_name), result) in txt_refs.iter().zip(txt_results) {
+            match result {
                 Ok(text) => {
                     if let Some(Value::String(source)) = fetched.get(key).cloned() {
                         let literal = json_stringify(&Value::String(js_trim(&text).to_string()))

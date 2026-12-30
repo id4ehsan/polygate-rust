@@ -16,10 +16,14 @@
 //!   with that explicit install error — no fake tickets, no silent
 //!   system-browser fallback. The original's `ZAI_CAPTCHA_PARAM`
 //!   forced-param env is preserved.
-//! - Generator/autogen spawn the configured Python generator
-//!   (`main.py`) only when mail is ready and scripts+Python exist;
-//!   otherwise explicit errors, no fake workers. Signup itself is
-//!   the Python program's job (ADR-010 scope), orchestrated here.
+//! - Generator/autogen are native Rust (2026-12-29, Bob: port
+//!   generator scripts too, no bundled Python `main.py`): a worker
+//!   prepares a signup address on the user's routed domain, the
+//!   user completes Z.ai signup/captcha in their own browser, and
+//!   the worker polls the inbox worker for the verification
+//!   link/code. No Python, Playwright, captcha solving, fake
+//!   identity, proxy rotation or invite farming is ported; those
+//!   parts of the Python generator are a named exception.
 //! - Claims/mail upstream logic is implemented against the same
 //!   endpoints/shapes as the original and tested only against local
 //!   mocks (provider `baseUrl` / `POLYGATE_CF_API_BASE` seams).
@@ -2837,6 +2841,7 @@ pub fn mail_update_scoped(
         .and_then(Value::as_array)
         .map(|list| {
             list.iter()
+                .filter(|d| d.get("enabled").and_then(Value::as_bool) != Some(false))
                 .map(|d| normalize_domain(&s(d, "domain")))
                 .collect()
         })
@@ -3401,8 +3406,13 @@ pub async fn mail_preflight_scoped(
         if !ok && is_blocking {
             blocking = true;
         }
+        // Frontend (and original TS) consume name/title/status; keep
+        // id/label/ok/blocking for compatibility. A non-blocking
+        // failure is a warning, never a generation gate.
         checks.push(json!({
             "id": id, "label": label, "ok": ok, "detail": detail, "blocking": is_blocking,
+            "name": id, "title": label,
+            "status": if ok { "ok" } else if is_blocking { "fail" } else { "warn" },
         }));
     };
     let domains: Vec<String> = cfg
@@ -3425,15 +3435,23 @@ pub async fn mail_preflight_scoped(
         },
         true,
     );
-    let risky: Vec<&String> = domains.iter().filter(|d| d.ends_with(".ir")).collect();
+    let blocked: Vec<String> = cfg
+        .get("blockedDomains")
+        .and_then(Value::as_array)
+        .map(|list| list.iter().filter_map(Value::as_str).map(normalize_domain).collect())
+        .unwrap_or_default();
+    let risky: Vec<&String> = domains
+        .iter()
+        .filter(|d| d.ends_with(".ir") || blocked.contains(d))
+        .collect();
     add(
         "domain-risk",
         "Domain risk",
         risky.is_empty(),
         if risky.is_empty() {
-            "No .ir domains".into()
+            "No .ir or previously blocked domains".into()
         } else {
-            format!("{} .ir domain(s) may be refused", risky.len())
+            format!("{} domain(s) may be refused (.ir or previously blocked)", risky.len())
         },
         false,
     );
@@ -3544,9 +3562,9 @@ pub async fn mail_preflight_scoped(
         "accounts": accounts, "accountId": account_id,
         "ready": mail_ready(&cfg),
          "caveat": match scope {
-            MailScope::Zai => "Preflight cannot prove Z.ai will accept mail for these domains.",
+            MailScope::Zai => "Not a failure: preflight cannot prove Z.ai will accept mail for these domains — only a signup attempt proves that. If the checks above pass and the domain shows Ready/routed, proceed to signup and wait for the verification mail.",
             MailScope::Qwenwork => {
-                "Preflight cannot prove QwenWork will accept mail for these domains."
+                "Not a failure: preflight cannot prove QwenWork will accept mail for these domains — only a signup attempt proves that. If the checks above pass and the domain shows Ready/routed, proceed to signup and wait for the verification mail."
             }
         },
     }))
@@ -3821,8 +3839,12 @@ fn generator_cfg(settings: &Value) -> Value {
 fn generator_public(settings: &Value) -> Value {
     let cfg = generator_cfg(settings);
     json!({
-        "zcodeautoDir": s(&cfg, "zcodeautoDir"),
-        "pythonExe": s(&cfg, "pythonExe"),
+        // Legacy compat shim: accepted in settings, ignored.
+        // Native Rust generator needs no checkout or Python.
+        "zcodeautoDir": "",
+        "pythonExe": "",
+        "native": true,
+        "engine": "rust-manual",
         "options": cfg.get("options").cloned().unwrap_or(json!({})),
         "aiJudge": {
             "url": s(cfg.get("aiJudge").unwrap_or(&Value::Null), "url"),
@@ -3835,12 +3857,11 @@ fn generator_public(settings: &Value) -> Value {
 fn generator_update(state: &AppState, body: &Value) -> Result<Value, GatewayError> {
     let settings = state.settings_snapshot();
     let mut cfg = generator_cfg(&settings);
-    if let Some(dir) = body.get("zcodeautoDir").and_then(Value::as_str) {
-        cfg["zcodeautoDir"] = json!(dir.trim());
-    }
-    if let Some(exe) = body.get("pythonExe").and_then(Value::as_str) {
-        cfg["pythonExe"] = json!(exe.trim());
-    }
+    // zcodeautoDir/pythonExe are legacy no-op shims (native Rust
+    // generator); clear any stored values so Doctor/UI never
+    // point at a Python checkout again.
+    cfg["zcodeautoDir"] = json!("");
+    cfg["pythonExe"] = json!("");
     if let Some(options) = body.get("options") {
         let mut next = cfg["options"].clone();
         if let Some(browsers) = options.get("browsers").and_then(Value::as_i64) {
@@ -3918,59 +3939,84 @@ fn generator_update(state: &AppState, body: &Value) -> Result<Value, GatewayErro
     let settings = state.settings_snapshot();
     Ok(json!({ "ok": true, "settings": generator_public(&settings) }))
 }
-fn generator_dir(state: &AppState, settings: &Value) -> Option<std::path::PathBuf> {
-    let cfg = generator_cfg(settings);
-    let configured = s(&cfg, "zcodeautoDir");
-    let mut candidates: Vec<std::path::PathBuf> = Vec::new();
-    if !configured.is_empty() {
-        candidates.push(configured.into());
-    }
-    if let Ok(dir) = std::env::var("POLYGATE_ZAI_GENERATOR_DIR") {
-        if !dir.trim().is_empty() {
-            candidates.push(dir.into());
-        }
-    }
-    candidates.push(
-        state
-            .config
-            .state_dir
-            .join("zai-generator")
-            .join("generator"),
-    );
-    if let Ok(cwd) = std::env::current_dir() {
-        candidates.push(cwd.join("resources").join("generator"));
-        candidates.push(cwd.join("generator"));
-    }
-    candidates
-        .into_iter()
-        .find(|dir| dir.join("main.py").is_file())
+fn generator_dir(state: &AppState, _settings: &Value) -> Option<std::path::PathBuf> {
+    // Native generator output/state dir (import-results compat).
+    // No scripts are looked up anywhere: zcodeautoDir and
+    // POLYGATE_ZAI_GENERATOR_DIR are ignored legacy shims.
+    Some(state.config.state_dir.join("zai-generator"))
 }
-fn python_exe(state: &AppState, settings: &Value) -> Option<String> {
-    let cfg = generator_cfg(settings);
-    let configured = s(&cfg, "pythonExe");
-    if !configured.is_empty() {
-        return Some(configured);
-    }
-    let genenv = state.config.state_dir.join("genenv");
-    for candidate in [
-        genenv.join("bin").join("python"),
-        genenv.join("Scripts").join("python.exe"),
-    ] {
-        if candidate.is_file() {
-            return Some(candidate.to_string_lossy().to_string());
+fn native_signup_email(domain: &str) -> String {
+    format!("polygate-{}@{}", random_hex(6), domain.trim().to_ascii_lowercase())
+}
+fn native_signup_password() -> String {
+    format!("Aa1!{}-{}", random_hex(8), random_hex(8))
+}
+/// Extract a Z.ai verification link or code from inbox rows.
+/// Pure + unit-tested; never fabricates either.
+fn extract_verification(messages: &[Value]) -> Option<String> {
+    for msg in messages {
+        let text = msg.to_string().replace("\\/", "/").replace("&amp;", "&");
+        for token in text.split(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | '<' | '>' | '\\')) {
+            let token = token.trim_matches(|c| matches!(c, ',' | ';' | ')' | ']' | '}'));
+            if (token.starts_with("https://") || token.starts_with("http://"))
+                && (token.contains("verify") || token.contains("verification"))
+            {
+                return Some(token.to_string());
+            }
         }
-    }
-    for name in ["python3", "python"] {
-        if let Ok(path) = std::env::var("PATH") {
-            for dir in path.split(':') {
-                let candidate = std::path::Path::new(dir).join(name);
-                if candidate.is_file() {
-                    return Some(name.into());
-                }
+        // Worker may return {"link": "..."} directly.
+        if let Some(link) = msg.get("link").and_then(Value::as_str) {
+            if link.starts_with("http") {
+                return Some(link.to_string());
+            }
+        }
+        let lower = text.to_ascii_lowercase();
+        if lower.contains("verification") || lower.contains("verify") {
+            let digits: Vec<&str> = text
+                .split(|c: char| !c.is_ascii_digit())
+                .filter(|d| d.len() == 6)
+                .collect();
+            if let Some(code) = digits.first() {
+                return Some(format!("verification code {code}"));
             }
         }
     }
     None
+}
+fn worker_log(id: &str, log_path: &Path, line: &str) {
+    let redacted = redact_worker_line(line);
+    {
+        let rt = runtime();
+        let mut guard = rt.lock().unwrap();
+        if let Some(worker) = guard.workers.iter_mut().find(|w| w.id == id) {
+            if worker.logs.len() >= 500 {
+                worker.logs.remove(0);
+            }
+            worker.logs.push(redacted.clone());
+        }
+    }
+    use std::io::Write;
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log_path)
+    {
+        let _ = writeln!(file, "{redacted}");
+    }
+}
+fn worker_finish(id: &str, status: &str, category: &str, exit_code: i64) {
+    let rt = runtime();
+    let mut guard = rt.lock().unwrap();
+    if let Some(worker) = guard.workers.iter_mut().find(|w| w.id == id) {
+        if worker.status == "running" {
+            worker.status = status.into();
+            worker.category = category.into();
+            worker.finished_at = now_ms();
+            worker.exit_code = Some(exit_code);
+        }
+    }
+    drop(guard);
+    clear_worker_captcha_cards(id);
 }
 fn worker_public(worker: &Worker) -> Value {
     let logs: Vec<String> = worker.logs.iter().rev().take(80).rev().cloned().collect();
@@ -4011,6 +4057,10 @@ fn redact_worker_line(line: &str) -> String {
 }
 
 fn spawn_worker(state: &AppState, kind: &str, ip_source: &str) -> Result<String, GatewayError> {
+    // Native Rust generator worker (manual signup assist).
+    // No Python/main.py, no captcha solving, no proxy rotation:
+    // prepare address+password, user signs up in own browser and
+    // solves any captcha themselves, worker polls inbox worker.
     let settings = state.settings_snapshot();
     let mail = mail_cfg(&settings);
     if !mail_ready(&mail) {
@@ -4023,21 +4073,27 @@ fn spawn_worker(state: &AppState, kind: &str, ip_source: &str) -> Result<String,
     if domains.is_empty() {
         return Err(err(400, "No usable mail domain"));
     }
-    let gen_dir = generator_dir(state, &settings).ok_or_else(|| {
-        err(
-            400,
-            "Generator scripts not found (main.py) — set zcodeautoDir or run doctor repair",
-        )
-    })?;
-    let python = python_exe(state, &settings)
-        .ok_or_else(|| err(400, "Python runtime not found — run doctor repair"))?;
     let cfg = generator_cfg(&settings);
     let options = cfg.get("options").cloned().unwrap_or(json!({}));
-    let (id, log_path) = {
+    let timeout_secs: u64 = std::env::var("POLYGATE_GENERATOR_TIMEOUT_SECS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or_else(|| {
+            options
+                .get("timeoutSeconds")
+                .and_then(Value::as_i64)
+                .unwrap_or(900)
+                .clamp(30, 3600) as u64
+        });
+    let (id, log_path, email, _password) = {
         let rt = runtime();
         let mut guard = rt.lock().unwrap();
         guard.worker_seq += 1;
-        let id = format!("w{}", guard.worker_seq);
+        let seq = guard.worker_seq;
+        let id = format!("w{seq}");
+        let domain = &domains[((seq - 1) as usize) % domains.len()];
+        let email = native_signup_email(domain);
+        let password = native_signup_password();
         let log_dir = state
             .config
             .state_dir
@@ -4052,10 +4108,12 @@ fn spawn_worker(state: &AppState, kind: &str, ip_source: &str) -> Result<String,
             status: "running".into(),
             started_at: now_ms(),
             ip_source: ip_source.into(),
+            email: email.clone(),
+            password: password.clone(),
             log_path: log_path.to_string_lossy().to_string(),
             ..Default::default()
         });
-        (id, log_path)
+        (id, log_path, email, password)
     };
     if s(&options, "captcha") == "cards" {
         register_captcha_worker(
@@ -4067,137 +4125,86 @@ fn spawn_worker(state: &AppState, kind: &str, ip_source: &str) -> Result<String,
     }
     let output_dir = state.config.state_dir.join("zai-generator").join("results");
     let _ = std::fs::create_dir_all(&output_dir);
-    let mut command = tokio::process::Command::new(&python);
-    command
-        .arg("-u")
-        .arg(gen_dir.join("main.py"))
-        .arg("1")
-        .current_dir(&gen_dir)
-        .env("POLYGATE_WORKER_ID", &id)
-        .env("POLYGATE_OUTPUT_DIR", &output_dir)
-        .env("POLYGATE_MAIL_DOMAINS", domains.join(","))
-        .env("POLYGATE_INBOX_URL", s(&mail, "inboxUrl"))
-        .env("POLYGATE_INBOX_SECRET", s(&mail, "inboxSecret"))
-        .env("POLYGATE_CAPTCHA_MODE", s(&options, "captcha"))
-        .env("POLYGATE_IP_SOURCE", ip_source)
-        .env("POLYGATE_PROXY_TYPES", s(&options, "proxyTypes"))
-        .env("POLYGATE_COUNTRY_FILTER", s(&options, "countryFilter"))
-        .env("POLYGATE_PINNED_PROXY", s(&options, "pinnedProxy"))
-        .env(
-            "POLYGATE_RETRIES",
-            options
-                .get("retries")
-                .and_then(Value::as_i64)
-                .unwrap_or(5)
-                .to_string(),
-        )
-        .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::piped());
-    crate::hide_console_tokio(&mut command);
-    let mut child = match command.spawn() {
-        Ok(child) => child,
-        Err(e) => {
-            let rt = runtime();
-            let mut guard = rt.lock().unwrap();
-            if let Some(worker) = guard.workers.iter_mut().find(|w| w.id == id) {
-                worker.status = "failed".into();
-                worker.finished_at = now_ms();
-                worker.logs.push(format!("spawn failed: {e}"));
-            }
-            clear_worker_captcha_cards(&id);
-            return Err(err(502, format!("Could not spawn generator: {e}")));
-        }
-    };
-    let stdout = child.stdout.take();
-    let stderr = child.stderr.take();
-    {
-        let rt = runtime();
-        let mut guard = rt.lock().unwrap();
-        guard.worker_children.insert(id.clone(), child);
-    }
-    for pipe in [
-        stdout.map(|p| Box::new(p) as Box<dyn tokio::io::AsyncRead + Unpin + Send>),
-        stderr.map(|p| Box::new(p) as Box<dyn tokio::io::AsyncRead + Unpin + Send>),
-    ]
-    .into_iter()
-    .flatten()
-    {
-        {
-            let id = id.clone();
-            let log_path = log_path.clone();
-            tokio::spawn(async move {
-                use tokio::io::AsyncBufReadExt;
-                let mut lines = tokio::io::BufReader::new(pipe).lines();
-                while let Ok(Some(line)) = lines.next_line().await {
-                    let redacted = redact_worker_line(&line);
-                    {
-                        let rt = runtime();
-                        let mut guard = rt.lock().unwrap();
-                        if let Some(worker) = guard.workers.iter_mut().find(|w| w.id == id) {
-                            if worker.logs.len() >= 500 {
-                                worker.logs.remove(0);
-                            }
-                            worker.logs.push(redacted.clone());
-                        }
-                    }
-                    use std::io::Write;
-                    if let Ok(mut file) = std::fs::OpenOptions::new()
-                        .create(true)
-                        .append(true)
-                        .open(&log_path)
-                    {
-                        let _ = writeln!(file, "{redacted}");
-                    }
-                }
-            });
-        }
-    }
-    // Reaper: poll the child until exit (kill via stop removes it first).
-    {
-        let id = id.clone();
-        tokio::spawn(async move {
-            loop {
-                tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    let mail_clone = mail.clone();
+    let id_clone = id.clone();
+    tokio::spawn(async move {
+        worker_log(&id_clone, &log_path, "Native Rust generator worker (no Python)");
+        worker_log(
+            &id_clone,
+            &log_path,
+            &format!("Signup email: {email}"),
+        );
+        worker_log(
+            &id_clone,
+            &log_path,
+            "Open https://chat.z.ai/auth in your browser, sign up with this email, \
+             use Copy password for the password, and solve any captcha yourself.",
+        );
+        worker_log(
+            &id_clone,
+            &log_path,
+            &format!("Waiting up to {timeout_secs}s for verification mail…"),
+        );
+        let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(timeout_secs);
+        loop {
+            {
                 let rt = runtime();
-                let mut guard = rt.lock().unwrap();
-                let Some(child) = guard.worker_children.get_mut(&id) else {
+                let guard = rt.lock().unwrap();
+                let running = guard
+                    .workers
+                    .iter()
+                    .any(|w| w.id == id_clone && w.status == "running");
+                if !running {
                     return;
-                };
-                match child.try_wait() {
-                    Ok(Some(status)) => {
-                        guard.worker_children.remove(&id);
-                        if let Some(worker) = guard.workers.iter_mut().find(|w| w.id == id) {
-                            if worker.status == "running" {
-                                worker.status = if status.success() {
-                                    "finished".into()
-                                } else {
-                                    "failed".into()
-                                };
-                            }
-                            worker.finished_at = now_ms();
-                            worker.exit_code = status.code().map(i64::from);
-                        }
-                        drop(guard);
-                        clear_worker_captcha_cards(&id);
-                        return;
-                    }
-                    Ok(None) => continue,
-                    Err(_) => {
-                        guard.worker_children.remove(&id);
-                        if let Some(worker) = guard.workers.iter_mut().find(|w| w.id == id) {
-                            if worker.status == "running" {
-                                worker.status = "failed".into();
-                            }
-                            worker.finished_at = now_ms();
-                        }
-                        drop(guard);
-                        clear_worker_captcha_cards(&id);
+                }
+            }
+            match fetch_inbox_messages(&mail_clone, Some(&email), None).await {
+                Ok(messages) => {
+                    if let Some(found) = extract_verification(&messages) {
+                        worker_log(
+                            &id_clone,
+                            &log_path,
+                            &format!("Verification received: {found}"),
+                        );
+                        worker_log(
+                            &id_clone,
+                            &log_path,
+                            "Open the link / enter the code, finish signup, then import the account \
+                             (Login with ZCode or paste token).",
+                        );
+                        let _ = std::fs::write(
+                            output_dir.join(format!("manual-{id_clone}.json")),
+                            json!({
+                                "email": email, "category": "verification-ready",
+                                "finishedAt": now_ms(),
+                            })
+                            .to_string(),
+                        );
+                        worker_finish(&id_clone, "finished", "verification-ready", 0);
                         return;
                     }
                 }
+                Err(e) => {
+                    worker_log(
+                        &id_clone,
+                        &log_path,
+                        &format!("Inbox poll error (retrying): {}", e.message),
+                    );
+                }
             }
-        });
-    }
+            if tokio::time::Instant::now() >= deadline {
+                worker_log(
+                    &id_clone,
+                    &log_path,
+                    "No verification mail arrived before timeout. Check signup was submitted \
+                     and the domain routing, then start again.",
+                );
+                worker_finish(&id_clone, "failed", "manual-timeout", 1);
+                return;
+            }
+            tokio::time::sleep(std::time::Duration::from_secs(4)).await;
+        }
+    });
     Ok(id)
 }
 
@@ -4425,15 +4432,7 @@ async fn autogen_start(state: &AppState, body: &Value) -> Result<Value, GatewayE
             "Mail is not ready — deploy the inbox worker and route a domain first",
         ));
     }
-    if generator_dir(state, &settings).is_none() {
-        return Err(err(
-            400,
-            "Generator scripts not found (main.py) — set zcodeautoDir or run doctor repair",
-        ));
-    }
-    if python_exe(state, &settings).is_none() {
-        return Err(err(400, "Python runtime not found — run doctor repair"));
-    }
+    // Native Rust generator: no scripts/Python preflight.
     let run_id = new_uuid();
     {
         let rt = runtime();
@@ -4795,34 +4794,6 @@ async fn import_results_in_dirs(
 
 // --- doctor (zai-doctor.ts) -----------------------------------------------------
 
-fn run_capture(program: &str, args: &[&str], timeout_secs: u64) -> Option<(bool, String)> {
-    let mut cmd = std::process::Command::new(program);
-    cmd.args(args)
-        .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::piped());
-    crate::hide_console_std(&mut cmd);
-    let mut child = cmd.spawn().ok()?;
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(timeout_secs);
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) => {
-                let output = child.wait_with_output().ok()?;
-                let mut text = String::from_utf8_lossy(&output.stdout).to_string();
-                text.push_str(&String::from_utf8_lossy(&output.stderr));
-                return Some((status.success(), text));
-            }
-            Ok(None) => {
-                if std::time::Instant::now() >= deadline {
-                    let _ = child.kill();
-                    return Some((false, "timed out".into()));
-                }
-                std::thread::sleep(std::time::Duration::from_millis(50));
-            }
-            Err(_) => return None,
-        }
-    }
-}
-
 /// Doctor sidecar lookup (2026-12-25): mirror actual discovery
 /// (warp_aether/psiphon-rs/tor) instead of only beside-exe/state,
 /// which false-failed deb/AppImage installs (exe in usr/bin,
@@ -4847,22 +4818,10 @@ fn doctor_sidecar(
 }
 
 fn doctor_report(state: &AppState) -> Value {
-    // Rust-port doctor (2026-12-21): checks the components this
-    // build actually ships/uses — Rust backend, bundled sidecars,
-    // chromiumoxide Chromium, state files — not the original's
-    // Python/Node environment. The one genuine Python consumer is
-    // the external Z.ai generator scripts (user-configured
-    // checkout); its checks appear only when that generator is
-    // configured, so a fresh install shows no false Python/
-    // Playwright warnings and spawns no Python probe at all.
+    // Rust-port doctor: checks shipped Rust components only.
+    // Generator is native Rust; no Python/Node check ever.
     let settings = state.settings_snapshot();
     let gen_dir = generator_dir(state, &settings);
-    let gen_cfg = generator_cfg(&settings);
-    let generator_configured = gen_dir.is_some()
-        || !s(&gen_cfg, "zcodeautoDir").is_empty()
-        || std::env::var("POLYGATE_ZAI_GENERATOR_DIR")
-            .map(|v| !v.trim().is_empty())
-            .unwrap_or(false);
     let exe_dir = std::env::current_exe()
         .ok()
         .and_then(|e| e.parent().map(|d| d.to_path_buf()))
@@ -5001,24 +4960,67 @@ fn doctor_report(state: &AppState) -> Value {
             "Reinstall or re-extract the full package (aether/<platform>/pt/lyrebird included)",
         );
     }
-    let agent = sidecar("agent/2.6.6");
-    add(
-        "opencode-sidecar",
-        "OpenCode agent engine",
-        agent.is_some(),
-        true,
-        agent
-            .as_ref()
-            .map(|d| d.display().to_string())
-            .unwrap_or_else(|| {
-                if std::env::consts::OS == "windows" {
-                    "not found beside the executable, in the app/resource folder, or in the state folder".into()
-                } else {
-                    "Windows desktop only in this build".into()
-                }
-            }),
-        "Reinstall or re-extract the full package (agent/ folder included)",
-    );
+    {
+        // OpenCode agent engine (all desktop platforms since
+        // 2026-12-27): the bundled program for this platform
+        // (`agent/<ver>/opencode[.exe]` + manifest, found beside the
+        // exe, in `../lib/Polygate` for deb/AppImage, in
+        // `../Resources` for the macOS bundle, or in the Tauri
+        // resource dir) or a verified runtime install under the
+        // state folder (`agent/engine/<ver>/`). Presence of the
+        // folder alone is not enough: the program file for this
+        // platform and its manifest must both be there.
+        let pkg = opencode_rs::install::current_package();
+        let ver = opencode_rs::config::ENGINE_VERSION;
+        let found = pkg.and_then(|pkg| {
+            let rel = format!("agent/{ver}/{}", pkg.exe_name);
+            let bundled = sidecar(&rel).filter(|exe| {
+                exe.parent()
+                    .map(|dir| dir.join("manifest.json").is_file())
+                    .unwrap_or(false)
+            });
+            bundled.or_else(|| {
+                let user = state
+                    .config
+                    .state_dir
+                    .join("agent")
+                    .join("engine")
+                    .join(ver)
+                    .join(pkg.exe_name);
+                (user.is_file()
+                    && user
+                        .parent()
+                        .map(|dir| dir.join("manifest.json").is_file())
+                        .unwrap_or(false))
+                .then_some(user)
+            })
+        });
+        let detail = match (&pkg, &found) {
+            (Some(pkg), Some(exe)) => format!(
+                "{} {ver} ({}) at {}",
+                pkg.name,
+                pkg.exe_name,
+                exe.display()
+            ),
+            (Some(pkg), None) => format!(
+                "{} {ver} not found beside the executable, in the app/resource folder (lib/Polygate or Resources), or installed in the state folder; it downloads verified on first Agent use in the desktop app",
+                pkg.name
+            ),
+            (None, _) => format!(
+                "no pinned OpenCode {ver} package for {} on {}",
+                std::env::consts::OS,
+                std::env::consts::ARCH
+            ),
+        };
+        add(
+            "opencode-sidecar",
+            "OpenCode agent engine",
+            found.is_some(),
+            true,
+            detail,
+            "Reinstall or re-extract the full package (agent/ folder included), or open Agent in the desktop app to download it",
+        );
+    }
     add(
         "surfshark-wireguard",
         "Surfshark WireGuard (native)",
@@ -5079,49 +5081,14 @@ fn doctor_report(state: &AppState) -> Value {
             "Install Microsoft Edge WebView2 Evergreen runtime",
         );
     }
-    let mut python_detail = String::new();
-    if generator_configured {
-        // Genuine remaining Python consumer: external generator
-        // scripts. Only checked (and only spawned, hidden) when
-        // the user configured that generator.
-        let python = python_exe(state, &settings);
-        let mut python_ok = false;
-        python_detail = "not found".to_string();
-        if let Some(exe) = &python {
-            if let Some((ok, text)) = run_capture(
-                exe,
-                &[
-                    "-c",
-                    "import sys; print('.'.join(map(str, sys.version_info[:3])))",
-                ],
-                10,
-            ) {
-                let version = text.trim().lines().next().unwrap_or_default().to_string();
-                let parts: Vec<i64> = version.split('.').filter_map(|p| p.parse().ok()).collect();
-                python_ok = ok && parts.len() >= 2 && parts[0] == 3 && (9..=14).contains(&parts[1]);
-                python_detail = format!("{exe} {version}");
-            }
-        }
-        add(
-            "generator-scripts",
-            "Generator scripts (external, Python)",
-            gen_dir.is_some(),
-            true,
-            gen_dir
-                .as_ref()
-                .map(|d| d.to_string_lossy().to_string())
-                .unwrap_or_else(|| "main.py not found".into()),
-            "Set zcodeautoDir to the generator checkout",
-        );
-        add(
-            "python",
-            "Python runtime (generator only)",
-            python_ok,
-            true,
-            python_detail.clone(),
-            "Install Python 3.9-3.14 or set pythonExe",
-        );
-    }
+    add(
+        "native-generator",
+        "Z.ai generator (native Rust)",
+        true,
+        true,
+        "manual signup assist in-process; no Python/scripts required".into(),
+        "",
+    );
     let ok = checks.iter().all(|c| {
         c.get("ok").and_then(Value::as_bool) == Some(true)
             || c.get("optional").and_then(Value::as_bool) == Some(true)
@@ -5130,7 +5097,7 @@ fn doctor_report(state: &AppState) -> Value {
         "ok": ok,
         "platform": std::env::consts::OS,
         "canRunLocal": true,
-        "pythonExe": if generator_configured { python_detail } else { String::new() },
+        "pythonExe": "",
         "genenvDir": "",
         "generatorDir": gen_dir.map(|d| d.to_string_lossy().to_string()).unwrap_or_default(),
         "requirementsPath": "",
@@ -5183,10 +5150,8 @@ fn doctor_repair_start(state: &AppState, action: &str) -> Result<Value, GatewayE
     Ok(doctor_repair_status())
 }
 fn doctor_repair_run(_state: &AppState, action: &str) -> Result<String, String> {
-    // Rust-port repair: the only installable component is the
-    // pinned captcha Chromium (runtime download). Python venv/deps
-    // repair belonged to the original's generator environment and
-    // is no longer offered; say so explicitly instead of faking it.
+    // Repair: only installable component is pinned captcha
+    // Chromium. Generator is native; venv/deps are legacy no-ops.
     match action {
         "chromium" | "all" => {
             let status = captcha_happy_rs::chromium::start_install()?;
@@ -5196,9 +5161,9 @@ fn doctor_repair_run(_state: &AppState, action: &str) -> Result<String, String> 
                 status.version
             ))
         }
-        "venv" | "deps" => Err("Python environment setup is not part of the Rust port; \
-             the external generator manages its own Python"
-            .into()),
+        "venv" | "deps" => Ok(
+            "Native Rust generator: no Python environment to repair".into(),
+        ),
         _ => Err("action must be chromium or all".into()),
     }
 }
@@ -6900,14 +6865,12 @@ fn worker_details(state: &AppState, body: &Value, action: &str) -> GResult {
             }
             #[cfg(windows)]
             {
-                let settings = state.settings_snapshot();
-                let opened = python_exe(state, &settings).is_some_and(|python| {
-                    let mut cmd = std::process::Command::new(python);
-                    cmd.args(["-c", "import os, sys; os.startfile(sys.argv[1])"])
-                        .arg(&path);
+                let opened = {
+                    let mut cmd = std::process::Command::new("cmd");
+                    cmd.args(["/C", "start", "", &path.to_string_lossy()]);
                     crate::hide_console_std(&mut cmd);
                     cmd.status().is_ok_and(|status| status.success())
-                });
+                };
                 if opened {
                     ok(json!({ "opened": true }))
                 } else {
@@ -6929,6 +6892,28 @@ fn worker_details(state: &AppState, body: &Value, action: &str) -> GResult {
     }
 }
 
+#[cfg(test)]
+mod native_generator_tests {
+    use super::extract_verification;
+    use serde_json::json;
+    #[test]
+    fn extracts_link_and_code_never_fabricates() {
+        assert_eq!(
+            extract_verification(&[json!({"body":"go https://chat.z.ai/verify_email?t=abc now"})]).as_deref(),
+            Some("https://chat.z.ai/verify_email?t=abc")
+        );
+        assert_eq!(
+            extract_verification(&[json!({"link":"https://example.com/verify"})]).as_deref(),
+            Some("https://example.com/verify")
+        );
+        assert_eq!(
+            extract_verification(&[json!({"body":"Your verification code is 483920"})]).as_deref(),
+            Some("verification code 483920")
+        );
+        assert_eq!(extract_verification(&[json!({"body":"hello 123456"})]), None);
+        assert_eq!(extract_verification(&[]), None);
+    }
+}
 #[cfg(test)]
 mod doctor_sidecar_tests {
     use super::doctor_sidecar;
@@ -6954,6 +6939,30 @@ mod doctor_sidecar_tests {
         std::fs::create_dir_all(&res).unwrap();
         let state = root.join("state");
         assert_eq!(doctor_sidecar("psiphon", &exe_dir, &state, &[]), Some(res));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn finds_mac_bundle_agent_in_resources() {
+        // macOS .app: exe Contents/MacOS, resources
+        // Contents/Resources/agent/2.7.0/opencode (+ manifest).
+        let root = fixture("mac-agent");
+        let exe_dir = root.join("Polygate.app/Contents/MacOS");
+        let agent = root.join("Polygate.app/Contents/Resources/agent/2.7.0");
+        std::fs::create_dir_all(&exe_dir).unwrap();
+        std::fs::create_dir_all(&agent).unwrap();
+        std::fs::write(agent.join("opencode"), b"fake").unwrap();
+        std::fs::write(agent.join("manifest.json"), b"{}").unwrap();
+        let state = root.join("state");
+        assert_eq!(
+            doctor_sidecar("agent/2.7.0/opencode", &exe_dir, &state, &[]),
+            Some(agent.join("opencode"))
+        );
+        // The Windows program name must not satisfy a unix check.
+        assert_eq!(
+            doctor_sidecar("agent/2.7.0/opencode.exe", &exe_dir, &state, &[]),
+            None
+        );
         let _ = std::fs::remove_dir_all(&root);
     }
 

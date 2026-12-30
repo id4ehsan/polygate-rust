@@ -4,10 +4,10 @@
 //! `/api/info`, `/api/config`, `/api/skill`, `/api/model` and `/api/agent`
 //! from the configuration Polygate wrote, checks the Basic-auth password,
 //! and can misbehave per mode (`other-provider`, `crash-once`, `slow`,
-//! `late-config` — 2.6.6 answers /api/info before config is applied).
-//! No network beyond loopback. Requires `python3` on PATH (unix only; the
-//! production engine is Windows-only and these tests drive it through the
-//! `test_exe` bypass).
+//! `late-config` — 2.7.0 answers /api/info before config is applied).
+//! No network beyond loopback. Requires `python3` on PATH (unix only;
+//! these tests drive the supervisor through the `test_exe` bypass,
+//! plus production-gate/bundled-discovery checks for this platform).
 
 #![cfg(unix)]
 
@@ -153,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/info":
             if MODE == "slow":
                 time.sleep(3)
-            return self.reply({"version": "2.6.6", "pid": os.getpid()})
+            return self.reply({"version": "2.7.0", "pid": os.getpid()})
         config = load_config()
         if path == "/api/config":
             info = json.loads(json.dumps(config))
@@ -222,7 +222,7 @@ async fn status_shape_when_not_installed() {
     let status = manager.status();
     assert_eq!(status["state"], "not_installed");
     assert_eq!(status["installed"], false);
-    assert_eq!(status["version"], "2.6.6");
+    assert_eq!(status["version"], "2.7.0");
     assert_eq!(status["message"], "");
     assert_eq!(status["problems"], json!([]));
     assert_eq!(status["restarts"], 0);
@@ -242,7 +242,7 @@ async fn start_and_install_are_desktop_only_without_test_exe() {
     let err = manager.install().await.unwrap_err();
     assert_eq!(err.status, 404);
     assert_eq!(err.code, "agent_desktop_only");
-    assert_eq!(err.message, "The agent runs in the Windows desktop app.");
+    assert_eq!(err.message, "The agent runs in the desktop app.");
     let err = manager.start().await.unwrap_err();
     assert_eq!(err.status, 404);
     assert_eq!(err.code, "agent_desktop_only");
@@ -261,32 +261,22 @@ async fn start_and_install_are_desktop_only_without_test_exe() {
 
 // --- Bundled / user-installed discovery ------------------------------------
 
-// sha256("MZ-fake-opencode") and sha256("MZ-other").
+// sha256("MZ-other").
 const FAKE_EXE: &[u8] = b"MZ-fake-opencode";
-const FAKE_EXE_SHA256: &str = "5ed49707088acf054533b4c249557688c247096ab75683df9d4ec148cc20eb98";
 const OTHER_SHA256: &str = "b247e2c9b2be81f9663412608d4f81ef7f1b5611725f3c336bf24588b12fc732";
 
-fn pinned_package() -> Option<(&'static str, &'static str)> {
-    match std::env::consts::ARCH {
-        "x86_64" => Some((
-            "@opencode/cli-windows-x64",
-            "sha512-PGGyLji6i8ZIsHosbWNr0fTdqwNJ29O/R+H1Y0UZmev0aev/oc/l3YmFxTjT1RU7GH+haIrzBgc03Ag6eBn3GA==",
-        )),
-        "aarch64" => Some((
-            "@opencode/cli-windows-arm64",
-            "sha512-RItKExmmTQ8uwgEXUL4n5DO1qq+PAzYnNp4zL+6m7lH6Fj6KGsjVxI+cQF19woEp144zw0tKISxKl9LoA2G7aQ==",
-        )),
-        _ => None,
-    }
+fn pinned_package() -> Option<opencode_rs::install::EnginePackage> {
+    opencode_rs::install::current_package()
 }
 
 fn write_engine_dir(dir: &Path, package: &str, integrity: &str, exe_sha256: &str) {
     std::fs::create_dir_all(dir).unwrap();
-    std::fs::write(dir.join("opencode.exe"), FAKE_EXE).unwrap();
+    let exe_name = opencode_rs::install::exe_name_for_os(std::env::consts::OS);
+    std::fs::write(dir.join(exe_name), FAKE_EXE).unwrap();
     std::fs::write(
         dir.join("manifest.json"),
         json!({
-            "version": "2.6.6",
+            "version": "2.7.0",
             "package": package,
             "integrity": integrity,
             "exeSha256": exe_sha256,
@@ -299,72 +289,138 @@ fn write_engine_dir(dir: &Path, package: &str, integrity: &str, exe_sha256: &str
 
 #[tokio::test]
 async fn bundled_engine_discovery_and_manifest_validation() {
-    let Some((package, integrity)) = pinned_package() else {
+    let Some(pkg) = pinned_package() else {
         return;
     };
+    let (package, integrity) = (pkg.name, pkg.integrity);
     let root = temp_root("bundled");
     let bundle = root.join("bundle");
+    // Manifest carries the pinned exe hash (as a real bundle does);
+    // the file itself is fake, so status counts it installed but
+    // the install hash check below must not treat it as verified.
     write_engine_dir(
-        &bundle.join("agent").join("2.6.6"),
+        &bundle.join("agent").join("2.7.0"),
         package,
         integrity,
-        FAKE_EXE_SHA256,
+        pkg.exe_sha256,
     );
     let (_r, manager) = production_manager("bundled-ok", vec![bundle.clone()]);
     // Point the manager at this test's state by construction above; the
     // bundled root is what matters here.
     assert_eq!(manager.status()["installed"], true);
     assert_eq!(manager.status()["state"], "installed");
-    // Verified bundled engine: install is a no-op, even off Windows.
-    let (code, status) = manager.install().await.unwrap();
-    assert_eq!(code, 202);
-    assert_eq!(status["state"], "installed");
+    // Bundled manifest matches every pin: status is installed.
+    // The fake file does not hash to the pinned exe SHA-256, so
+    // install must not no-op on it; with desktop=false it falls
+    // through to the desktop gate instead of downloading.
+    let err = manager.install().await.unwrap_err();
+    assert_eq!(err.code, "agent_desktop_only");
 
     // Wrong integrity pin: not a bundled engine at all.
     let bad = root.join("bad-bundle");
     write_engine_dir(
-        &bad.join("agent").join("2.6.6"),
+        &bad.join("agent").join("2.7.0"),
         package,
         "sha512-not-the-pin",
-        FAKE_EXE_SHA256,
+        pkg.exe_sha256,
     );
     let (_r, manager) = production_manager("bundled-bad-pin", vec![bad]);
     assert_eq!(manager.status()["installed"], false);
 
-    // Manifest shape valid but exe hash wrong: counts as installed in the
-    // status, but install must not treat it as verified (it falls through
-    // to the desktop gate here instead of no-oping).
+    // Manifest exe hash is not the pin: a substituted exe+manifest
+    // pair is not a bundled engine at all, even though the file
+    // hashes to the manifest's own claim.
     let changed = root.join("changed-bundle");
     write_engine_dir(
-        &changed.join("agent").join("2.6.6"),
+        &changed.join("agent").join("2.7.0"),
         package,
         integrity,
         OTHER_SHA256,
     );
     let (_r, manager) = production_manager("bundled-changed", vec![changed]);
-    assert_eq!(manager.status()["installed"], true);
+    assert_eq!(manager.status()["installed"], false);
     let err = manager.install().await.unwrap_err();
     assert_eq!(err.code, "agent_desktop_only");
 }
 
 #[tokio::test]
-async fn user_installed_engine_wins_over_bundled() {
-    let Some((package, integrity)) = pinned_package() else {
+async fn bundled_layouts_lib_polygate_and_resources_and_desktop_gate() {
+    let Some(pkg) = pinned_package() else {
         return;
     };
-    // User engine present and verified, bundled broken: still installed,
-    // install no-ops. (The user dir is <state>/agent/engine/2.6.6.)
+    // deb/AppImage layout: root is `usr/`, engine under
+    // `usr/lib/Polygate/agent/2.7.0`.
+    let root = temp_root("layouts");
+    let usr = root.join("usr");
+    write_engine_dir(
+        &usr.join("lib").join("Polygate").join("agent").join("2.7.0"),
+        pkg.name,
+        pkg.integrity,
+        pkg.exe_sha256,
+    );
+    let (_r, manager) = production_manager("layout-deb", vec![usr]);
+    assert_eq!(manager.status()["installed"], true);
+
+    // macOS bundle layout: root is `Contents/`, engine under
+    // `Contents/Resources/agent/2.7.0`.
+    let contents = root.join("Polygate.app").join("Contents");
+    write_engine_dir(
+        &contents.join("Resources").join("agent").join("2.7.0"),
+        pkg.name,
+        pkg.integrity,
+        pkg.exe_sha256,
+    );
+    let (_r, manager) = production_manager("layout-mac", vec![contents]);
+    assert_eq!(manager.status()["installed"], true);
+
+    // Desktop gate passes on this platform (Linux/macOS desktop):
+    // start gets past the gate and fails only on the fake file's
+    // hash, never with agent_desktop_only. No network involved.
+    let bundle = root.join("bundle");
+    write_engine_dir(
+        &bundle.join("agent").join("2.7.0"),
+        pkg.name,
+        pkg.integrity,
+        pkg.exe_sha256,
+    );
+    let state_dir = root.join("desktop-state");
+    std::fs::create_dir_all(&state_dir).unwrap();
+    let manager = EngineManager::new(EngineDeps {
+        state_dir,
+        desktop: true,
+        gateway_url: "http://127.0.0.1:4317".to_string(),
+        bundled_roots: vec![bundle],
+        agent_key: Arc::new(|| Ok("k".to_string())),
+        models: Arc::new(|| vec![model("model-a")]),
+        mcp_enabled: Arc::new(|| false),
+        protect: Vec::new(),
+        test_exe: None,
+    });
+    let err = manager.start().await.unwrap_err();
+    assert_eq!(err.code, "agent_engine_changed");
+}
+
+#[tokio::test]
+async fn user_installed_engine_wins_over_bundled() {
+    let Some(pkg) = pinned_package() else {
+        return;
+    };
+    let (package, integrity) = (pkg.name, pkg.integrity);
+    // User engine present with pinned manifest, bundled broken:
+    // still installed. (The user dir is <state>/agent/engine/2.7.0.
+    // The file is fake, so install cannot no-op on its hash and
+    // falls through to the desktop gate.)
     let root = temp_root("user-wins");
     let state_dir = root.join("state");
     write_engine_dir(
-        &state_dir.join("agent").join("engine").join("2.6.6"),
+        &state_dir.join("agent").join("engine").join("2.7.0"),
         package,
         integrity,
-        FAKE_EXE_SHA256,
+        pkg.exe_sha256,
     );
     let bad = root.join("bad-bundle");
     write_engine_dir(
-        &bad.join("agent").join("2.6.6"),
+        &bad.join("agent").join("2.7.0"),
         package,
         "sha512-nope",
         OTHER_SHA256,
@@ -381,8 +437,8 @@ async fn user_installed_engine_wins_over_bundled() {
         test_exe: None,
     });
     assert_eq!(manager.status()["installed"], true);
-    let (code, _status) = manager.install().await.unwrap();
-    assert_eq!(code, 202);
+    let err = manager.install().await.unwrap_err();
+    assert_eq!(err.code, "agent_desktop_only");
 }
 
 // --- Fake-engine lifecycle ---------------------------------------------------
@@ -524,13 +580,13 @@ async fn self_test_failure_stops_engine() {
 
 #[tokio::test]
 async fn self_test_retries_until_config_applies() {
-    // OpenCode 2.6.6: /api/info answers before custom agents/models/
+    // OpenCode 2.7.0: /api/info answers before custom agents/models/
     // permissions appear; the supervisor must not fail on the phantom
     // first self-test.
     let h = harness("late-config", "late-config");
     let status = h.manager.start().await.unwrap();
     assert_eq!(status["state"], "running", "{status}");
-    assert_eq!(status["version"], "2.6.6");
+    assert_eq!(status["version"], "2.7.0");
     h.manager.stop().await;
     let _ = std::fs::remove_dir_all(&h.root);
 }

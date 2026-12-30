@@ -8,14 +8,15 @@ use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-/// Pinned engine version. Upgraded to OpenCode 2.6.6 (npm `latest`,
-/// 2026-12-20) ahead of upstream Polygate's 2.3.0 pin (ADR-019 amendment);
+/// Pinned engine version. Upgraded to OpenCode 2.7.0 (npm `latest`,
+/// 2026-12-29) ahead of upstream Polygate's 2.3.0 pin (ADR-019 amendment);
 /// the bridge identity recipe's presented version is a separate concern.
-pub const ENGINE_VERSION: &str = "2.6.6";
+pub const ENGINE_VERSION: &str = "2.7.0";
 pub const BUILTIN_ENGINE_SKILLS: [&str; 3] = ["opencode", "report", "browser"];
 /// Assumed output limit for a model whose limits Polygate does not know.
 pub const UNKNOWN_OUTPUT: u64 = 32000;
 /// Longest data path before Git snapshot paths break on Windows.
+/// Only enforced on Windows; unix paths have no such limit.
 pub const MAX_DATA_PATH: usize = 110;
 
 fn rule(action: &str, resource: &str, effect: &str) -> PermissionRule {
@@ -39,6 +40,9 @@ pub fn engine_permissions() -> Vec<PermissionRule> {
         rule("skill", "*", "allow"),
         rule("edit", "*", "ask"),
         rule("shell", "*", "ask"),
+        // 2.7.0: Code Mode scripts call the engine API under this
+        // action, no longer covered by shell rules; ask explicitly.
+        rule("opencode_api", "*", "ask"),
         rule("external_directory", "*", "ask"),
         rule("webfetch", "*", "allow"),
         rule("websearch", "*", "allow"),
@@ -99,6 +103,7 @@ impl Mode {
             Mode::Plan => vec![
                 rule("edit", "*", "deny"),
                 rule("shell", "*", "deny"),
+                rule("opencode_api", "*", "deny"),
                 rule("subagent", "*", "deny"),
                 rule("polygate_shared_*", "*", "deny"),
             ],
@@ -311,18 +316,20 @@ pub struct EnginePaths {
 }
 
 impl EnginePaths {
-    /// `data` is shortened when it would exceed [`MAX_DATA_PATH`]:
-    /// `%LOCALAPPDATA%\PolygateAgent`, then `<drive root>\PolygateAgent`.
-    /// The caller supplies the fallbacks so this stays pure/testable.
+    /// On Windows, `data` is shortened when it would exceed
+    /// [`MAX_DATA_PATH`]: `%LOCALAPPDATA%\PolygateAgent`, then
+    /// `<drive root>\PolygateAgent`. The caller supplies the
+    /// fallbacks so this stays pure/testable. On Linux/macOS the
+    /// data folder always stays under the agent root.
     pub fn new(root: &Path, local_app_data: Option<&Path>, home_dir: &Path) -> Self {
         let home = root.join("home");
         let config = home.join("config");
         let bin = root.join("engine").join(ENGINE_VERSION);
         let mut data = root.join("data");
-        if data.to_string_lossy().len() > MAX_DATA_PATH {
+        if cfg!(windows) && data.to_string_lossy().len() > MAX_DATA_PATH {
             data = local_app_data.unwrap_or(home_dir).join("PolygateAgent");
         }
-        if data.to_string_lossy().len() > MAX_DATA_PATH {
+        if cfg!(windows) && data.to_string_lossy().len() > MAX_DATA_PATH {
             let drive_root = root
                 .ancestors()
                 .last()
@@ -331,7 +338,7 @@ impl EnginePaths {
             data = drive_root.join("PolygateAgent");
         }
         EnginePaths {
-            exe: bin.join("opencode.exe"),
+            exe: bin.join(crate::install::exe_name_for_os(std::env::consts::OS)),
             manifest: bin.join("manifest.json"),
             config_dir: config.join("opencode"),
             cache: home.join("cache"),
@@ -420,6 +427,30 @@ pub fn choose_shell(which: impl Fn(&str) -> Option<String>, system_root: &str) -
             system_root.trim_end_matches('\\')
         )
     })
+}
+
+/// The agent's shell on Linux/macOS: the user's `$SHELL` when it is
+/// an absolute path to an existing file, else the first of
+/// bash/zsh/sh on PATH, else `/bin/sh`. `which`/`exists` are
+/// injected so this stays pure/testable. (Omitting `shell` would
+/// leave the choice to OpenCode's own detection; pinning it keeps
+/// the scrub plugin and permission rules on a known shell.)
+pub fn choose_unix_shell(
+    shell_env: Option<&str>,
+    which: impl Fn(&str) -> Option<String>,
+    exists: impl Fn(&str) -> bool,
+) -> String {
+    if let Some(shell) = shell_env.map(str::trim).filter(|s| !s.is_empty()) {
+        if shell.starts_with('/') && exists(shell) {
+            return shell.to_string();
+        }
+    }
+    for name in ["bash", "zsh", "sh"] {
+        if let Some(found) = which(name) {
+            return found;
+        }
+    }
+    "/bin/sh".to_string()
 }
 
 /// OpenCode Free gate: the bridge-presented version must equal the pinned

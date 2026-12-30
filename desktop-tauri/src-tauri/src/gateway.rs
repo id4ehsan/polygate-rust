@@ -147,7 +147,9 @@ pub fn build(
             std::env::var(k).ok()
         }
     });
-    // Forced child-env values from main.cjs.
+    // Forced child-env values from main.cjs. Desktop on every OS
+    // (Windows/Linux/macOS): this flag is what enables the Agent
+    // engine, bundled per platform under agent/2.7.0/.
     config.desktop = true;
     config.host = "127.0.0.1".into();
     config.port = port;

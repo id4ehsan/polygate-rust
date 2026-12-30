@@ -1215,6 +1215,21 @@ pub fn web_host_of(settings: &Value) -> String {
         host
     }
 }
+/// Auth (cli/code, cli/status, cli/logout, browser login) lives on
+/// freebuff.com since Codebuff shut down (2026-12-01) and was
+/// replaced by Freebuff: issuing the code on www.codebuff.com
+/// returns a legacy Codebuff login page whose approval never binds
+/// to the Freebuff account, so polling stays 401 until expiry.
+/// The model/session API still only answers on www.codebuff.com
+/// (freebuff.com 404s those paths), so `codebuff_base_of` stays.
+pub fn auth_base_of(settings: &Value) -> String {
+    match web_host_of(settings).as_str() {
+        "https://codebuff.com" | "https://www.codebuff.com" | "https://www.freebuff.com" => {
+            FREEBUFF_BASE.to_string()
+        }
+        other => other.to_string(),
+    }
+}
 pub fn codebuff_base_of(settings: &Value) -> String {
     let raw = trim_slash(&s(&freebuff_state(settings), "baseUrl"));
     let raw = if raw.is_empty() {
@@ -9777,6 +9792,69 @@ fn base64url_encode(bytes: &[u8]) -> String {
 
 // --- auth login helpers (freebuff-auth.ts) --------------------------------------
 
+/// Login poll deadline from the cli/code `expiresAt` value. Live
+/// shape is numeric epoch **ms** (+1h, with `expiresInMs: 3600000`),
+/// but accept epoch seconds, float/string numerics and ISO strings
+/// too: reading seconds as ms (or vice versa) expires the sign-in
+/// on the first poll. A parsed deadline already in the past (clock
+/// skew / shape change) must not instant-expire either — fall back
+/// to the original 10-minute lifetime; the server stays
+/// authoritative through the status poll. Capped at 2h.
+pub fn login_deadline_ms(expires_at: &Value, now_ms: i64) -> i64 {
+    let parsed = match expires_at {
+        Value::Number(n) => n.as_f64(),
+        Value::String(text) => text
+            .trim()
+            .parse::<f64>()
+            .ok()
+            .or_else(|| parse_iso_ms(text).map(|ms| ms as f64)),
+        _ => None,
+    };
+    let Some(raw) = parsed.filter(|v| v.is_finite() && *v > 0.0) else {
+        return now_ms + 10 * 60_000;
+    };
+    // Epoch seconds are ~1.8e9, epoch ms ~1.8e12.
+    let ms = if raw < 100_000_000_000.0 {
+        (raw * 1000.0) as i64
+    } else {
+        raw as i64
+    };
+    if ms <= now_ms + 60_000 {
+        return now_ms + 10 * 60_000;
+    }
+    ms.min(now_ms + 2 * 60 * 60_000)
+}
+/// Loopback confirm redirect (original `cliLoginConfirmRedirect`
+/// over `hostedWithPort`): pathname `/onboard`, hash cleared, the
+/// hosted query (auth_code, cli_flow) preserved, plus
+/// `loopback_port` and the `cli_bind` proof. Dropping
+/// `loopback_port` here left browser approval unbound to the
+/// fingerprint, so the status poll stayed 401 until expiry.
+pub fn cli_login_confirm_redirect(
+    hosted_login_url: &str,
+    fingerprint_hash: &str,
+    challenge: &str,
+    port: u16,
+) -> String {
+    let proof = cli_bind_proof(fingerprint_hash, challenge);
+    let (base, query) = match hosted_login_url.split_once('?') {
+        Some((base, query)) => (base, query.split('#').next().unwrap_or("")),
+        None => (hosted_login_url, ""),
+    };
+    let origin = base.split('/').take(3).collect::<Vec<_>>().join("/");
+    let mut params: Vec<String> = query
+        .split('&')
+        .filter(|p| {
+            !p.is_empty()
+                && !p.starts_with("loopback_port=")
+                && !p.starts_with("cli_bind=")
+        })
+        .map(str::to_string)
+        .collect();
+    params.push(format!("loopback_port={port}"));
+    params.push(format!("cli_bind={proof}"));
+    format!("{origin}/onboard?{}", params.join("&"))
+}
 pub fn cli_bind_proof(fingerprint_hash: &str, challenge: &str) -> String {
     use hmac::{Hmac, Mac};
     let mut mac = Hmac::<Sha256>::new_from_slice(fingerprint_hash.as_bytes())
@@ -9903,11 +9981,14 @@ pub async fn start_loopback_login() -> FbResult<LoopbackLogin> {
                                 .lock()
                                 .unwrap_or_else(|e| e.into_inner())
                                 .clone();
-                            let proof = cli_bind_proof(&hash, &challenge);
                             let hosted =
                                 hosted_url.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                            let origin = hosted.split('/').take(3).collect::<Vec<_>>().join("/");
-                            respond(302, Some(format!("{origin}/onboard?cli_bind={proof}")))
+                            respond(
+                                302,
+                                Some(cli_login_confirm_redirect(
+                                    &hosted, &hash, &challenge, port,
+                                )),
+                            )
                         }
                     } else {
                         respond(410, None)
@@ -9927,7 +10008,7 @@ pub async fn start_loopback_login() -> FbResult<LoopbackLogin> {
 }
 pub async fn cli_login_code(client: &RouteClient, settings: &Value) -> FbResult<Value> {
     let fingerprint_id = new_uuid();
-    let base = codebuff_base_of(settings);
+    let base = auth_base_of(settings);
     let (status, data, _) = http_json(
         client,
         "POST",
@@ -9959,7 +10040,7 @@ pub async fn cli_login_code(client: &RouteClient, settings: &Value) -> FbResult<
     Ok(json!({
         "fingerprintId": fingerprint_id,
         "loginUrl": login_url,
-        "hostedLoginUrl": format!("{login_url}{separator}cli_flow=1"),
+        "hostedLoginUrl": format!("{login_url}{separator}cli_flow={}", new_uuid()),
         "fingerprintHash": fingerprint_hash,
         "expiresAt": data.get("expiresAt").cloned().unwrap_or(Value::Null),
     }))
@@ -9972,7 +10053,7 @@ pub async fn cli_login_poll_once(
     fingerprint_hash: &str,
     expires_at: &Value,
 ) -> FbResult<Option<Value>> {
-    let base = codebuff_base_of(settings);
+    let base = auth_base_of(settings);
     let url = format!(
         "{base}/api/auth/cli/status?fingerprintId={}&fingerprintHash={}&expiresAt={}",
         percent_encode(fingerprint_id),
@@ -9999,7 +10080,7 @@ pub async fn cli_logout(client: &RouteClient, settings: &Value, account: &Value)
             "Logout applies only to Bearer PAT accounts",
         ));
     }
-    let base = codebuff_base_of(settings);
+    let base = auth_base_of(settings);
     let mut body = json!({});
     for key in ["userId", "fingerprintId", "fingerprintHash"] {
         let value = s(account, key);

@@ -540,7 +540,7 @@ means revert/adjust the literal, not debug the provider port.
   bun/node-bun-ciphers relay reads used-up when exhausted;
   untrusted/missing/no-retry reads refused with the detail,
   not a bare generic error, not HTTP 400, no hang).
-- Agent: start the agent (bundled OpenCode 2.6.6), then quit
+- Agent: start the agent (bundled OpenCode 2.7.0), then quit
   the desktop via tray / window close / quit menu — no
   opencode.exe left running in Task Manager afterwards;
   relaunch works (pid-file orphan cleanup, Job Object).
@@ -552,7 +552,7 @@ means revert/adjust the literal, not debug the provider port.
   ADR-022, do not debug the provider port first.
 
 ## 2026-12-21b additions
-- Agent engine shows OpenCode 2.6.6 installed (bundled, no download); start engine, session/tool/approval/cancel/undo; tray Exit leaves no opencode.exe.
+- Agent engine shows OpenCode 2.7.0 installed (bundled, no download); start engine, session/tool/approval/cancel/undo; tray Exit leaves no opencode.exe.
 - Desktop tray menu: Gateway · health status, Open Polygate, Pause/Resume gateway (health flips Paused/Ready), Compact/Full view, Exit; tooltip shows health + port.
 - Doctor: Surfshark WireGuard (native) check passes with no executable; Surfshark connect live tunnel.
 - WARP/Aether v2.5.4 (patterniha fork) with Bob's exact flags (MASQUE HTTP/3, SNI www.grok.com): connect, trace warp=on, rotate, identity persists across restart.

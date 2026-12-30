@@ -604,12 +604,54 @@ pub struct HarnessEnv {
 }
 impl Default for HarnessEnv {
     fn default() -> Self {
+        let cwd = std::env::current_dir().unwrap_or_default();
+        // server.js `buildHarnessEnvBlock`: `process.platform` uses
+        // Node's names (`win32`/`darwin`), not Rust's OS names
+        // (`windows`/`macos`), and git-repo is probed, not assumed.
+        // The env block is a gate anchor (missing/wrong shape draws
+        // the same 429 FreeUsageLimitError as a spent allowance), so
+        // its values must match what the original emits.
+        let platform = match std::env::consts::OS {
+            "windows" => "win32",
+            "macos" => "darwin",
+            other => other,
+        };
+        let is_git_repo = {
+            let mut cmd = std::process::Command::new("git");
+            cmd.args(["rev-parse", "--is-inside-work-tree"])
+                .current_dir(&cwd)
+                .stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null());
+            #[cfg(windows)]
+            {
+                use std::os::windows::process::CommandExt as _;
+                const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+                cmd.creation_flags(CREATE_NO_WINDOW);
+            }
+            cmd.spawn()
+                .and_then(|mut child| {
+                    let deadline =
+                        std::time::Instant::now() + std::time::Duration::from_millis(2000);
+                    loop {
+                        match child.try_wait() {
+                            Ok(Some(status)) => break Ok(status.success()),
+                            Ok(None) if std::time::Instant::now() < deadline => {
+                                std::thread::sleep(std::time::Duration::from_millis(10));
+                            }
+                            _ => {
+                                let _ = child.kill();
+                                break Ok(false);
+                            }
+                        }
+                    }
+                })
+                .unwrap_or(false)
+        };
         HarnessEnv {
-            cwd: std::env::current_dir()
-                .map(|p| p.display().to_string())
-                .unwrap_or_default(),
-            platform: std::env::consts::OS.into(),
-            is_git_repo: false,
+            cwd: cwd.display().to_string(),
+            platform: platform.into(),
+            is_git_repo,
             date_override: None,
         }
     }

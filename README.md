@@ -10,7 +10,7 @@ coding agent, and MCP — with the Electron shell replaced by
 > [github.com/B3hnamR/Polygate](https://github.com/B3hnamR/Polygate);
 > report upstream issues there, and port-specific issues here.
 >
-> **Status (2026-12-22): work in progress, not a cutover replacement.**
+> **Status (2026-12-30): work in progress, not a cutover replacement.**
 > The port tracks upstream **0.8.0-beta.3** (`ea0ef58`). The wired backend
 > passes its recorded HTTP replay surface (136/136) and 279 backend tests,
 > but live Windows/provider/tunnel proof is still being collected, and
@@ -60,7 +60,7 @@ app's formats (`settings.vault` AES-256-GCM + `vault.key`,
 
 ### Agent, MCP, captcha
 
-- Embedded **OpenCode 2.6.6** agent (pinned sidecar), with bounded
+- Embedded **OpenCode 2.7.0** agent (pinned sidecar), with bounded
   shutdown and orphan cleanup so no engine process survives exit
 - **MCP**: 25 native Rust built-in tools (7 gateway, 8 filesystem
   traversal-confined to `POLYGATE_MCP_FILES_ROOT`, 10 browser tools via
@@ -113,6 +113,17 @@ copy; some internal docs still use that prefix).
 | `docs/` | Original analysis and port plan |
 
 ## Building
+
+Source-only delivery: no compiled binaries are published from this
+repository. Build on Windows with `build.ps1`, on Linux with
+`build.sh`, and on macOS with `build.command`; the scripts auto-add
+missing rustup targets, download/hash-verify pinned sidecars
+(including OpenCode 2.7.0), collect the shipped layout in `out/`, and
+`build.ps1` self-signs output executables by default (`-NoSign`
+opt-out; self-signed, SmartScreen still warns). On Windows run:
+`powershell -ExecutionPolicy Bypass -File .\build.ps1`. See
+`README-BUILD.md`. The Z.ai account generator is native Rust
+in-process; no Python/`main.py` is required.
 
 Prerequisites: a current Rust toolchain (rustup), [Bun](https://bun.sh/)
 for the frontend, the Tauri CLI (`cargo install tauri-cli --version ^2`),
@@ -168,7 +179,7 @@ the `sha256.txt` / README in each `resources/` folder:
 |---|---|---|
 | Aether v2.5.4 (+ `pt/psiphon-tunnel-core`, `pt/lyrebird`) | `resources/aether/<platform>/aether[.exe]`, `resources/aether/<platform>/pt/` | [patterniha/Aether](https://github.com/patterniha/Aether) releases |
 | Psiphon tunnel core (official) | `resources/psiphon/psiphon-tunnel-core-*` | [Psiphon-Labs/psiphon-tunnel-core-binaries](https://github.com/Psiphon-Labs/psiphon-tunnel-core-binaries) |
-| OpenCode 2.6.6 | `resources/opencode/2.6.6/opencode.exe` | OpenCode releases (see `resources/opencode/README.md`) |
+| OpenCode 2.7.0 | `resources/opencode/2.7.0/opencode.exe` | OpenCode releases (see `resources/opencode/README.md`) |
 
 Licences and third-party notices for all three ship in `resources/`.
 The captcha Chromium is downloaded at run time (pinned + hash-verified),
@@ -200,7 +211,7 @@ dashboard/Doctor rather than silently degrading.
   `relayRotations` setting.
 - ~2,778 recorded obligations (exports, env vars, error paths) are
   uncovered and awaiting item-by-item decisions
-  (`DECISIONS-QUEUE.md`); unmerged upstream PR #17 is not ported.
+  (`DECISIONS-QUEUE.md`); unmerged upstream PRs #18/#19 are not ported (PR #17 no longer exists upstream).
 
 ## Licence and attribution
 

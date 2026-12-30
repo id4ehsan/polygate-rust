@@ -4,8 +4,9 @@
 //! The network fetch itself is the caller's (backend core owns HTTP);
 //! everything that decides whether downloaded bytes may become the engine
 //! lives here: registry allow-list, SHA-512 integrity, tar picking (only
-//! the two wanted entries, whatever the archive claims), `MZ` magic,
-//! package name/version, and the install manifest.
+//! the two wanted entries, whatever the archive claims), native-program
+//! magic (MZ / ELF / Mach-O), package name/version, the pinned exe
+//! SHA-256, and the install manifest.
 
 use crate::config::ENGINE_VERSION;
 use base64::{engine::general_purpose::STANDARD, Engine as _};
@@ -21,29 +22,136 @@ pub const MAX_DOWNLOAD: usize = 300 * 1024 * 1024;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EnginePackage {
+    /// `std::env::consts::OS` value: "windows", "linux" or "macos".
+    pub os: &'static str,
+    /// npm cpu name: "x64" or "arm64".
     pub arch: &'static str,
     pub name: &'static str,
     /// npm-published SHA-512 integrity for the exact pinned package.
     pub integrity: &'static str,
+    /// Program file name inside the package (`package/bin/<exe_name>`)
+    /// and in the bundled/installed `agent/2.7.0/` folder.
+    pub exe_name: &'static str,
+    /// SHA-256 of the program inside the pinned tarball. Verified
+    /// against the registry tarballs 2026-12-30 (all six); a bundled
+    /// or downloaded engine whose manifest/program does not match
+    /// this pin is not accepted, so a substituted exe+manifest pair
+    /// cannot pass as the bundled engine.
+    pub exe_sha256: &'static str,
 }
 
-/// Windows-only today: x64 and arm64. No Linux/macOS package is pinned,
-/// and install refuses non-Windows (`agent_desktop_only`).
-pub const ENGINE_PACKAGES: [EnginePackage; 2] = [
+/// Pinned packages for every desktop platform OpenCode 2.7.0 ships
+/// (verified on registry.npmjs.org 2026-12-30): Windows, Linux and
+/// macOS, x64 and arm64 each. Bundled in release packages:
+/// windows-x64, linux-x64 and darwin-arm64 (see
+/// `resources/opencode/README.md`); the other three install by the
+/// same verified runtime download. The `-musl` Linux variants are
+/// deliberately not pinned: the glibc build is what the deb/AppImage/
+/// tarball targets run (Alpine/musl would need its own pin + bundle).
+pub const ENGINE_PACKAGES: [EnginePackage; 6] = [
     EnginePackage {
+        os: "windows",
         arch: "x64",
         name: "@opencode/cli-windows-x64",
-        integrity: "sha512-PGGyLji6i8ZIsHosbWNr0fTdqwNJ29O/R+H1Y0UZmev0aev/oc/l3YmFxTjT1RU7GH+haIrzBgc03Ag6eBn3GA==",
+        integrity: "sha512-FgPDdn2VLfbhiqDivk/nPnvr/a+Jq+nIZYs549b51lV1JJ9ts4iQROeeSQK3B0X7ak3/GU1kyvEU/bSn3ST1sA==",
+        exe_name: "opencode.exe",
+        exe_sha256: "c5b30f63511b44e04f3d1c4a5474ee03133e2549047032f932d9e7cb4f121522",
     },
     EnginePackage {
+        os: "windows",
         arch: "arm64",
         name: "@opencode/cli-windows-arm64",
-        integrity: "sha512-RItKExmmTQ8uwgEXUL4n5DO1qq+PAzYnNp4zL+6m7lH6Fj6KGsjVxI+cQF19woEp144zw0tKISxKl9LoA2G7aQ==",
+        integrity: "sha512-kO4QWuTeJ9TtpmDqRjwGepMu/Qz1hehFYJ1l8Q32VhwpooDFOUaQ6fIWC9r0jR47IhpD4Zl6y5zHH6frYGYxLQ==",
+        exe_name: "opencode.exe",
+        exe_sha256: "07ff87117e862b1fc8029a0856c1c4414b4eee0bee026e0716529ed42bd223a2",
+    },
+    EnginePackage {
+        os: "linux",
+        arch: "x64",
+        name: "@opencode/cli-linux-x64",
+        integrity: "sha512-BHQKQLSCXRDZwDoc1A1UpOoV/G1bvv8K0RZC9pOqJHyQ6P+O2qnbSdr7UyVRCDfpTS8MO8+KgfdbZYcgvjscZA==",
+        exe_name: "opencode",
+        exe_sha256: "bf3ddd8cf109662af4653847461b6e557dc3cf5b1595af72bfea8dbc837f9f6a",
+    },
+    EnginePackage {
+        os: "linux",
+        arch: "arm64",
+        name: "@opencode/cli-linux-arm64",
+        integrity: "sha512-eBvKcAnEAWRGr+ZSanx7tPklWrtmvP5qjhWLMGrUeLm3uh11WUHJyjyXf7m2CU2VS4WwH9zIRpyzyU46khqnJw==",
+        exe_name: "opencode",
+        exe_sha256: "e29b27b0ac43d013952c163ad1162c5fed9cf1f5155ecb4dfa66bc3d4321458e",
+    },
+    EnginePackage {
+        os: "macos",
+        arch: "arm64",
+        name: "@opencode/cli-darwin-arm64",
+        integrity: "sha512-KWjOvFcJLWEhCtnfD4IqbV2R7KuQiIw+4PY+MTz3itHddj9PuSQfuQpOLKbhCPf7N7IJnqr76wDFbjKC62B5kQ==",
+        exe_name: "opencode",
+        exe_sha256: "78c50eaf4820dfbd04fb4124aef1102abc80e794a6534ee14fec4a29e1f0c830",
+    },
+    EnginePackage {
+        os: "macos",
+        arch: "x64",
+        name: "@opencode/cli-darwin-x64",
+        integrity: "sha512-Ueypqt2MwhgSEs3rgK8WEsTOqIHbGL/d38UpWhXnvDfTKZPkS2hGvHWLSfChYca8HGRDGt4Gz+6NZkz3aMCK0g==",
+        exe_name: "opencode",
+        exe_sha256: "7e155f26d0e3878dd5e8c6936db25e50c433758b8ee04d090d310babfd75c5bb",
     },
 ];
 
-pub fn package_for_arch(arch: &str) -> Option<EnginePackage> {
-    ENGINE_PACKAGES.into_iter().find(|p| p.arch == arch)
+/// The pinned package for an OS/arch pair (`os` as in
+/// `std::env::consts::OS`, `arch` as npm names it: "x64"/"arm64").
+pub fn package_for(os: &str, arch: &str) -> Option<EnginePackage> {
+    ENGINE_PACKAGES
+        .into_iter()
+        .find(|p| p.os == os && p.arch == arch)
+}
+
+/// npm arch name for a Rust `std::env::consts::ARCH` value.
+pub fn npm_arch(rust_arch: &str) -> Option<&'static str> {
+    match rust_arch {
+        "x86_64" => Some("x64"),
+        "aarch64" => Some("arm64"),
+        _ => None,
+    }
+}
+
+/// The pinned package for the platform this build runs on, if any.
+pub fn current_package() -> Option<EnginePackage> {
+    package_for(std::env::consts::OS, npm_arch(std::env::consts::ARCH)?)
+}
+
+/// Program file name for an OS: `opencode.exe` on Windows, plain
+/// `opencode` everywhere else.
+pub fn exe_name_for_os(os: &str) -> &'static str {
+    if os == "windows" {
+        "opencode.exe"
+    } else {
+        "opencode"
+    }
+}
+
+/// Does `bytes` start with the native-program magic for `os`
+/// (MZ for Windows, ELF for Linux, Mach-O thin/fat for macOS)?
+pub fn has_native_magic(os: &str, bytes: &[u8]) -> bool {
+    match os {
+        "windows" => bytes.len() >= 2 && &bytes[..2] == b"MZ",
+        "linux" => bytes.len() >= 4 && &bytes[..4] == b"\x7fELF",
+        "macos" => {
+            bytes.len() >= 4
+                && matches!(
+                    &bytes[..4],
+                    // Mach-O 32/64, both byte orders, and fat binaries.
+                    b"\xfe\xed\xfa\xce"
+                        | b"\xce\xfa\xed\xfe"
+                        | b"\xfe\xed\xfa\xcf"
+                        | b"\xcf\xfa\xed\xfe"
+                        | b"\xca\xfe\xba\xbe"
+                        | b"\xbe\xba\xfe\xca"
+                )
+        }
+        _ => false,
+    }
 }
 
 pub fn tarball_url(name: &str, version: &str) -> String {
@@ -65,7 +173,7 @@ pub enum InstallError {
         name: String,
         version: String,
     },
-    NotWindowsProgram,
+    NotNativeProgram,
     Io(String),
 }
 
@@ -87,8 +195,8 @@ impl fmt::Display for InstallError {
                 f,
                 "The engine package is {name}@{version}, not the pinned {ENGINE_VERSION} package. Nothing was installed."
             ),
-            InstallError::NotWindowsProgram => f.write_str(
-                "The engine package does not hold a Windows program. Nothing was installed.",
+            InstallError::NotNativeProgram => f.write_str(
+                "The engine package does not hold a program for this platform. Nothing was installed.",
             ),
             InstallError::Io(m) => write!(f, "{m}"),
         }
@@ -129,7 +237,7 @@ pub fn sha512_integrity(data: &[u8]) -> String {
 }
 
 /// Verify downloaded tarball bytes against the pin and extract exactly
-/// `package/bin/opencode.exe` + `package/package.json`. Returns the exe
+/// `package/bin/<exe_name>` + `package/package.json`. Returns the exe
 /// bytes and the manifest to write beside it. Nothing is written to disk
 /// here; the caller stages, renames, and prunes (see [`prune_candidates`]).
 pub fn verify_tarball(
@@ -154,14 +262,15 @@ pub fn verify_tarball(
     decoder
         .read_to_end(&mut tar)
         .map_err(|e| InstallError::Archive(format!("The engine archive is damaged: {e}")))?;
+    let bin_entry = format!("package/bin/{}", pkg.exe_name);
     let picked = pick_tar_entries(
         &tar,
         &[
-            ("package/bin/opencode.exe", "opencode.exe"),
+            (bin_entry.as_str(), pkg.exe_name),
             ("package/package.json", "package.json"),
         ],
     )?;
-    let exe = picked.get("opencode.exe").cloned().ok_or_else(|| {
+    let exe = picked.get(pkg.exe_name).cloned().ok_or_else(|| {
         InstallError::Archive(
             "The engine package has no program in it. Nothing was installed.".to_string(),
         )
@@ -171,8 +280,14 @@ pub fn verify_tarball(
             "The engine package has no program in it. Nothing was installed.".to_string(),
         )
     })?;
-    if exe.len() < 2 || &exe[..2] != b"MZ" {
-        return Err(InstallError::NotWindowsProgram);
+    if !has_native_magic(pkg.os, &exe) {
+        return Err(InstallError::NotNativeProgram);
+    }
+    // The tarball SHA-512 already pins these bytes; the exe pin is
+    // checked too so a wrong pin table cannot silently bless a
+    // different program than the one recorded for the bundle.
+    if !pkg.exe_sha256.is_empty() && sha256_hex(&exe) != pkg.exe_sha256 {
+        return Err(InstallError::IntegrityMismatch);
     }
     let info: serde_json::Value = serde_json::from_slice(&meta)
         .map_err(|e| InstallError::Archive(format!("The engine archive is damaged: {e}")))?;
@@ -303,24 +418,18 @@ pub struct Manifest {
 }
 
 impl Manifest {
-    /// `validManifest`: pinned version, exe present (checked by caller via
-    /// `exe_exists`), well-formed SHA-256; optionally package/integrity
-    /// must match the pin for `arch` (bundled-engine check).
-    pub fn is_valid(&self, exe_exists: bool, arch: Option<&str>) -> bool {
-        if self.version != ENGINE_VERSION || !exe_exists {
-            return false;
-        }
-        if self.exe_sha256.len() != 64 || !self.exe_sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return false;
-        }
-        if let Some(arch) = arch {
-            match package_for_arch(arch) {
-                Some(pkg) => self.package == pkg.name && self.integrity == pkg.integrity,
-                None => false,
-            }
-        } else {
-            true
-        }
+    /// `validManifest`: pinned version, exe present (checked by caller
+    /// via `exe_exists`), and package/integrity/exe-SHA-256 all equal
+    /// to the pin for this platform. Applies to bundled and
+    /// user-installed engines alike: an engine installed for another
+    /// platform (e.g. state carried from Windows to Linux) is not
+    /// accepted, it is replaced by the bundled/downloaded one.
+    pub fn is_valid(&self, exe_exists: bool, pkg: &EnginePackage) -> bool {
+        self.version == ENGINE_VERSION
+            && exe_exists
+            && self.package == pkg.name
+            && self.integrity == pkg.integrity
+            && self.exe_sha256.eq_ignore_ascii_case(pkg.exe_sha256)
     }
 }
 
@@ -371,19 +480,39 @@ fn is_version_dir(name: &str) -> bool {
     })
 }
 
-/// Bundled-engine search roots, in order (`findBundledEngine`): beside the
-/// backend module, the working directory, then Electron resources.
+/// Bundled-engine candidate folders (each may hold the program +
+/// `manifest.json` directly), most explicit first: beside the exe
+/// (Windows install dir / portable zip / AppImage mount root), one
+/// level above it, the deb/AppImage resource layout
+/// (`<exe>/../lib/Polygate/agent/<ver>`), the macOS bundle layout
+/// (`Contents/MacOS/../Resources/agent/<ver>`), the Tauri resource
+/// dir, then the working directory. Duplicates are dropped.
 pub fn bundled_candidates(
-    module_dir: &Path,
+    exe_dir: &Path,
     cwd: &Path,
     resources_path: Option<&Path>,
 ) -> Vec<PathBuf> {
-    let mut out = vec![
-        module_dir.join("agent").join(ENGINE_VERSION),
-        cwd.join("agent").join(ENGINE_VERSION),
-    ];
-    if let Some(r) = resources_path {
-        out.push(r.join("agent").join(ENGINE_VERSION));
+    let mut out: Vec<PathBuf> = Vec::new();
+    let mut push = |dir: PathBuf| {
+        if !out.contains(&dir) {
+            out.push(dir);
+        }
+    };
+    push(exe_dir.join("agent").join(ENGINE_VERSION));
+    if let Some(parent) = exe_dir.parent() {
+        push(parent.join("agent").join(ENGINE_VERSION));
+        push(
+            parent
+                .join("lib")
+                .join("Polygate")
+                .join("agent")
+                .join(ENGINE_VERSION),
+        );
+        push(parent.join("Resources").join("agent").join(ENGINE_VERSION));
     }
+    if let Some(r) = resources_path {
+        push(r.join("agent").join(ENGINE_VERSION));
+    }
+    push(cwd.join("agent").join(ENGINE_VERSION));
     out
 }

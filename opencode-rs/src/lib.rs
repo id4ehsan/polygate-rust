@@ -1,6 +1,6 @@
 //! Polygate's OpenCode subset interface (ADR-016 sidecar step).
 //!
-//! This crate models exactly the slice of the pinned OpenCode 2.6.6 engine
+//! This crate models exactly the slice of the pinned OpenCode 2.7.0 engine
 //! that Polygate calls from `backend/agent.ts` and `backend/agent-engine.ts`:
 //! request/response shaping for the `/api/...` surface, SSE event parsing,
 //! the configuration/environment Polygate writes, download verification

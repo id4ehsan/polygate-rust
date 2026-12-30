@@ -171,8 +171,8 @@ fn envelope_and_error_mapping() {
     assert_eq!(interpret_response(&other, 204, "").unwrap(), None);
     // Bare payloads (info/config) pass through.
     assert_eq!(
-        interpret_response(&requests::info(None), 200, "{\"version\":\"2.6.6\"}").unwrap(),
-        Some(json!({"version": "2.6.6"}))
+        interpret_response(&requests::info(None), 200, "{\"version\":\"2.7.0\"}").unwrap(),
+        Some(json!({"version": "2.7.0"}))
     );
 }
 
@@ -316,7 +316,10 @@ fn env_paths_and_free_identity() {
     );
     assert_eq!(
         paths.exe,
-        PathBuf::from("/state/agent/engine/2.6.6/opencode.exe")
+        PathBuf::from(format!(
+            "/state/agent/engine/2.7.0/{}",
+            exe_name_for_os(std::env::consts::OS)
+        ))
     );
     assert_eq!(
         paths.config_dir,
@@ -338,10 +341,10 @@ fn env_paths_and_free_identity() {
     assert_eq!(env["OPENCODE_DISABLE_PROJECT_CONFIG"], "1");
     assert_eq!(env["OPENCODE_DISABLE_MODELS_FETCH"], "1");
 
-    assert_eq!(free_identity_problem("2.6.6", false), "");
+    assert_eq!(free_identity_problem("2.7.0", false), "");
     assert_eq!(free_identity_problem("", false), "");
     assert_eq!(free_identity_problem("2.2.6", true), "");
-    assert!(free_identity_problem("2.2.6", false).contains("pinned to 2.6.6"));
+    assert!(free_identity_problem("2.2.6", false).contains("pinned to 2.7.0"));
 
     assert_eq!(
         choose_shell(|_| Some("C:\\pwsh.exe".into()), "C:\\Windows"),
@@ -407,7 +410,7 @@ fn self_test_evaluation() {
         autoinvoke: None,
         extra: Default::default(),
     }];
-    let problems = self_test_problems("2.6.6", &docs, &skills, &[], &agents, &cfg, &paths, None);
+    let problems = self_test_problems("2.7.0", &docs, &skills, &[], &agents, &cfg, &paths, None);
     assert_eq!(problems, Vec::<String>::new());
 
     // Wrong version + foreign provider + loosened rules are all caught.
@@ -439,7 +442,7 @@ fn self_test_evaluation() {
 fn install_verification() {
     assert_eq!(
         tarball_url("@opencode/cli-windows-x64", ENGINE_VERSION),
-        "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.6.6.tgz"
+        "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.7.0.tgz"
     );
     assert!(assert_registry("https://registry.npmjs.org/x.tgz").is_ok());
     assert!(assert_registry("https://evil.example/x.tgz").is_err());
@@ -447,41 +450,142 @@ fn install_verification() {
     assert!(assert_registry("https://registry.npmjs.org:443/x.tgz").is_err());
     assert!(assert_registry("https://user@registry.npmjs.org/x.tgz").is_err());
 
-    // Build a tiny tarball in-memory: wanted entries plus a hostile extra.
-    let tar = make_tar(&[
-        ("package/bin/opencode.exe", b"MZ-fake-exe"),
+    // All six desktop platforms are pinned with exe name + hash.
+    assert_eq!(ENGINE_PACKAGES.len(), 6);
+    for (os, arch, name, exe_name) in [
         (
-            "package/package.json",
-            br#"{"name":"@opencode/cli-windows-x64","version":"2.6.6"}"#,
+            "windows",
+            "x64",
+            "@opencode/cli-windows-x64",
+            "opencode.exe",
         ),
-        ("../../evil.txt", b"nope"),
-    ]);
-    let gz = gzip(&tar);
-    let pkg = EnginePackage {
-        arch: "x64",
-        name: "@opencode/cli-windows-x64",
-        integrity: Box::leak(sha512_integrity(&gz).into_boxed_str()),
-    };
-    let (exe, manifest) = verify_tarball(&gz, &pkg, 123).unwrap();
-    assert_eq!(exe, b"MZ-fake-exe");
-    assert_eq!(manifest.version, "2.6.6");
-    assert_eq!(manifest.exe_sha256, sha256_hex(b"MZ-fake-exe"));
-    assert!(manifest.is_valid(true, None));
-    // Our fake integrity is not the real pin, so the bundled check fails.
-    assert!(!manifest.is_valid(true, Some("x64")));
-    // The real pin must not match our fake tarball.
-    let real = package_for_arch("x64").unwrap();
-    assert_eq!(
-        verify_tarball(&gz, &real, 0),
-        Err(InstallError::IntegrityMismatch)
+        (
+            "windows",
+            "arm64",
+            "@opencode/cli-windows-arm64",
+            "opencode.exe",
+        ),
+        ("linux", "x64", "@opencode/cli-linux-x64", "opencode"),
+        ("linux", "arm64", "@opencode/cli-linux-arm64", "opencode"),
+        ("macos", "arm64", "@opencode/cli-darwin-arm64", "opencode"),
+        ("macos", "x64", "@opencode/cli-darwin-x64", "opencode"),
+    ] {
+        let pkg = package_for(os, arch).unwrap();
+        assert_eq!(pkg.name, name);
+        assert_eq!(pkg.exe_name, exe_name);
+        assert!(pkg.integrity.starts_with("sha512-"));
+        assert_eq!(pkg.exe_sha256.len(), 64);
+        assert!(pkg.exe_sha256.bytes().all(|b| b.is_ascii_hexdigit()));
+    }
+    assert!(package_for("linux", "ia32").is_none());
+    assert!(package_for("freebsd", "x64").is_none());
+    assert_eq!(npm_arch("x86_64"), Some("x64"));
+    assert_eq!(npm_arch("aarch64"), Some("arm64"));
+    assert_eq!(npm_arch("riscv64"), None);
+    // Native magic per platform; a Windows program is not a Linux one.
+    assert!(has_native_magic("windows", b"MZ-fake"));
+    assert!(has_native_magic("linux", b"\x7fELF-fake"));
+    assert!(has_native_magic("macos", b"\xcf\xfa\xed\xfe-fake"));
+    assert!(has_native_magic("macos", b"\xca\xfe\xba\xbe-fake"));
+    assert!(!has_native_magic("linux", b"MZ-fake"));
+    assert!(!has_native_magic("windows", b"\x7fELF-fake"));
+    assert!(!has_native_magic("macos", b"MZ-fake"));
+
+    // Build tiny tarballs in-memory per platform: wanted entries
+    // plus a hostile extra. The fake exe hash is pinned in the
+    // package struct, as the real pins are.
+    for (os, arch, exe_bytes) in [
+        ("windows", "x64", &b"MZ-fake-exe"[..]),
+        ("linux", "x64", &b"\x7fELF-fake-exe"[..]),
+        ("macos", "arm64", &b"\xcf\xfa\xed\xfe-fake-exe"[..]),
+    ] {
+        let real = package_for(os, arch).unwrap();
+        let tar = make_tar(&[
+            (&format!("package/bin/{}", real.exe_name), exe_bytes),
+            (
+                "package/package.json",
+                format!("{{\"name\":\"{}\",\"version\":\"2.7.0\"}}", real.name).as_bytes(),
+            ),
+            ("../../evil.txt", b"nope"),
+        ]);
+        let gz = gzip(&tar);
+        let pkg = EnginePackage {
+            integrity: Box::leak(sha512_integrity(&gz).into_boxed_str()),
+            exe_sha256: Box::leak(sha256_hex(exe_bytes).into_boxed_str()),
+            ..real
+        };
+        let (exe, manifest) = verify_tarball(&gz, &pkg, 123).unwrap();
+        assert_eq!(exe, exe_bytes);
+        assert_eq!(manifest.version, "2.7.0");
+        assert_eq!(manifest.package, real.name);
+        assert_eq!(manifest.exe_sha256, sha256_hex(exe_bytes));
+        assert!(manifest.is_valid(true, &pkg));
+        assert!(!manifest.is_valid(false, &pkg));
+        // Against the real pin (different integrity/exe hash) the
+        // same manifest is not a valid bundled engine.
+        assert!(!manifest.is_valid(true, &real));
+        // The real pin must not match our fake tarball.
+        assert_eq!(
+            verify_tarball(&gz, &real, 0),
+            Err(InstallError::IntegrityMismatch)
+        );
+        // Wrong-platform magic is refused even with matching pins.
+        let bad_tar = make_tar(&[
+            (&format!("package/bin/{}", real.exe_name), b"NOPE-fake"),
+            (
+                "package/package.json",
+                format!("{{\"name\":\"{}\",\"version\":\"2.7.0\"}}", real.name).as_bytes(),
+            ),
+        ]);
+        let bad_gz = gzip(&bad_tar);
+        let bad_pkg = EnginePackage {
+            integrity: Box::leak(sha512_integrity(&bad_gz).into_boxed_str()),
+            exe_sha256: Box::leak(sha256_hex(b"NOPE-fake").into_boxed_str()),
+            ..real
+        };
+        assert_eq!(
+            verify_tarball(&bad_gz, &bad_pkg, 0),
+            Err(InstallError::NotNativeProgram)
+        );
+    }
+
+    // Bundled candidate layouts: beside exe, deb/AppImage
+    // lib/Polygate, macOS Resources, resource dir, cwd.
+    let candidates = bundled_candidates(
+        Path::new("/opt/Polygate.app/Contents/MacOS"),
+        Path::new("/work"),
+        Some(Path::new("/res")),
     );
-    assert!(package_for_arch("arm64").is_some());
-    assert!(package_for_arch("ia32").is_none());
+    assert!(candidates.contains(&PathBuf::from(
+        "/opt/Polygate.app/Contents/MacOS/agent/2.7.0"
+    )));
+    assert!(candidates.contains(&PathBuf::from(
+        "/opt/Polygate.app/Contents/Resources/agent/2.7.0"
+    )));
+    assert!(candidates.contains(&PathBuf::from("/res/agent/2.7.0")));
+    let deb = bundled_candidates(Path::new("/usr/bin"), Path::new("/work"), None);
+    assert!(deb.contains(&PathBuf::from("/usr/lib/Polygate/agent/2.7.0")));
+    assert!(deb.contains(&PathBuf::from("/usr/bin/agent/2.7.0")));
+
+    // Unix shell choice: $SHELL, then bash/zsh/sh, then /bin/sh.
+    assert_eq!(
+        choose_unix_shell(Some("/bin/zsh"), |_| None, |p| p == "/bin/zsh"),
+        "/bin/zsh"
+    );
+    assert_eq!(
+        choose_unix_shell(
+            Some("relative"),
+            |n| (n == "bash").then(|| "/usr/bin/bash".into()),
+            |_| true
+        ),
+        "/usr/bin/bash"
+    );
+    assert_eq!(choose_unix_shell(None, |_| None, |_| false), "/bin/sh");
 
     assert_eq!(
         prune_candidates(
             &[
-                "2.6.6".into(),
+                "2.7.0".into(),
                 "2.2.5".into(),
                 ".download-ab12".into(),
                 "notes".into()

@@ -402,6 +402,43 @@ fn freebuff_units() {
     .unwrap();
     assert!(fb::is_uuid(derived["bindingId"].as_str().unwrap()));
     assert_eq!(fb::cli_bind_proof("hash", "challenge").len(), 43);
+    // Login deadline: live cli/code shape is epoch ms +1h; seconds,
+    // string numerics and ISO must not instant-expire, and a past
+    // value falls back to the original 10-minute lifetime.
+    let now = 1_798_442_808_939i64;
+    assert_eq!(fb::login_deadline_ms(&json!(now + 3_600_000), now), now + 3_600_000);
+    assert_eq!(fb::login_deadline_ms(&json!((now + 3_600_000) / 1000), now), (now + 3_600_000) / 1000 * 1000);
+    assert_eq!(fb::login_deadline_ms(&json!((now + 3_600_000).to_string()), now), now + 3_600_000);
+    assert_eq!(fb::login_deadline_ms(&json!(now - 5_000), now), now + 600_000);
+    assert_eq!(fb::login_deadline_ms(&Value::Null, now), now + 600_000);
+    assert_eq!(fb::login_deadline_ms(&json!(now + 99 * 3_600_000), now), now + 7_200_000);
+    // Confirm redirect must carry loopback_port + cli_bind and keep
+    // auth_code/cli_flow (original hostedWithPort behaviour).
+    let challenge = "a".repeat(43);
+    let redirect = fb::cli_login_confirm_redirect(
+        "https://www.codebuff.com/login?auth_code=xyz&cli_flow=flow-1#frag",
+        "hash",
+        &challenge,
+        54321,
+    );
+    assert!(redirect.starts_with("https://www.codebuff.com/onboard?"), "{redirect}");
+    assert!(redirect.contains("auth_code=xyz"), "{redirect}");
+    assert!(redirect.contains("cli_flow=flow-1"), "{redirect}");
+    assert!(redirect.contains("loopback_port=54321"), "{redirect}");
+    assert!(redirect.contains(&format!("cli_bind={}", fb::cli_bind_proof("hash", &challenge))), "{redirect}");
+    assert!(!redirect.contains("frag"), "{redirect}");
+    // Auth moved to freebuff.com (Codebuff shut down, replaced by
+    // Freebuff); stored legacy webHost values migrate, API base stays.
+    assert_eq!(fb::auth_base_of(&json!({})), "https://freebuff.com");
+    assert_eq!(
+        fb::auth_base_of(&json!({"freebuff": {"webHost": "https://www.codebuff.com"}})),
+        "https://freebuff.com"
+    );
+    assert_eq!(
+        fb::auth_base_of(&json!({"freebuff": {"webHost": "https://www.freebuff.com/"}})),
+        "https://freebuff.com"
+    );
+    assert_eq!(fb::codebuff_base_of(&json!({})), "https://www.codebuff.com");
 }
 
 #[tokio::test]
@@ -625,7 +662,9 @@ async fn freebuff_mock_upstream_and_admin() {
 
     // Login code/poll primitives.
     let code = fb::cli_login_code(&client, &settings).await.unwrap();
-    assert!(fb::s(&code, "hostedLoginUrl").contains("cli_flow=1"));
+    let hosted = fb::s(&code, "hostedLoginUrl");
+    let cli_flow = hosted.rsplit("cli_flow=").next().unwrap_or("");
+    assert_eq!(cli_flow.len(), 36, "cli_flow is a UUID: {hosted}");
     let user = fb::cli_login_poll_once(
         &client,
         &settings,

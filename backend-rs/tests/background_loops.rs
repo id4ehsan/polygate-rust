@@ -1197,7 +1197,7 @@ fn touch_old(path: &Path) {
 async fn desktop_prunes_old_engines_and_unreferenced_backups() {
     let dir = temp_dir("prune");
     let agent = dir.join("agent");
-    for name in ["2.6.6", "2.3.0", ".download-abc", "keepme"] {
+    for name in ["2.7.0", "2.3.0", ".download-abc", "keepme"] {
         std::fs::create_dir_all(agent.join("engine").join(name)).unwrap();
     }
     let referenced = "a".repeat(64);
@@ -1233,7 +1233,7 @@ async fn desktop_prunes_old_engines_and_unreferenced_backups() {
     })
     .await;
     assert!(
-        agent.join("engine").join("2.6.6").exists(),
+        agent.join("engine").join("2.7.0").exists(),
         "current engine kept"
     );
     assert!(

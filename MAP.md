@@ -346,8 +346,8 @@ tests against real proxies.
 
 ## Update 2026-12-19c (supersedes agent/WARP/captcha gaps above)
 
-- **Agent:** ADR-019 pinned OpenCode 2.6.6 sidecar bundled
-  `agent/2.6.6/` (Windows zip/NSIS; Windows-desktop-only as
+- **Agent:** ADR-019 pinned OpenCode 2.7.0 sidecar bundled
+  `agent/2.7.0/` (Windows zip/NSIS; Windows-desktop-only as
   original). `agent_engine.rs` + `agent_local.rs` +
   `agent_service.rs` drive sessions/prompt/approvals/events;
   `agent_unsupported` gone for supported ops. Live execution

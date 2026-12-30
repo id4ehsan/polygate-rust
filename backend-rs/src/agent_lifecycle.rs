@@ -632,7 +632,7 @@ mod tests {
     fn record() -> EnginePidRecord {
         EnginePidRecord {
             pid: 4242,
-            exe: "/opt/polygate/agent/2.6.6/opencode.exe".into(),
+            exe: "/opt/polygate/agent/2.7.0/opencode.exe".into(),
             port: 51234,
             parent_pid: 1111,
             started_at_ms: 1_700_000_000_000,
@@ -653,7 +653,7 @@ mod tests {
 
     #[test]
     fn verified_orphan_is_killed() {
-        let obs = alive("/opt/polygate/agent/2.6.6/opencode.exe", Some("boot:12345"));
+        let obs = alive("/opt/polygate/agent/2.7.0/opencode.exe", Some("boot:12345"));
         assert_eq!(decide_orphan(&record(), 9999, &obs), OrphanDecision::Kill);
     }
 
@@ -682,7 +682,7 @@ mod tests {
 
     #[test]
     fn pid_reuse_same_exe_is_never_killed() {
-        let obs = alive("/opt/polygate/agent/2.6.6/opencode.exe", Some("boot:99999"));
+        let obs = alive("/opt/polygate/agent/2.7.0/opencode.exe", Some("boot:99999"));
         assert!(matches!(
             decide_orphan(&record(), 9999, &obs),
             OrphanDecision::RemoveStale(_)
@@ -691,14 +691,14 @@ mod tests {
 
     #[test]
     fn live_parent_or_own_process_keeps_engine() {
-        let mut obs = alive("/opt/polygate/agent/2.6.6/opencode.exe", Some("boot:12345"));
+        let mut obs = alive("/opt/polygate/agent/2.7.0/opencode.exe", Some("boot:12345"));
         obs.parent_alive = true;
         assert!(matches!(
             decide_orphan(&record(), 9999, &obs),
             OrphanDecision::Keep(_)
         ));
         // Record written by this very process (manager recreated).
-        let obs = alive("/opt/polygate/agent/2.6.6/opencode.exe", Some("boot:12345"));
+        let obs = alive("/opt/polygate/agent/2.7.0/opencode.exe", Some("boot:12345"));
         assert!(matches!(
             decide_orphan(&record(), 1111, &obs),
             OrphanDecision::Keep(_)
@@ -730,7 +730,7 @@ mod tests {
     fn missing_creation_needs_listening_port() {
         let mut rec = record();
         rec.creation = None;
-        let mut obs = alive("/opt/polygate/agent/2.6.6/opencode.exe", None);
+        let mut obs = alive("/opt/polygate/agent/2.7.0/opencode.exe", None);
         obs.port_listening = Some(true);
         assert_eq!(decide_orphan(&rec, 9999, &obs), OrphanDecision::Kill);
         obs.port_listening = Some(false);

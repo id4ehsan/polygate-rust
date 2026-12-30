@@ -1,5 +1,5 @@
 //! Sidecar-backed agent controller (ADR-019): drives the pinned
-//! OpenCode 2.6.6 engine through [`crate::agent_engine::EngineManager`]
+//! OpenCode 2.7.0 engine through [`crate::agent_engine::EngineManager`]
 //! and implements the `/admin/agent/*` operations of original
 //! `backend/agent.ts` over it. The engine password never leaves this
 //! module; the dashboard only sees Polygate-shaped payloads.

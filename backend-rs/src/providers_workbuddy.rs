@@ -56,7 +56,7 @@ fn i(v: &Value, field: &str) -> i64 {
 /// Site origins (workbuddy-accounts.ts `origins`/`authOrigin`).
 pub fn origin(site: &str) -> Option<&'static str> {
     match site {
-        "intl" => Some("https://www.codebuddy.ai"),
+        "intl" => Some("https://www.workbuddy.ai"), // CodeBuddy renamed WorkBuddy Code 2026-12-15; codebuddy.ai dead, workbuddy.ai auth/state verified live
         "cn" => Some("https://www.workbuddy.cn"),
         "workbuddy" => Some("https://www.workbuddy.ai"),
         _ => None,

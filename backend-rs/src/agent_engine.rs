@@ -1,10 +1,12 @@
 // OpenCode engine supervisor: the Rust port of `original/backend/agent-engine.ts`.
 //
 // Bob approved bundling the pinned OpenCode sidecar (like Psiphon): the
-// engine is the official OpenCode 2.6.6 CLI, either bundled beside the app
-// (`agent/2.6.6/{opencode.exe,manifest.json}`) or downloaded once from npm
-// and checksum-verified, run as its own process on 127.0.0.1 with a random
-// password and a configuration Polygate writes. Desktop only. The gateway
+// engine is the official OpenCode 2.7.0 CLI for this platform
+// (Windows/Linux/macOS, x64/arm64 — pins in `opencode-rs`), either
+// bundled with the app (`agent/2.7.0/{opencode[.exe],manifest.json}`)
+// or downloaded once from npm and checksum-verified, run as its own
+// process on 127.0.0.1 with a random password and a configuration
+// Polygate writes. Desktop only (any desktop OS). The gateway
 // never depends on it: a crash, an update or a missing engine only affects
 // agent sessions, never model requests from other clients.
 //
@@ -23,16 +25,17 @@ use base64::{
 };
 use opencode_rs::api::{AgentInfo, ConfigDoc, EngineModelInfo, SkillInfo};
 use opencode_rs::config::{
-    choose_shell, engine_env, self_test_problems, EngineConfigOptions, EngineModel, EnginePaths,
-    ENGINE_VERSION, MAX_DATA_PATH,
+    choose_shell, choose_unix_shell, engine_env, self_test_problems, EngineConfigOptions,
+    EngineModel, EnginePaths, ENGINE_VERSION, MAX_DATA_PATH,
 };
 use opencode_rs::engine::{
     config_changes, prepare_config, serve_args, snapshot_problem, CrashPolicy, EngineState,
     RestartDecision, HEALTH_TIMEOUT_MS,
 };
 use opencode_rs::install::{
-    assert_registry, package_for_arch, prune_candidates, tarball_url, verify_tarball,
-    EnginePackage, InstallError, Manifest, MAX_DOWNLOAD,
+    assert_registry, bundled_candidates as install_bundled_candidates, current_package,
+    prune_candidates, tarball_url, verify_tarball, EnginePackage, InstallError, Manifest,
+    MAX_DOWNLOAD,
 };
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
@@ -76,7 +79,7 @@ fn desktop_only() -> EngineError {
     EngineError::new(
         404,
         "agent_desktop_only",
-        "The agent runs in the Windows desktop app.",
+        "The agent runs in the desktop app.",
     )
 }
 fn cancelled_start() -> EngineError {
@@ -90,15 +93,18 @@ pub struct EngineDeps {
     /// Agent root is `POLYGATE_AGENT_DIR` when set, else `state_dir/agent`
     /// (resolved by the manager itself, as in the original).
     pub state_dir: PathBuf,
-    /// The Windows desktop app (the agent is desktop-only in production).
+    /// The desktop app on any OS (the agent is desktop-only in
+    /// production; the Tauri shell sets this on Windows/Linux/macOS).
     pub desktop: bool,
     /// Where the gateway listens, e.g. `http://127.0.0.1:4317`. The engine
     /// sends its model requests (and shared-MCP calls) there.
     pub gateway_url: String,
-    /// Directories that may contain `agent/2.6.6/{opencode.exe,manifest.json}`
-    /// (a `2.6.6/` child directly under a root is also accepted). The
+    /// Directories that may contain `agent/2.7.0/{opencode[.exe],manifest.json}`
+    /// (a `2.7.0/` child directly under a root is also accepted). The
     /// manager additionally checks `POLYGATE_OPENCODE_DIR`, beside the
-    /// current exe, one level above it, and the working directory.
+    /// current exe, one level above it, the deb/AppImage layout
+    /// (`../lib/Polygate`), the macOS bundle layout (`../Resources`),
+    /// and the working directory.
     pub bundled_roots: Vec<PathBuf>,
     /// The agent's own client key. `Err(message)` refuses the start with
     /// 409 `agent_key_disabled` (e.g. the key is turned off under Keys).
@@ -207,13 +213,26 @@ fn now_ms() -> u64 {
         .unwrap_or(0)
 }
 
-/// `process.arch` mapping for the pinned packages.
-fn arch() -> Option<&'static str> {
-    match std::env::consts::ARCH {
-        "x86_64" => Some("x64"),
-        "aarch64" => Some("arm64"),
-        _ => None,
-    }
+/// Human platform name for gate messages.
+fn platform_label() -> String {
+    let os = match std::env::consts::OS {
+        "windows" => "Windows",
+        "linux" => "Linux",
+        "macos" => "macOS",
+        other => other,
+    };
+    format!("{os} on {}", std::env::consts::ARCH)
+}
+
+fn unsupported_platform() -> EngineError {
+    EngineError::new(
+        501,
+        "agent_engine_unsupported",
+        format!(
+            "The agent engine is not available for {}.",
+            platform_label()
+        ),
+    )
 }
 
 /// Lexically absolutise + normalise (no filesystem access, so no `\\?\`
@@ -366,28 +385,22 @@ impl EngineManager {
         self.paths.skills.clone()
     }
 
-    /// Production gate: Windows desktop only. A test exe bypasses it.
+    /// Production gate: desktop app (Windows/Linux/macOS) on a
+    /// platform with a pinned engine package. A test exe bypasses it.
     fn production_gate(&self) -> Result<(), EngineError> {
         if self.test_exe.is_some() {
             return Ok(());
         }
-        if !cfg!(windows) || !self.desktop {
+        if !self.desktop {
             return Err(desktop_only());
         }
-        if arch().is_none() {
-            return Err(EngineError::new(
-                501,
-                "agent_engine_unsupported",
-                format!(
-                    "The agent engine is not available for Windows on {}.",
-                    std::env::consts::ARCH
-                ),
-            ));
+        if current_package().is_none() {
+            return Err(unsupported_platform());
         }
         Ok(())
     }
 
-    /// Candidate bundled-engine folders (each may hold `opencode.exe` +
+    /// Candidate bundled-engine folders (each may hold the program +
     /// `manifest.json` directly), most explicit first.
     fn bundled_candidates(&self) -> Vec<PathBuf> {
         let mut out: Vec<PathBuf> = Vec::new();
@@ -400,7 +413,7 @@ impl EngineManager {
         if let Ok(dir) = std::env::var("POLYGATE_OPENCODE_DIR") {
             if !dir.trim().is_empty() {
                 let dir = PathBuf::from(dir);
-                // The exe+manifest directly, a `2.6.6` child, or `agent/2.6.6`.
+                // The exe+manifest directly, a `2.7.0` child, or `agent/2.7.0`.
                 push(dir.clone());
                 push(dir.join(ENGINE_VERSION));
                 push(dir.join("agent").join(ENGINE_VERSION));
@@ -409,24 +422,40 @@ impl EngineManager {
         for root in &self.bundled_roots {
             push(root.join("agent").join(ENGINE_VERSION));
             push(root.join(ENGINE_VERSION));
+            // Roots that are the parent of the resource tree: deb/
+            // AppImage `usr/` -> `usr/lib/Polygate/agent/2.7.0`,
+            // macOS `Contents/` -> `Contents/Resources/agent/2.7.0`.
+            push(
+                root.join("lib")
+                    .join("Polygate")
+                    .join("agent")
+                    .join(ENGINE_VERSION),
+            );
+            push(root.join("Resources").join("agent").join(ENGINE_VERSION));
         }
+        // Exe-anchored layouts (beside exe, `../agent`, deb/AppImage
+        // `../lib/Polygate/agent`, macOS `../Resources/agent`) and
+        // the working directory, via the shared candidate builder.
         if let Ok(exe) = std::env::current_exe() {
             if let Some(dir) = exe.parent() {
-                push(dir.join("agent").join(ENGINE_VERSION));
-                push(dir.join("..").join("agent").join(ENGINE_VERSION));
+                let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+                for candidate in install_bundled_candidates(dir, &cwd, None) {
+                    push(candidate);
+                }
             }
-        }
-        if let Ok(cwd) = std::env::current_dir() {
+        } else if let Ok(cwd) = std::env::current_dir() {
             push(cwd.join("agent").join(ENGINE_VERSION));
         }
         out
     }
 
     /// `activeEngineSource`: a user-installed engine wins over the bundled
-    /// one; the bundled manifest must match the package+integrity pin.
+    /// one; either manifest must match this platform's package,
+    /// integrity and exe-SHA-256 pins.
     fn active_source(&self) -> Option<Source> {
+        let pkg = current_package()?;
         let user = read_manifest(&self.paths.manifest)
-            .filter(|m| m.is_valid(self.paths.exe.exists(), None));
+            .filter(|m| m.is_valid(self.paths.exe.exists(), &pkg));
         if let Some(manifest) = user {
             return Some(Source {
                 exe: self.paths.exe.clone(),
@@ -434,11 +463,10 @@ impl EngineManager {
                 bundled: false,
             });
         }
-        let arch = arch()?;
         for dir in self.bundled_candidates() {
-            let exe = dir.join("opencode.exe");
-            if let Some(manifest) = read_manifest(&dir.join("manifest.json"))
-                .filter(|m| m.is_valid(exe.exists(), Some(arch)))
+            let exe = dir.join(pkg.exe_name);
+            if let Some(manifest) =
+                read_manifest(&dir.join("manifest.json")).filter(|m| m.is_valid(exe.exists(), &pkg))
             {
                 return Some(Source {
                     exe,
@@ -537,16 +565,7 @@ impl EngineManager {
             }
         }
         self.production_gate()?;
-        let pkg = package_for_arch(arch().unwrap_or_default()).ok_or_else(|| {
-            EngineError::new(
-                501,
-                "agent_engine_unsupported",
-                format!(
-                    "The agent engine is not available for Windows on {}.",
-                    std::env::consts::ARCH
-                ),
-            )
-        })?;
+        let pkg = current_package().ok_or_else(unsupported_platform)?;
         {
             let mut inner = self.inner.lock().unwrap();
             if inner.installing {
@@ -693,7 +712,8 @@ impl EngineManager {
         if self.install_cancel.load(Ordering::SeqCst) {
             return Err(cancelled());
         }
-        // SHA-512 against the pin, tar picking, MZ + package checks.
+        // SHA-512 against the pin, tar picking, native-magic +
+        // package + exe-hash checks.
         let installed_at = now_ms();
         let (exe, manifest) =
             tokio::task::spawn_blocking(move || verify_tarball(&bytes, &pkg, installed_at))
@@ -701,7 +721,16 @@ impl EngineManager {
                 .map_err(|e| e.to_string())?
                 .map_err(|e| e.to_string())?;
         std::fs::create_dir_all(staging).map_err(|e| e.to_string())?;
-        std::fs::write(staging.join("opencode.exe"), &exe).map_err(|e| e.to_string())?;
+        let staged_exe = staging.join(pkg.exe_name);
+        std::fs::write(&staged_exe, &exe).map_err(|e| e.to_string())?;
+        #[cfg(unix)]
+        {
+            // The tar entry is 0755; the staged copy must be
+            // executable too or the first spawn fails EACCES.
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&staged_exe, std::fs::Permissions::from_mode(0o755))
+                .map_err(|e| e.to_string())?;
+        }
         let manifest_json = serde_json::to_string(&manifest).map_err(|e| e.to_string())?;
         write_atomic(&staging.join("manifest.json"), manifest_json.as_bytes())
             .map_err(|e| e.to_string())?;
@@ -793,9 +822,13 @@ impl EngineManager {
         }
         let models = (self.models)();
         let shell = if cfg!(windows) {
-            Some(choose_shell(which_on_path, &system_root()))
+            choose_shell(which_on_path, &system_root())
         } else {
-            None
+            choose_unix_shell(
+                std::env::var("SHELL").ok().as_deref(),
+                which_on_path,
+                |path| Path::new(path).is_file(),
+            )
         };
         let skills = p.skills.to_string_lossy().into_owned();
         let written = prepare_config(
@@ -804,7 +837,7 @@ impl EngineManager {
                 gateway_url: &self.gateway_url,
                 models: &models,
                 protect: &protect,
-                shell: shell.as_deref(),
+                shell: Some(&shell),
                 mcp: (self.mcp_enabled)(),
                 skills: Some(&skills),
             },
@@ -1076,7 +1109,7 @@ impl EngineManager {
             Some(exe) => exe.clone(),
             None => self.verified_exe().await?,
         };
-        if p.data.to_string_lossy().len() > MAX_DATA_PATH {
+        if cfg!(windows) && p.data.to_string_lossy().len() > MAX_DATA_PATH {
             return Err(EngineError::new(
                 409,
                 "agent_engine_path",
@@ -1284,7 +1317,7 @@ impl EngineManager {
             }
             tokio::time::sleep(Duration::from_millis(150)).await;
         }
-        // OpenCode 2.6.6 answers /api/info before the location's
+        // OpenCode 2.7.0 answers /api/info before the location's
         // configuration is applied (custom agents/models/permissions
         // appear seconds later), so a single immediate self-test races
         // the engine boot and reports phantom problems. Retry until the

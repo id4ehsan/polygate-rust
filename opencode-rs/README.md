@@ -2,7 +2,7 @@
 
 Status: **interface + lifecycle logic only. No agent execution core.**
 This crate does not run an agent, does not answer prompts, and must not be
-presented as an OpenCode replacement. The pinned OpenCode 2.6.6 sidecar
+presented as an OpenCode replacement. The pinned OpenCode 2.7.0 sidecar
 remains the only execution engine. Feasibility analysis:
 `rust/research/opencode.md`.
 
@@ -54,8 +54,11 @@ Traced from `original/backend/agent.ts` and `original/backend/agent-engine.ts`
 - PAX `size` headers that disagree with the tar header are rejected as
   damage (the TS `TarPicker` trusts them mid-stream); equivalent for
   well-formed npm tarballs, stricter otherwise.
-- Windows-only pinning is preserved: there is no Linux/macOS engine
-  package, matching `original/` (`agent_desktop_only`).
+- Pinning covers all six desktop platforms OpenCode 2.7.0 ships
+  (Windows/Linux/macOS x x64/arm64, SHA-512 + exe SHA-256 each;
+  2026-12-27, Bob queued mac/Linux bundling). Windows-x64,
+  linux-x64 and darwin-arm64 are bundled; the rest use the verified
+  runtime download. The Linux `-musl` variants are not pinned.
 - Not wired into the front door or desktop shell; nothing here is live.
 
 ## Tests

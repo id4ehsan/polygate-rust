@@ -685,12 +685,14 @@ fn valid_base(raw: &str) -> Result<String, UpstreamError> {
     let parsed =
         reqwest::Url::parse(raw).map_err(|_| gw(502, "Unexpected QwenWork model endpoint."))?;
     let host = parsed.host_str().unwrap_or("");
-    let host_ok = host == "api.qwenwork.ai"
-        || (host.starts_with("api")
+    // api.qwenwork.ai (no digit) is dead live (404 empty,
+    // 2026-12-28 audit); only api<digits> bases are accepted.
+    let host_ok = host.starts_with("api")
             && host.ends_with(".qwenwork.ai")
+            && !host[3..host.len() - ".qwenwork.ai".len()].is_empty()
             && host[3..host.len() - ".qwenwork.ai".len()]
                 .bytes()
-                .all(|b| b.is_ascii_digit()));
+                .all(|b| b.is_ascii_digit());
     // Test seam: an explicitly configured POLYGATE_QWEN_BASE origin
     // is also a valid session base (mock upstreams in tests).
     let seam_ok = std::env::var("POLYGATE_QWEN_BASE")
@@ -2587,6 +2589,13 @@ mod tests {
             }
         });
         assert!(q_session(&fx, &settings, "first").await.is_err());
+    }
+
+    #[test]
+    fn valid_base_rejects_dead_api_host() {
+        assert!(valid_base("https://api.qwenwork.ai").is_err());
+        assert!(valid_base("https://api1.qwenwork.ai").is_ok());
+        assert!(valid_base("https://gateway.qwenwork.ai").is_err());
     }
 
     #[test]

@@ -317,7 +317,7 @@ async fn admin_agent_desktop_gate_and_sidecar_status() {
     let app = router(state_with(true, json!({})));
     let (status, _, body) = call(app.clone(), "GET", "/admin/agent/engine", ADMIN, "").await;
     assert_eq!(status, 200, "{body}");
-    assert!(body.contains("\"version\":\"2.6.6\""), "{body}");
+    assert!(body.contains("\"version\":\"2.7.0\""), "{body}");
     let (status, _, body) = call(
         app.clone(),
         "POST",

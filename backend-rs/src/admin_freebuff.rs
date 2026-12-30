@@ -323,10 +323,7 @@ async fn start_login(state: &AppState, allow_loopback: bool) -> Result<Value, Ga
         let fingerprint_id = s(&code, "fingerprintId");
         let fingerprint_hash = s(&code, "fingerprintHash");
         let expires_at = code.get("expiresAt").cloned().unwrap_or(Value::Null);
-        let deadline = expires_at
-            .as_i64()
-            .or_else(|| expires_at.as_str().and_then(fb::parse_iso_ms))
-            .unwrap_or_else(|| now_ms() + 10 * 60_000);
+        let deadline = fb::login_deadline_ms(&expires_at, now_ms());
         loop {
             tokio::time::sleep(Duration::from_secs(3)).await;
             let still_current = LOGIN
@@ -341,6 +338,9 @@ async fn start_login(state: &AppState, allow_loopback: bool) -> Result<Value, Ga
             if now_ms() > deadline {
                 login_update(generation, |login| {
                     login.state = "expired".into();
+                    // Original sets this; without it the frontend banner
+                    // condition hides the prompt with no explanation.
+                    login.error = "Sign-in link expired before approval.".into();
                     login.loopback_active = false;
                     if let Some(loopback) = login.loopback.take() {
                         loopback.stop();

@@ -932,6 +932,14 @@ async fn zai_mail_settings_and_cloudflare_mock() {
     assert_eq!(status, 200, "{body}");
     let v: Value = serde_json::from_str(&body).unwrap();
     assert!(v["checks"].is_array(), "{body}");
+    // Frontend consumes name/title/status (original TS shape); the
+    // caveat is informational, never a blocking failure.
+    for check in v["checks"].as_array().unwrap() {
+        assert!(check["name"].is_string(), "{body}");
+        assert!(check["title"].is_string(), "{body}");
+        assert!(matches!(check["status"].as_str(), Some("ok" | "warn" | "fail")), "{body}");
+    }
+    assert!(v["caveat"].as_str().unwrap().starts_with("Not a failure"), "{body}");
 
     // Route: non-disposable existing rule needs confirmation first.
     let (status, body) = call(
@@ -981,15 +989,16 @@ async fn zai_mail_settings_and_cloudflare_mock() {
 #[tokio::test]
 async fn zai_generator_autogen_doctor_client_sync_proxies() {
     let mock = Mock::default();
+    mock.on(
+        "/inbox",
+        vec![json_resp(json!([{
+            "to": "any@example.com",
+            "body": "Verify: https://chat.z.ai/verify_email?t=fixture"
+        }]))],
+    );
     let base = start_mock(mock).await;
     let dir = temp_dir("generator");
-    let gen_dir = temp_dir("generator-scripts");
-    std::fs::write(
-        gen_dir.join("main.py"),
-        "print('hello worker', flush=True)\n",
-    )
-    .unwrap();
-    std::fs::write(gen_dir.join("requirements.txt"), "").unwrap();
+    // Native Rust generator: no main.py/Python fixture.
 
     let mut settings = base_settings(&base);
     settings["zai"]["mail"] = json!({
@@ -1000,7 +1009,7 @@ async fn zai_generator_autogen_doctor_client_sync_proxies() {
         "domains": [{ "domain": "example.com", "enabled": true, "routingStatus": "routed" }],
     });
     settings["zai"]["generator"] = json!({
-        "zcodeautoDir": gen_dir.to_string_lossy(),
+        "zcodeautoDir": "/legacy/ignored",
         "pythonExe": "python3",
         "options": { "browsers": 1, "captcha": "ai", "ipSources": ["direct"] },
         "aiJudge": { "url": "", "model": "GLM-5.3-Flash", "apiKey": "judge-fixture-key" },
@@ -1015,7 +1024,7 @@ async fn zai_generator_autogen_doctor_client_sync_proxies() {
     assert_eq!(v["mailReady"], true);
     assert_eq!(v["usableDomains"][0], "example.com");
 
-    // Manual worker spawns the fake generator and finishes.
+    // Manual worker is native Rust and finishes on verification mail.
     let (status, body) = call(
         app.clone(),
         "POST",
@@ -1038,7 +1047,7 @@ async fn zai_generator_autogen_doctor_client_sync_proxies() {
         )
         .await;
         assert_eq!(status, 200, "{body}");
-        if body.contains("hello worker") {
+        if body.contains("Verification received") {
             finished = true;
             break;
         }
@@ -1128,9 +1137,7 @@ async fn zai_generator_autogen_doctor_client_sync_proxies() {
         .expect("captcha check");
     assert_eq!(captcha_check["ok"], false);
     assert_eq!(captcha_check["optional"], true);
-    // Rust doctor: Rust components present; Playwright/package
-    // probes gone. (This fixture configures the external
-    // generator, so its optional Python check may appear.)
+    // Rust doctor: native generator, no Python check ever.
     let ids: Vec<&str> = v["checks"]
         .as_array()
         .unwrap()
@@ -1141,6 +1148,9 @@ async fn zai_generator_autogen_doctor_client_sync_proxies() {
     assert!(ids.contains(&"state-files"), "{ids:?}");
     assert!(!ids.contains(&"playwright-chromium"), "{ids:?}");
     assert!(!ids.contains(&"python-packages"), "{ids:?}");
+    assert!(!ids.contains(&"python"), "{ids:?}");
+    assert!(!ids.contains(&"generator-scripts"), "{ids:?}");
+    assert!(ids.contains(&"native-generator"), "{ids:?}");
     let (status, body) = call(app.clone(), "GET", "/admin/zai/doctor/repair", ADMIN, "").await;
     assert_eq!(status, 200, "{body}");
 

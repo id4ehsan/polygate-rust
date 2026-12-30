@@ -98,7 +98,7 @@ async fn pool_provider_save_delete_rules() {
         "/admin/providers",
         &json!({
             "id": "buddy2", "name": "Buddy 2", "kind": "workbuddy",
-            "enabled": true, "baseUrl": "https://www.codebuddy.ai",
+            "enabled": true, "baseUrl": "https://www.workbuddy.ai",
             "apiKey": "", "models": [],
         })
         .to_string(),
@@ -133,7 +133,7 @@ async fn pool_provider_save_delete_rules() {
         .find(|p| p["id"] == "workbuddy")
         .unwrap()
         .clone();
-    assert_eq!(saved["baseUrl"], "https://www.codebuddy.ai");
+    assert_eq!(saved["baseUrl"], "https://www.workbuddy.ai");
     assert_eq!(saved["apiKey"], "");
     assert_eq!(saved["models"], json!([]));
 

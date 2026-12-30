@@ -3,7 +3,7 @@ name = "opencode-rs"
 version = "0.1.0"
 edition = "2021"
 publish = false
-description = "Polygate's OpenCode 2.6.6 subset interface: client shaping, events, config, install verification and supervision. No agent execution core."
+description = "Polygate's OpenCode 2.7.0 subset interface: client shaping, events, config, install verification and supervision. No agent execution core."
 
 [dependencies]
 base64 = "0.22"

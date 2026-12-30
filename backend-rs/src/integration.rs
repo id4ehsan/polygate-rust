@@ -2,7 +2,7 @@
 //! - `mcp-rs`: the `/mcp` hub router plus `/admin/mcp/*` management
 //!   (original `mcpAdmin` in admin.ts) and the agent MCP catalog.
 //! - `agent-rs`: `/admin/agent/*` behind the admin gate, backed by
-//!   the sidecar agent service (ADR-019: pinned OpenCode 2.6.6
+//!   the sidecar agent service (ADR-019: pinned OpenCode 2.7.0
 //!   bundled/runtime-fetched, supervised by `agent_engine`, driven
 //!   by `agent_service`). The MCP catalog/selection routes are real.
 //! - `acme-rs`: `/admin/https/*` (status/apply/renew/disable), the

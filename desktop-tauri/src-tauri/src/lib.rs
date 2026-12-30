@@ -612,9 +612,11 @@ fn updates_cancel(state: tauri::State<'_, AppState>) -> updater::UpdateState {
 }
 
 /// Classify a window-open request the way Electron's
-/// `setWindowOpenHandler` did (`original/desktop/main.cjs`): only
-/// `https://` URLs go to the system browser, everything else is
-/// denied in-app. Returns the normalized URL plus its host (for
+/// `setWindowOpenHandler` did (`original/desktop/main.cjs`):
+/// `https://` URLs and the Freebuff CLI-login loopback launch URL
+/// (`http://127.0.0.1:<port>/auth/login/launch/<token>`) go to the
+/// system browser, everything else is denied in-app. Returns the
+/// normalized URL plus its host (for
 /// logging — never the query string) when the URL may be opened
 /// externally.
 ///
@@ -630,11 +632,30 @@ fn external_https_url(raw: &str) -> Option<(String, String)> {
         return None;
     }
     let url: tauri::Url = raw.parse().ok()?;
-    if url.scheme() != "https" {
-        return None;
-    }
     let host = url.host_str().filter(|h| !h.is_empty())?.to_string();
-    Some((url.to_string(), host))
+    if url.scheme() == "https" {
+        return Some((url.to_string(), host));
+    }
+    // Freebuff loopback launch (original regex
+    // `^http://127\.0\.0\.1:\d+/auth/login/launch/[A-Za-z0-9_-]+$`):
+    // without this the sign-in button silently did nothing on
+    // Windows/macOS where the loopback server is active.
+    let launch_token = url.path().strip_prefix("/auth/login/launch/");
+    if url.scheme() == "http"
+        && host == "127.0.0.1"
+        && url.port().is_some()
+        && url.query().is_none()
+        && url.fragment().is_none()
+        && launch_token.is_some_and(|token| {
+            !token.is_empty()
+                && token
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        })
+    {
+        return Some((url.to_string(), host));
+    }
+    None
 }
 
 /// Hand an already-validated https URL to the OS default browser,
@@ -1143,6 +1164,25 @@ mod tests {
         assert_eq!(host, "github.com");
         assert_eq!(url, "https://github.com/B3hnamR/Polygate?a=1&b=2");
         assert!(external_https_url("https://example.com:8443/x").is_some());
+    }
+
+    #[test]
+    fn freebuff_loopback_launch_opens_externally() {
+        let (url, host) =
+            external_https_url("http://127.0.0.1:54321/auth/login/launch/Abc-123_def")
+                .expect("freebuff loopback launch");
+        assert_eq!(host, "127.0.0.1");
+        assert_eq!(url, "http://127.0.0.1:54321/auth/login/launch/Abc-123_def");
+        for raw in [
+            "http://127.0.0.1:54321/auth/login/launch/",
+            "http://127.0.0.1:54321/auth/login/launch/a/b",
+            "http://127.0.0.1:54321/auth/login/launch/abc?x=1",
+            "http://127.0.0.1:54321/other",
+            "http://localhost:54321/auth/login/launch/abc",
+            "http://127.0.0.1/auth/login/launch/abc",
+        ] {
+            assert!(external_https_url(raw).is_none(), "must deny: {raw:?}");
+        }
     }
 
     #[test]

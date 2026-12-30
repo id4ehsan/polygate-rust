@@ -209,20 +209,36 @@ export function FreebuffAccounts({
   const [error, setError] = useState('');
   const { confirm, dialog } = useConfirm();
 
+  // A stale parent poll (sent before login/start completed) must not
+  // clear a pending sign-in prompt: keep the local pending snapshot
+  // until the backend reports done/expired/error or the user cancels.
+  const applyLogin = useCallback((next?: FreebuffLoginSnapshot | null) => {
+    if (!next) return;
+    setLogin(prev => {
+      if (isLoginPending(prev) && (next.state === 'idle' || next.state === 'cancelled')) {
+        return prev;
+      }
+      if (isLoginPending(prev) && isLoginPending(next) && !next.launchUrl && prev?.launchUrl) {
+        return { ...next, launchUrl: prev.launchUrl, hostedLoginUrl: prev.hostedLoginUrl };
+      }
+      return next;
+    });
+  }, []);
+
   useEffect(() => {
-    if (data?.login) setLogin(data.login);
-  }, [data?.login?.state, data?.login?.launchUrl, data?.login?.accountId]);
+    applyLogin(data?.login);
+  }, [data?.login?.state, data?.login?.launchUrl, data?.login?.accountId, applyLogin]);
 
   const reload = useCallback(async () => {
     try {
       const next = (await api('/admin/freebuff')) as FreebuffDataResponse;
       onData(next);
-      if (next.login) setLogin(next.login);
+      applyLogin(next.login);
       setError('');
     } catch (e: any) {
       setError(e.message || String(e));
     }
-  }, [onData]);
+  }, [onData, applyLogin]);
 
   useEffect(() => {
     if (!data) void reload();
@@ -238,7 +254,7 @@ export function FreebuffAccounts({
         .then((res: any) => {
           if (!alive || !res?.login) return;
           const next = res.login as FreebuffLoginSnapshot;
-          setLogin(next);
+          applyLogin(next);
           if (next.state === 'done') {
             void reload().then(() => onImported());
             notice(`Signed in with Freebuff${next.email ? ` (${next.email})` : ''}`);
@@ -251,7 +267,7 @@ export function FreebuffAccounts({
       alive = false;
       clearInterval(timer);
     };
-  }, [loginActive, reload, onImported, notice]);
+  }, [loginActive, reload, onImported, notice, applyLogin]);
 
   async function run<T = any>(tag: string, fn: () => Promise<T>) {
     setBusy(tag);
@@ -495,7 +511,7 @@ export function FreebuffAccounts({
       {login &&
         login.state !== 'idle' &&
         login.state !== 'cancelled' &&
-        (loginActive || login.error || login.state === 'done') && (
+        (loginActive || login.error || login.state === 'done' || login.state === 'expired') && (
           <div
             className={`dialog-note ${login.error || login.state === 'expired' ? 'error' : login.state === 'done' ? 'good' : 'info'}`}
             style={{ marginBottom: 14, flexWrap: 'wrap' }}
@@ -512,7 +528,7 @@ export function FreebuffAccounts({
                 <p style={{ margin: '0 0 8px' }}>
                   <strong>Complete Freebuff sign-in in your browser:</strong> approve access and PolyGate will import the PAT automatically.{' '}
                   {login.loopbackActive && <Badge state="available">Loopback auto-confirm active</Badge>}
-                  {login.expiresAt && <span className="muted"> · Expires {when(Date.parse(login.expiresAt))}</span>}
+                  {login.expiresAt && <span className="muted"> · Expires {when(typeof login.expiresAt === 'number' ? login.expiresAt : Date.parse(login.expiresAt))}</span>}
                 </p>
                 <div className="fb-chip-row">
                   <a
@@ -545,7 +561,9 @@ export function FreebuffAccounts({
                 {login.error ||
                   (login.state === 'done'
                     ? `Signed in and imported ${login.email || 'Freebuff account'}.`
-                    : 'Preparing Freebuff OAuth session…')}
+                    : login.state === 'expired'
+                      ? 'Sign-in link expired before approval. Start again.'
+                      : 'Preparing Freebuff OAuth session…')}
               </p>
             )}
           </div>

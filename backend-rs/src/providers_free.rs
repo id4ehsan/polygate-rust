@@ -85,9 +85,25 @@ impl FreeConfig {
         let mut bridge = BridgeConfig::from_process_env("2.2.1");
         // providers.ts forces AUTO_UPDATE=0 for the embedded bridge.
         bridge.auto_update = false;
+        // providers.ts also pins the identity cache inside the app
+        // state dir (`OPENCODE_CACHE_DIR=<state>/bridge/cache`), so a
+        // refreshed recipe survives restarts and is shared with the
+        // original app. Without this the port fell back to
+        // `~/.opencode-free-bridge/cache`, starting from the shipped
+        // 2.6.3 recipe while the original presented its cached one.
+        let mut env_overrides = BTreeMap::new();
+        if std::env::var_os("OPENCODE_CACHE_DIR").is_none() {
+            let cache = crate::vault::state_dir_from_env(|k| std::env::var(k).ok())
+                .join("bridge")
+                .join("cache");
+            env_overrides.insert(
+                "OPENCODE_CACHE_DIR".to_string(),
+                cache.to_string_lossy().into_owned(),
+            );
+        }
         FreeConfig {
             bridge,
-            env_overrides: BTreeMap::new(),
+            env_overrides,
         }
     }
 

@@ -830,7 +830,7 @@ export function ZaiGeneratorPage({
         )}
 
         <details className="disclosure" style={{ marginTop: 12 }}>
-          <summary>Advanced: AI Judge Endpoint, Python Path &amp; Claim Options</summary>
+          <summary>Advanced: AI Judge Endpoint &amp; Claim Options</summary>
           <div className="form-grid" style={{ marginTop: 10 }}>
             <Field label="AI Judge Base URL (optional)" hint="Leave empty to use Polygate's own local gateway">
               <input
@@ -859,16 +859,6 @@ export function ZaiGeneratorPage({
                   setJudgeKey(e.target.value);
                 }}
                 placeholder={manualForm.aiJudge.apiKeySet ? '•••••••• (saved)' : 'Uses gateway key if empty'}
-              />
-            </Field>
-            <Field label="Custom Python Exe (optional)">
-              <input
-                value={manualForm.pythonExe}
-                onChange={e => {
-                  setManualDirty(true);
-                  setManualForm(f => f && ({ ...f, pythonExe: e.target.value }));
-                }}
-                placeholder="Auto-detect genenv / PATH"
               />
             </Field>
           </div>

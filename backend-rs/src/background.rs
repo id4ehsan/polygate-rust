@@ -382,7 +382,7 @@ fn agent_root(state: &AppState) -> PathBuf {
 
 /// The engine version this build expects (mirrors opencode-rs
 /// ENGINE_VERSION); older version dirs beside it are pruned.
-const ENGINE_VERSION: &str = "2.6.6";
+const ENGINE_VERSION: &str = "2.7.0";
 
 fn is_version_dir(name: &str) -> bool {
     // /^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$/
