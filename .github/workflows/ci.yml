@@ -88,6 +88,20 @@ jobs:
         run: |
           bun install --frozen-lockfile || bun install
           bun run build
+      - name: Stub sidecar resources for desktop check
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          os_name = "windows" if os.environ.get("RUNNER_OS") == "Windows" else "linux"
+          conf = json.load(open(f"desktop-tauri/src-tauri/tauri.{os_name}.conf.json"))
+          for rel in conf["bundle"]["resources"]:
+              path = os.path.normpath(os.path.join("desktop-tauri/src-tauri", rel))
+              if not os.path.exists(path):
+                  os.makedirs(os.path.dirname(path), exist_ok=True)
+                  open(path, "wb").close()
+                  print("stubbed", path)
+          PY
       - name: Check desktop crate
         working-directory: desktop-tauri/src-tauri
         shell: bash
