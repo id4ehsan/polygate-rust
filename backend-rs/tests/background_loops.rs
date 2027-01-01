@@ -1185,12 +1185,15 @@ async fn boot_releases_saved_cooldowns_when_cooldowns_off() {
 }
 
 fn touch_old(path: &Path) {
-    let status = std::process::Command::new("touch")
-        .args(["-d", "@1000000000"])
-        .arg(path)
-        .status()
+    // Cross-platform mtime backdating (no Unix `touch` on Windows CI).
+    let file = std::fs::OpenOptions::new()
+        .write(true)
+        .open(path)
         .unwrap();
-    assert!(status.success(), "touch {path:?}");
+    file.set_modified(
+        std::time::UNIX_EPOCH + std::time::Duration::from_secs(1_000_000_000),
+    )
+    .unwrap();
 }
 
 #[tokio::test]
